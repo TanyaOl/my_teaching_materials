@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Тест: алгоритми з повторенням</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800&family=Fredoka:wght@500;600&display=swap">
+<style>
+:root{--bg:#eef2ff;--card:#fff;--ink:#1f2a4d;--mut:#5b6486;--ac:#6d4aff;--soft:#e3e9ff;--line:#c9d3f5;--gr:#1f9d5b;--rd:#d93a3f;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#12142b;--card:#1d2540;--ink:#eef1ff;--mut:#a7b0d6;--ac:#a591ff;--soft:#23284d;--line:#38407a;--gr:#4ed68b;--rd:#ff7a7f;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#12142b;--card:#1d2540;--ink:#eef1ff;--mut:#a7b0d6;--ac:#a591ff;--soft:#23284d;--line:#38407a;--gr:#4ed68b;--rd:#ff7a7f;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 17px/1.55 Nunito,system-ui,sans-serif}
+main{max-width:720px;margin:0 auto;padding:16px}
+.card{background:var(--card);border-top:10px solid var(--ac);border-radius:26px;box-shadow:0 7px 0 var(--line);padding:22px 24px}
+h1,h2{font-family:Fredoka,Nunito,system-ui,sans-serif;font-weight:600;margin:.2em 0 .4em}
+h1{font-size:2rem;line-height:1.2}h2{font-size:1.35rem}
+.sub{color:var(--mut)}
+.bar{height:10px;background:var(--soft);border-radius:9px;overflow:hidden;margin:6px 0 14px}
+.bar i{display:block;height:100%;background:var(--ac);width:0;transition:width .3s}
+.tag{display:inline-block;background:var(--soft);color:var(--mut);border-radius:20px;padding:2px 12px;font-size:.85rem;font-weight:700}
+button{font:inherit;font-weight:800;cursor:pointer;border:2px solid var(--ac);background:var(--ac);color:#fff;border-radius:999px;padding:8px 20px}
+:root:not([data-theme="light"]) button.pri{color:#161033}
+button:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+.opt{display:block;width:100%;text-align:left;background:transparent;color:var(--ink);border:2px solid var(--line);border-radius:16px;padding:10px 16px;margin:8px 0}
+.opt:hover:not(:disabled){border-color:var(--ac)}
+.opt.ok{background:var(--gr);border-color:var(--gr);color:#fff}
+.opt.no{background:var(--rd);border-color:var(--rd);color:#fff}
+.fb{min-height:1.6em;margin:10px 0;font-weight:700;color:var(--mut)}
+.big{font-family:Fredoka,Nunito,sans-serif;font-size:3rem;font-weight:600;line-height:1.1}
+.rev{border-left:5px solid var(--rd);background:var(--soft);border-radius:10px;padding:8px 12px;margin:8px 0}
+.rev b{display:block}
+.hide{display:none}
+@media (prefers-reduced-motion:reduce){.bar i{transition:none}}
+</style>
+</head>
+<body>
+<main>
+<section class="card" id="start">
+<h1>Тест: алгоритми з повторенням</h1>
+<p class="sub">Інформатика, 5 клас · §26 · Уроки 1–2</p>
+<p>12 запитань: 6 про безперервне повторення і 6 про повторення з умовою та з лічильником. Після кожної відповіді ти одразу побачиш пояснення. Варіанти відповідей щоразу перемішуються.</p>
+<p><button class="pri" id="go">Почати тест</button></p>
+</section>
+<section class="card hide" id="quiz" aria-live="polite">
+<span class="tag" id="topic"></span>
+<div class="bar"><i id="pb"></i></div>
+<h2 id="q"></h2>
+<div id="opts"></div>
+<div class="fb" id="fb"></div>
+<button class="pri hide" id="nx">Далі</button>
+</section>
+<section class="card hide" id="end">
+<h1>Результат</h1>
+<div class="big" id="sc"></div>
+<p id="msg"></p>
+<div id="rv"></div>
+<p><button class="pri" id="again">Пройти ще раз</button></p>
+</section>
+</main>
+<script>
+const Q=[
+["Урок 1","Алгоритм, у якому певні команди повторюються, називають…",["алгоритмом із повторенням, або циклічним","лінійним алгоритмом","алгоритмом із розгалуженням","алгоритмом без команд"],"Це визначення циклічного алгоритму."],
+["Урок 1","Безперервне повторення — це повторення, яке…",["не завершується під час виконання алгоритму","виконується рівно 10 разів","завершується за певної умови","виконується один раз"],"Перервати такий цикл можна тільки примусово, кнопкою Зупинити."],
+["Урок 1","Яка команда з групи Керування реалізує безперервне повторення?",["завжди","повторити до","повторити 10","якщо … то"],"Команда «завжди» повторює команди безкінечно."],
+["Урок 1","Команди, що повторюються, називають…",["тілом циклу","умовою циклу","лічильником","спрайтом"],"Команди всередині циклу — це тіло циклу."],
+["Урок 1","Скрипт: завжди → якщо не торкається вказівник → перемістити та повернути. Що буде, коли навести вказівник на спрайт?",["спрайт зупиниться, а цикл триватиме","скрипт завершиться назавжди","спрайт піде швидше","спрайт зникне"],"Умова стає хибною, команди не виконуються, але цикл «завжди» продовжується. Відвели вказівник — рух триває."],
+["Урок 1","Чому команда «завжди» не має внизу «зачіпки» для нових блоків?",["цикл ніколи не завершується","вона зламана","блоки там не поміщаються","це випадковість"],"Після безперервного циклу нічого не виконається, тому приєднати блок не можна."],
+["Урок 2","Повторення з умовою — це алгоритм, у якому повторення завершується…",["за певної умови","після натискання пробілу","ніколи","через 1 секунду"],"Умову, за якої повторення завершується, називають умовою завершення циклу."],
+["Урок 2","Яка команда Скретч реалізує повторення з умовою?",["повторити до","завжди","повторити 5","чекати 1 секунд"],"Команда «повторити до» — з групи Керування."],
+["Урок 2","«Складай іграшки в шафу, поки всі не прибереш» — це повторення…",["з умовою","з лічильником","безперервне","лінійне"],"Скільки разів — невідомо, закінчимо за умовою («поки всі не прибереш»)."],
+["Урок 2","Повторення з лічильником використовують, коли…",["відомо, скільки разів потрібно виконати дії","потрібно повторювати без кінця","немає ніяких дій","потрібно вибрати з двох варіантів"],"Наприклад: «Зроби 5 кидків м’яча» — кількість відома."],
+["Урок 2","Скрипт малює 5 трикутників. Що змінити, щоб намалювати 5 квадратів?",["внутрішнє «повторити» на 4 і поворот на 90°","лише число 5 у зовнішньому циклі","команду «завжди» на «повторити до»","нічого"],"У квадрата 4 сторони, а кут повороту 360° ÷ 4 = 90°."],
+["Урок 2","Коли завершується цикл «повторити до торкається вказівник?»",["коли умова стає істинною","коли умова хибна","після 10 повторень","ніколи"],"Повторення завершується, коли умова істинна. Тоді виконується наступна команда алгоритму."]];
+const $=s=>document.querySelector(s);
+let seq,i,score,wrong;
+const sh=a=>{a=[...a];for(let k=a.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[a[k],a[j]]=[a[j],a[k]]}return a};
+const show=id=>['start','quiz','end'].forEach(x=>$('#'+x).classList.toggle('hide',x!==id));
+function start(){seq=Q.map(q=>({q:q[1],t:q[0],e:q[3],c:q[2][0],o:sh(q[2])}));i=0;score=0;wrong=[];show('quiz');render();window.scrollTo(0,0)}
+function render(){const x=seq[i];$('#topic').textContent=x.t+' · питання '+(i+1)+' з '+seq.length;$('#pb').style.width=(i/seq.length*100)+'%';$('#q').textContent=x.q;$('#fb').textContent='';$('#nx').classList.add('hide');$('#nx').textContent=i===seq.length-1?'Побачити результат':'Далі';
+const o=$('#opts');o.innerHTML='';x.o.forEach(t=>{const b=document.createElement('button');b.className='opt';b.textContent=t;b.onclick=()=>pick(b,t);o.append(b)})}
+function pick(b,t){const x=seq[i];[...document.querySelectorAll('.opt')].forEach(e=>{e.disabled=true;if(e.textContent===x.c)e.classList.add('ok')});
+if(t===x.c){score++;$('#fb').textContent='✔ Правильно! '+x.e}else{b.classList.add('no');wrong.push(x);$('#fb').textContent='✖ Не зовсім. '+x.e}
+$('#nx').classList.remove('hide');$('#nx').focus()}
+$('#nx').onclick=()=>{if(++i<seq.length)render();else finish()};
+function finish(){show('end');const p=Math.round(score/seq.length*12);$('#sc').textContent=score+' / '+seq.length;
+$('#msg').textContent=(score>=11?'Відмінно! Ти чудово розумієш цикли 🌟':score>=8?'Добре! Ще трохи повторення, і буде ідеально 👍':score>=5?'Непогано. Перечитай §26 і спробуй ще раз 🙂':'Не засмучуйся! Повтори §26 і пройди тест ще раз — вийде!')+' (приблизно '+p+' з 12 балів)';
+$('#rv').innerHTML=wrong.length?'<h2>Над чим попрацювати</h2>'+wrong.map(w=>`<div class="rev"><b></b><span></span></div>`).join(''):'<p>Помилок немає — ідеальний результат!</p>';
+[...document.querySelectorAll('.rev')].forEach((d,k)=>{d.querySelector('b').textContent=wrong[k].q;d.querySelector('span').textContent='Правильно: '+wrong[k].c+'. '+wrong[k].e});window.scrollTo(0,0)}
+$('#go').onclick=start;$('#again').onclick=start;
+</script>
+</body>
+</html>

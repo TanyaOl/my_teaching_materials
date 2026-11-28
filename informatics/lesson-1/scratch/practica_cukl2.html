@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Практична робота: правильні многокутники</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800&family=Fredoka:wght@500;600&display=swap">
+<style>
+:root{--bg:#eef2ff;--card:#fff;--ink:#1f2a4d;--mut:#5b6486;--ac:#6d4aff;--soft:#e3e9ff;--line:#c9d3f5;--gr:#1f9d5b;--rd:#d93a3f;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#12142b;--card:#1d2540;--ink:#eef1ff;--mut:#a7b0d6;--ac:#a591ff;--soft:#23284d;--line:#38407a;--gr:#4ed68b;--rd:#ff7a7f;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#12142b;--card:#1d2540;--ink:#eef1ff;--mut:#a7b0d6;--ac:#a591ff;--soft:#23284d;--line:#38407a;--gr:#4ed68b;--rd:#ff7a7f;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 17px/1.55 Nunito,system-ui,sans-serif}
+main{max-width:860px;margin:0 auto;padding:16px}
+section{background:var(--card);border-top:10px solid var(--ac);border-radius:26px;box-shadow:0 7px 0 var(--line);padding:20px 24px;margin:0 0 18px}
+h1,h2{font-family:Fredoka,Nunito,system-ui,sans-serif;font-weight:600;margin:.2em 0 .4em}
+h1{font-size:2.1rem;line-height:1.2}h2{font-size:1.4rem}
+.sub{color:var(--mut)}
+.pt{display:inline-block;background:var(--ac);color:#fff;border-radius:20px;padding:2px 12px;font-size:.9rem;font-weight:800;margin-left:6px;vertical-align:middle}
+:root:not([data-theme="light"]) .pt{color:#161033}
+.box{background:var(--soft);border-radius:16px;box-shadow:inset 0 0 0 2px var(--line);padding:10px 14px;margin:12px 0}
+.script{display:inline-block;font:800 14px/1.2 Nunito,system-ui,sans-serif;vertical-align:top;margin:6px 0}
+.b{color:#fff;padding:8px 12px;border-radius:7px;margin-top:2px;width:max-content;max-width:100%}
+.b.m{background:#4c97ff}.b.c{background:#e69500}.b.p{background:#0c9d78}
+.b.e{background:#e6a800;color:#2b1a00;border-radius:18px 18px 7px 7px}
+.b.w{display:block;padding-bottom:14px}
+.b .in{display:flex;flex-direction:column;gap:2px;margin:6px 0 0 16px}
+button{font:inherit;font-weight:800;cursor:pointer;border:2px solid var(--ac);background:var(--ac);color:#fff;border-radius:999px;padding:6px 16px}
+:root:not([data-theme="light"]) button{color:#161033}
+button:focus-visible,input:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+table{border-collapse:collapse;width:100%;margin:8px 0}
+th,td{border:2px solid var(--line);padding:6px 10px;text-align:center}
+th{background:var(--soft)}
+input[type=number]{width:90px;font:inherit;padding:4px 8px;border-radius:10px;border:2px solid var(--line);background:var(--card);color:var(--ink)}
+input.ok{border-color:var(--gr);background:color-mix(in srgb,var(--gr) 18%,var(--card))}
+input.no{border-color:var(--rd)}
+.stg{background:#fff;border:3px solid var(--line);border-radius:12px;line-height:0;max-width:340px}
+.stg canvas{width:100%;height:auto;display:block}
+.row{display:flex;flex-wrap:wrap;gap:18px;align-items:flex-start}
+.ctl{display:flex;flex-direction:column;gap:10px}
+label{font-weight:700}
+.chk{display:flex;gap:10px;align-items:flex-start;padding:6px 0;border-bottom:1px dashed var(--line)}
+.chk input{width:22px;height:22px;margin-top:3px;accent-color:var(--ac)}
+.tot{font-family:Fredoka,Nunito,sans-serif;font-size:2.4rem;font-weight:600}
+a{color:var(--ac);font-weight:800}
+ol li{margin:.25em 0}
+</style>
+</head>
+<body>
+<main>
+<section>
+<h1>Практична робота: будуємо правильні многокутники</h1>
+<p class="sub">Інформатика, 5 клас · Скретч · алгоритми з повторенням (§26) · максимум <b>12 балів</b> · приблизно 40 хв</p>
+<p><a href="https://scratch.mit.edu/projects/editor/" target="_blank" rel="noopener">Відкрити Скретч ↗</a></p>
+<div class="box"><b>Мета:</b> навчитися малювати правильні многокутники за допомогою команди <b>повторити N</b> і знайти правило для кута повороту.</div>
+<div class="box"><b>Підготовка:</b>
+<ol><li>Завантажте середовище Скретч.</li><li>Додайте розширення <b>Олівець</b> (кнопка внизу ліворуч).</li><li>Зробіть спрайтом Pencil (як у минулій практичній) або залиште кота.</li><li>Кожну фігуру починайте скриптом: <b>коли ⚑ натиснуто → очистити все → опустити олівець</b>.</li></ol></div>
+<p><b>Правильний многокутник</b> — це фігура, у якої всі сторони рівні й усі кути рівні. Щоб її намалювати, виконавець повторює пару команд: <i>перемістити на … кроків, повернути на … градусів</i>.</p>
+</section>
+
+<section>
+<h2>Завдання 1. Трикутник <span class="pt">2 бали</span></h2>
+<p>Складіть скрипт, що малює правильний трикутник. Використайте <b>одну</b> команду «повторити 3».</p>
+<div class="script" data-s='[["e","коли ⚑ натиснуто"],["p","очистити все"],["p","опустити олівець"],["c","повторити 3",[["m","перемістити на 100 кроків"],["m","поворот ⟲ на 120 градусів"]]]]'></div>
+</section>
+
+<section>
+<h2>Завдання 2. Квадрат <span class="pt">2 бали</span></h2>
+<p>Змініть скрипт так, щоб він малював квадрат. Що саме довелося змінити: число повторень, кут чи обидва параметри?</p>
+</section>
+
+<section>
+<h2>Завдання 3. П’ятикутник і шестикутник <span class="pt">2 бали</span></h2>
+<p>Намалюйте правильний п’ятикутник і шестикутник (по 1 балу). Спершу спробуйте здогадатись про кут, потім перевірте у тренажері нижче.</p>
+<div class="box">💡 Підказка: при повному обході фігури спрайт робить один повний оберт — <b>360°</b>.</div>
+</section>
+
+<section>
+<h2>Тренажер: чи замкнеться фігура?</h2>
+<p>Задайте кількість повторень і кут. Якщо фігура не замкнулась, кут обрано неправильно.</p>
+<div class="row"><div class="ctl">
+<label>Повторити: <input type="number" id="n" min="3" max="20" value="5"></label>
+<label>Поворот на (градусів): <input type="number" id="a" min="1" max="180" value="60"></label>
+<button id="dr">Намалювати</button>
+<p id="rs" class="sub" aria-live="polite"></p></div>
+<div class="stg"><canvas id="cv" width="340" height="300"></canvas></div></div>
+</section>
+
+<section>
+<h2>Завдання 4. Правило для кута <span class="pt">2 бали</span></h2>
+<p>Заповніть таблицю (використайте тренажер) і сформулюйте правило: <b>кут повороту = ? ÷ кількість сторін</b>. Робіть висновок у зошиті.</p>
+<table><tr><th>Фігура</th><th>Сторін</th><th>Кут повороту, °</th></tr>
+<tr><td>Трикутник</td><td>3</td><td><input type="number" data-a="120"></td></tr>
+<tr><td>Квадрат</td><td>4</td><td><input type="number" data-a="90"></td></tr>
+<tr><td>П’ятикутник</td><td>5</td><td><input type="number" data-a="72"></td></tr>
+<tr><td>Шестикутник</td><td>6</td><td><input type="number" data-a="60"></td></tr>
+<tr><td>Восьмикутник</td><td>8</td><td><input type="number" data-a="45"></td></tr>
+<tr><td>Дев’ятикутник</td><td>9</td><td><input type="number" data-a="40"></td></tr>
+<tr><td>Десятикутник</td><td>10</td><td><input type="number" data-a="36"></td></tr>
+<tr><td>Дванадцятикутник</td><td>12</td><td><input type="number" data-a="30"></td></tr></table>
+<p><button id="ck">Перевірити таблицю</button> <span id="tr" class="sub" aria-live="polite"></span></p>
+</section>
+
+<section>
+<h2>Завдання 5. Восьмикутник і десятикутник <span class="pt">2 бали</span></h2>
+<p>Використайте знайдене правило й намалюйте правильний восьмикутник і десятикутник. Кожну фігуру зробіть окремим скриптом, який запускається прапорцем (⚑) і починається з «очистити все».</p>
+</section>
+
+<section>
+<h2>Завдання 6. Візерунок із фігур <span class="pt">2 бали</span></h2>
+<p>Намалюйте візерунок: квадрат, повернутий 12 разів на 30°. Тут цикл у циклі (повторити 12, а всередині — повторити 4). Змінюйте колір олівця, щоб візерунок став кольоровим.</p>
+<div class="script" data-s='[["e","коли ⚑ натиснуто"],["p","очистити все"],["p","опустити олівець"],["c","повторити 12",[["c","повторити 4",[["m","перемістити на 60 кроків"],["m","поворот ⟲ на 90 градусів"]]],["m","поворот ⟲ на 30 градусів"],["p","змінити колір олівця на 10"]]]]'></div>
+<p class="sub">Перевірка: 12 × 30° = 360°, тож візерунок «замикається». Для сміливих: спробуйте шестикутники й 10 повторень по 36°.</p>
+</section>
+
+<section>
+<h2>Оцінювання: 12 балів</h2>
+<p>Познач, що виконано. Кожен пункт — 1 бал.</p>
+<div id="cr"></div>
+<p>Мій результат: <span class="tot" id="tot">0 / 12</span></p>
+<p id="gm" class="sub"></p>
+<div class="box"><b>Здача роботи:</b> у Скретч <b>Файл → Зберегти на свій комп’ютер</b>, прикріпіть файл і скриншот візерунка до завдання в <b>Teams</b>. Підпишіть: прізвище, клас.</div>
+</section>
+</main>
+<script>
+const $=s=>document.querySelector(s);
+const blocks=a=>a.map(([t,x,k])=>k?`<div class="b w ${t}"><span>${x}</span><div class="in">${blocks(k)}</div></div>`:`<div class="b ${t}">${x}</div>`).join('');
+document.querySelectorAll('.script[data-s]').forEach(e=>e.innerHTML=blocks(JSON.parse(e.dataset.s)));
+// simulator
+function draw(){const n=Math.max(1,Math.min(60,+$('#n').value||1)),a=+$('#a').value||0,cv=$('#cv'),g=cv.getContext('2d');g.clearRect(0,0,340,300);
+const L=n>12?20:Math.min(90,260/Math.max(3,n)*1.6);let x=170-L/2,y=240,d=90,x0=x,y0=y,minx=x,maxx=x,miny=y,maxy=y;const pts=[[x,y]];
+for(let i=0;i<n;i++){const r=d*Math.PI/180;x+=L*Math.sin(r);y-=L*Math.cos(r);pts.push([x,y]);d-=a}
+pts.forEach(p=>{minx=Math.min(minx,p[0]);maxx=Math.max(maxx,p[0]);miny=Math.min(miny,p[1]);maxy=Math.max(maxy,p[1])});
+const s=Math.min(1,300/(maxx-minx||1),270/(maxy-miny||1)),ox=170-(minx+maxx)/2*s,oy=150-(miny+maxy)/2*s;
+g.strokeStyle='#6d4aff';g.lineWidth=3;g.lineJoin='round';g.beginPath();pts.forEach((p,i)=>i?g.lineTo(p[0]*s+ox,p[1]*s+oy):g.moveTo(p[0]*s+ox,p[1]*s+oy));g.stroke();
+const closed=Math.hypot(x-x0,y-y0)<1.5;const turns=n*a/360;
+$('#rs').textContent=closed?'✔ Фігура замкнулась! Загальний поворот: '+n+' × '+a+'° = '+n*a+'°.':'✖ Не замкнулась. Загальний поворот: '+n+' × '+a+'° = '+n*a+'°.'}
+$('#dr').onclick=draw;draw();
+// table
+$('#ck').onclick=()=>{let ok=0;const ins=[...document.querySelectorAll('td input')];ins.forEach(i=>{const r=+i.value===+i.dataset.a&&i.value!=='';i.classList.toggle('ok',r);i.classList.toggle('no',!r);if(r)ok++});$('#tr').textContent='Правильно: '+ok+' з '+ins.length+(ok===ins.length?'. Помітив(ла) правило? 360 ÷ кількість сторін!':'.')};
+// criteria
+const C=["Т1: використано «повторити 3», а не три копії команд","Т1: кут 120°, трикутник замкнений","Т2: «повторити 4», кут 90°","Т2: квадрат замкнений, сторони рівні","Т3: п’ятикутник — «повторити 5», кут 72°","Т3: шестикутник — «повторити 6», кут 60°","Т4: у таблиці щонайменше 6 з 8 кутів правильні","Т4: сформульовано правило «кут = 360° ÷ кількість сторін»","Т5: восьмикутник (45°) і десятикутник (36°) замкнені","Т5: скрипти запускаються прапорцем і починаються з «очистити все»","Т6: візерунок працює (цикл у циклі, 12 × 30°)","Т6: змінюється колір олівця, візерунок охайний"];
+$('#cr').innerHTML=C.map((t,i)=>`<label class="chk"><input type="checkbox"><span>${t}</span></label>`).join('');
+const upd=()=>{const n=document.querySelectorAll('.chk input:checked').length;$('#tot').textContent=n+' / 12';$('#gm').textContent=n>=11?'Відмінно! Ти майстер циклів 🌟':n>=8?'Добре! Багато вже вдалося 👍':n>=5?'Непогано, продовжуй працювати 🙂':'Почни з завдання 1 — ти впораєшся!'};
+document.querySelectorAll('.chk input').forEach(i=>i.onchange=upd);upd();
+</script>
+</body>
+</html>
