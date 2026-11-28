@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Алгоритми з повторенням: безперервне повторення</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800&family=Fredoka:wght@500;600&display=swap">
+<style>
+:root{--bg:#fffaf0;--card:#fff;--ink:#1f2a4d;--mut:#5b6486;--or:#ff9f1c;--bl:#3b82f6;--gr:#1f9d5b;--rd:#d93a3f;--line:#eadfc6;--soft:#fff1d6;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#141a2e;--card:#1d2540;--ink:#eef1ff;--mut:#a7b0d6;--line:#33406b;--soft:#2a3358;--gr:#4ed68b;--rd:#ff7a7f;--bl:#7aa9ff;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#141a2e;--card:#1d2540;--ink:#eef1ff;--mut:#a7b0d6;--line:#33406b;--soft:#2a3358;--gr:#4ed68b;--rd:#ff7a7f;--bl:#7aa9ff;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 17px/1.55 Nunito,system-ui,sans-serif;padding-bottom:84px}
+main{max-width:880px;margin:0 auto;padding:16px}
+.slide{display:none;background:var(--card);border:2px solid var(--line);border-radius:18px;padding:22px 24px;position:relative}
+.slide.on{display:block}
+h1{font-size:2rem;line-height:1.2;margin:.2em 0 .3em;font-weight:800}
+h2{font-size:1.45rem;margin:0 0 .5em;font-weight:800;padding-right:70px}
+h3{margin:.9em 0 .3em;font-size:1.1rem}
+.tm{position:absolute;right:16px;top:16px;background:var(--soft);color:var(--mut);border-radius:20px;padding:2px 12px;font-size:.85rem;font-weight:700}
+.sub{color:var(--mut);margin:0 0 .8em}
+.box{background:var(--soft);border-left:6px solid var(--or);border-radius:10px;padding:10px 14px;margin:12px 0}
+.box.b2{border-color:var(--bl)}
+.goal li{margin:.2em 0}
+ul{padding-left:1.2em}
+button{font:inherit;font-weight:800;cursor:pointer;border:2px solid var(--or);background:var(--or);color:#2b1a00;border-radius:12px;padding:7px 16px}
+button.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--bl);outline-offset:2px}
+.mood{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}
+.mood button{background:var(--soft);border-color:var(--line);color:var(--ink);font-size:1rem;display:flex;flex-direction:column;align-items:center;min-width:104px}
+.mood button span{font-size:2.6rem;line-height:1.1}
+.mood button.sel{border-color:var(--or);background:var(--card)}
+.q,.tf{border:2px solid var(--line);border-radius:12px;padding:10px 14px;margin:10px 0}
+.q>button,.tf>button{display:block;width:100%;text-align:left;background:transparent;color:var(--ink);border-color:var(--line);margin:6px 0}
+.tf>button{display:inline-block;width:auto;margin:4px 6px 0 0}
+.q button.ok,.tf button.ok{background:var(--gr);border-color:var(--gr);color:#fff}
+.q button.no,.tf button.no{background:var(--rd);border-color:var(--rd);color:#fff}
+.fb{min-height:1.4em;font-weight:700;color:var(--mut)}
+.script{display:inline-block;font:800 14px/1.2 Nunito,system-ui,sans-serif;vertical-align:top;margin:6px 0}
+.b{color:#fff;padding:8px 12px;border-radius:7px;margin-top:2px;width:max-content;max-width:100%}
+.b.m{background:#4c97ff}.b.c{background:#e69500}.b.l{background:#8a5cf0}.b.p{background:#0c9d78}
+.b.e{background:#e6a800;color:#2b1a00;border-radius:18px 18px 7px 7px}
+.b.w{display:block;padding-bottom:14px}
+.b .in{display:flex;flex-direction:column;gap:2px;margin:6px 0 0 16px}
+em.h{font-style:normal;background:rgba(255,255,255,.3);padding:2px 10px;border-radius:14px}
+.row{display:flex;flex-wrap:wrap;gap:18px;align-items:flex-start}
+.flow{width:210px;color:var(--ink)}
+.flow text{font:700 12px Nunito,system-ui,sans-serif;fill:currentColor;text-anchor:middle}
+.ctl{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:8px 0}
+select,input[type=range]{font:inherit}
+select{padding:5px 8px;border-radius:8px;border:2px solid var(--line);background:var(--card);color:var(--ink)}
+.stg{position:relative;background:#fff;border:3px solid var(--line);border-radius:12px;overflow:hidden;line-height:0;touch-action:pan-y}
+.stg canvas{width:100%;height:auto;display:block}
+.sp{position:absolute;transform:translate(-50%,-50%);line-height:1;font-size:34px;pointer-events:none}
+.sp.hit{opacity:.45}
+.say{position:absolute;transform:translate(-50%,-100%);display:none;background:#fff;color:#222;border:2px solid #888;border-radius:14px;padding:2px 10px;font:800 14px/1.3 Nunito,system-ui,sans-serif}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.hint{color:var(--mut);font-weight:700}
+.ey{position:relative;height:190px;background:var(--soft);border-radius:14px;margin:10px 0;overflow:hidden}
+.ey i{position:absolute;width:30px;height:30px;border-radius:50%;background:var(--bl);left:50%;top:50%;transform:translate(-50%,-50%)}
+.tl{display:flex;gap:10px;flex-wrap:wrap}
+.tl button{background:var(--card);color:var(--ink);border-color:var(--line)}
+.tl button.sel,.chips button.sel{border-color:var(--ink);box-shadow:0 0 0 3px var(--or)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chips button{background:var(--card);color:var(--ink);border-color:var(--line);font-weight:700}
+.timer{font-size:1.4rem}
+.lvl{border:2px dashed var(--line);border-radius:12px;padding:8px 14px;margin:10px 0}
+a{color:var(--bl);font-weight:800}
+nav{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:2px solid var(--line);display:flex;align-items:center;justify-content:center;gap:16px;padding:10px 12px calc(10px + env(safe-area-inset-bottom,0px))}
+nav .pg{min-width:70px;text-align:center;font-weight:800;color:var(--mut)}
+@media (max-width:560px){.slide{padding:16px}h1{font-size:1.6rem}}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+:root{--bg:#eef2ff;--soft:#e3e9ff;--line:#c9d3f5;--or:#6d4aff}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#12142b;--soft:#23284d;--line:#38407a;--or:#a591ff}}
+:root[data-theme="dark"]{--bg:#12142b;--soft:#23284d;--line:#38407a;--or:#a591ff}
+h1,h2{font-family:Fredoka,Nunito,system-ui,sans-serif;font-weight:600;letter-spacing:.01em}
+h1{font-size:2.2rem}
+.slide{border:0;border-top:10px solid var(--or);border-radius:26px;box-shadow:0 7px 0 var(--line)}
+.tm{background:var(--or);color:#fff}
+button{background:var(--or);border-color:var(--or);color:#fff;border-radius:999px}
+:root:not([data-theme="light"]) button:not(.ghost){color:#161033}
+button.ghost{color:var(--ink)}
+.box{border-left:0;border-radius:16px;background:var(--soft);box-shadow:inset 0 0 0 2px var(--line)}
+.box.b2{box-shadow:inset 0 0 0 2px var(--bl)}
+.mood button{border-radius:20px;color:var(--ink)}
+.tl button,.chips button{border-radius:999px}
+nav{border-top:0;box-shadow:0 -3px 0 var(--line)}
+.mood.g{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.mood.g button{min-width:0;position:relative;padding:12px 4px 10px;border-radius:20px;background:hsl(var(--h,40) 85% 90%);color:#1f2a4d;border-color:transparent;font-weight:800;font-size:.9rem;line-height:1.2}
+.mood.g button span{font-size:3.6rem;line-height:1.1}
+.mood.g .n{position:absolute;right:10px;bottom:6px;font:600 1.5rem Fredoka,system-ui,sans-serif;color:#6d4aff}
+.mood.g button.sel{border-color:#1f2a4d;box-shadow:0 0 0 3px #6d4aff}
+@media (max-width:420px){.mood.g button span{font-size:2.6rem}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs></svg>
+<main>
+<section class="slide" id="mood"><span class="tm">≈2 хв</span>
+<h1>Який у тебе сьогодні настрій?</h1>
+<p class="sub">Обери героя, який найбільше схожий на тебе сьогодні, і напиши його номер у чаті.</p>
+<div class="mood g">
+<button style="--h:30" data-m="Мені тепло й затишно. Гарний початок для вивчення циклів!"><span>🦊</span>Затишно, як у пледі<b class="n">1</b></button>
+<button style="--h:120" data-m="Ого! Нічого, зараз усе стане зрозуміло."><span>🐸</span>Ого! Шок<b class="n">2</b></button>
+<button style="--h:200" data-m="Хитрий план? Тоді сьогодні складемо алгоритм-перемогу!"><span>🦝</span>Хитрий план<b class="n">3</b></button>
+<button style="--h:50" data-m="Усмішка — найкращий початок уроку 😊"><span>🐼</span>Просто усміхаюсь<b class="n">4</b></button>
+<button style="--h:260" data-m="Розбудимо мозок: попереду гімнастика для очей і цікава практична."><span>🦉</span>Недоспав(ла)<b class="n">5</b></button>
+<button style="--h:40" data-m="Супер! Ділися цією енергією з класом."><span>🦁</span>Щасливий(а)!<b class="n">6</b></button>
+<button style="--h:190" data-m="Спокійний режим — ідеально для роботи у Скретч 🎧"><span>🐧</span>Слухаю музику<b class="n">7</b></button>
+<button style="--h:220" data-m="Дякую, що чесно. Працюватимемо спокійно, крок за кроком."><span>🐶</span>Сумно<b class="n">8</b></button>
+<button style="--h:300" data-m="Ха-ха! Тоді повторимо цей настрій безперервно — командою «завжди» 😄"><span>🦄</span>Регочу!<b class="n">9</b></button>
+</div>
+<p class="box" id="mr">Натисни на героя 👆</p>
+</section>
+
+<section class="slide" id="goals"><span class="tm">≈2 хв</span>
+<h1>Алгоритми з повторенням</h1>
+<p class="sub">Інформатика, 5 клас · §26 (с. 135–137) · Урок 1: безперервне повторення</p>
+<div class="box"><b>Сьогодні ви:</b>
+<ul class="goal"><li>згадаєте, що таке алгоритм із повторенням (циклічний);</li><li>дізнаєтесь, що таке безперервне повторення і команда <b>завжди</b>;</li><li>навчитеся поєднувати безперервне повторення з розгалуженням;</li><li>створите у Скретч програму для малювання вказівником миші.</li></ul></div>
+<div class="box b2">❓ <b>Мозковий штурм:</b> які циклічні процеси є в природі? Де в житті ви зустрічаєте повторювані дії? Назвіть по два приклади.</div>
+</section>
+
+<section class="slide" id="recall"><span class="tm">≈3 хв</span>
+<h2>Пригадаємо: лінійні алгоритми та розгалуження</h2>
+<div class="q" data-a="1" data-e="Розгалуження — вибір дії залежно від умови."><b>«Якщо на вулиці дощ, візьми парасольку» — це…</b><button>лінійний алгоритм</button><button>алгоритм із розгалуженням</button><button>алгоритм із повторенням</button></div>
+<div class="q" data-a="0" data-e="Команди лінійного алгоритму виконуються одна за одною."><b>Лінійний алгоритм — це…</b><button>команди виконуються одна за одною, без вибору</button><button>команди виконуються залежно від умови</button><button>команди повторюються</button></div>
+<div class="q" data-a="2" data-e="Команда якщо … то з групи Керування."><b>Яка команда Скретч перевіряє умову?</b><button>завжди</button><button>чекати</button><button>якщо … то</button></div>
+</section>
+
+<section class="slide" id="concept"><span class="tm">≈3 хв</span>
+<h2>Поняття повторення</h2>
+<p>Усе в природі повторюється: змінюються пори року, щодня сходить Сонце. Процеси, які неодноразово повторюються, називають <b>циклічними</b>.</p>
+<div class="box"><b>Алгоритм, у якому певні команди повторюються, називають алгоритмом із повторенням, або циклічним.</b></div>
+<h3>Це циклічний процес?</h3>
+<div class="tf" data-a="1" data-e="Пори року змінюються знову і знову.">Зміна пір року</div>
+<div class="tf" data-a="1" data-e="Щодня — отже, повторюється.">Щодня робити зарядку</div>
+<div class="tf" data-a="0" data-e="Це одноразова дія.">Один раз полетіти до Парижа</div>
+<div class="tf" data-a="1" data-e="Кожні 5 хвилин — це повторення.">Поштовхи на Сонці кожні п’ять хвилин</div>
+</section>
+
+<section class="slide" id="forever"><span class="tm">≈5 хв</span>
+<h2>Безперервне повторення</h2>
+<div class="box"><b>Безперервне повторення</b> — це повторення, яке не завершується під час виконання алгоритму. Перервати його можна тільки примусово.</div>
+<p>Запис: <b>ЗАВЖДИ виконуй &lt;команду&gt;</b>. Наприклад: «ЗАВЖДИ дотримуйся правил поведінки». У Скретч — команда <b>завжди</b> з групи <b>Керування</b>. Команди всередині називають <b>тілом циклу</b>.</p>
+<div class="row"><div class="flow" data-f="forever"></div><div class="stage" style="flex:1;min-width:280px" data-cfg='{"mode":"forever"}'></div></div>
+<p class="hint">Оберіть дію, запустіть і спостерігайте. Зупинити цикл можна лише кнопкою ⏹. Для зміни кольору й розміру додаємо «чекати 1 секунд», щоб побачити процес.</p>
+</section>
+
+<section class="slide" id="foreverif"><span class="tm">≈4 хв</span>
+<h2>Безперервне повторення та розгалуження</h2>
+<p>У фразі «щодня діти ходять до школи» є умова: <b>крім вихідних</b>. Алгоритм: <i>завжди виконуй: якщо будень, іди до школи.</i></p>
+<div class="box">Запис: <b>ЗАВЖДИ</b> → <b>ЯКЩО &lt;умова&gt; виконуй &lt;команду&gt;</b>. У Скретч: <b>завжди</b> + <b>якщо … то</b>. Умова істинна — команда виконується; хибна — не виконується, а повторення триває.</div>
+<div class="row"><div class="flow" data-f="foreverif"></div><div class="stage" style="flex:1;min-width:280px" data-cfg='{"mode":"ifnot"}'></div></div>
+<p class="box b2">Поки вказівник торкається спрайта, той стоїть. Відвели вказівник — спрайт рухається далі. 💡 Барбара Лісков у 2008 році отримала премію Тюрінга за роботу з дизайну мов програмування.</p>
+</section>
+
+<section class="slide" id="test"><span class="tm">≈2 хв</span>
+<h2>Перевір себе</h2>
+<div class="q" data-a="1" data-e="Немає умови, за якої цикл завершується."><b>Чи завершиться сам скрипт із командою «завжди»?</b><button>Так, після останньої команди</button><button>Ні, його можна зупинити лише примусово</button></div>
+<div class="q" data-a="2" data-e="Ефект колір змінюється командою з групи Вигляд."><b>Gobo безперервно змінює колір. Яка команда в тілі циклу?</b><button>змінити розмір на 10</button><button>перемістити на 100 кроків</button><button>змінити ефект колір на 25</button></div>
+<div class="q" data-a="0" data-e="Умова «не торкається вказівник» стала хибною, тому рух не виконується."><b>Скрипт «завжди → якщо не торкається вказівник → рух». Що буде, коли навести вказівник на спрайт?</b><button>Спрайт зупиниться, а цикл триватиме</button><button>Скрипт завершиться</button><button>Спрайт піде швидше</button></div>
+</section>
+
+<section class="slide" id="eyes"><span class="tm">≈2 хв</span>
+<h2>👀 Гімнастика для очей</h2>
+<p>Сядь рівно, голову не повертай — стеж лише очима. Це теж циклічний процес: рух повторюється!</p>
+<div class="eye"></div>
+</section>
+
+<section class="slide" id="practice"><span class="tm">≈20 хв</span>
+<h2>Практична робота: малюємо вказівником миші</h2>
+<p><button class="timer" data-m="20"></button> &nbsp; <a href="https://scratch.mit.edu/projects/editor/" target="_blank" rel="noopener">Відкрити Скретч ↗</a> (підручник, с. 140)</p>
+<div class="box"><b>Сценарій:</b> олівець лежить на білій сцені. Якщо натиснута ліва кнопка миші, олівець слідує за вказівником і залишає слід.</div>
+<ol><li>Завантажте середовище Скретч. Додайте розширення <b>Олівець</b> (кнопка внизу ліворуч).</li><li>Замініть Рудого кота на спрайт <b>Pencil</b>.</li><li>Складіть програму за зразком.</li><li>Перевірте (⚑), намалюйте щось. Зробіть висновок: як створювати алгоритми з повторенням.</li></ol>
+<div class="script" data-s='[["e","коли ⚑ натиснуто"],["p","очистити все"],["p","підняти олівець"],["p","задати розмір олівця 8"],["p","опустити олівець"],["p","надати олівцю колір 🔴"],["m","слідувати за вказівник"],["c","завжди",[["c","якщо <em class=h>мишку натиснуто?</em> то",[["p","опустити олівець"],["m","слідувати за вказівник"],["m","перемістити на 10 кроків"]]]]]]'></div>
+<div class="lvl"><b>Завдання 5.</b> Перевірте скрипт: <i>коли ⚑ → завжди → якщо торкається вказівник → відтворити звук Няв</i>. Коли лунає звук?</div>
+<div class="lvl"><b>Завдання 6 (складніше).</b> Запропонуйте, як змінювати колір олівця під час малювання. Підказка: додайте всередину циклу команду «змінити колір олівця на …».</div>
+</section>
+
+<section class="slide" id="home"><span class="tm">≈1 хв</span>
+<h2>🏠 Домашнє завдання</h2>
+<ol><li>Прочитати §26 (с. 135–137).</li><li>Відповісти на запитання 1–3 (с. 140).</li><li>Вправа 4: навести приклад алгоритму з повторенням із повсякдення — словами та блок-схемою.</li><li>Закінчити практичну роботу й надіслати файл у <b>Teams</b> (Файл → Зберегти на свій комп’ютер).</li></ol>
+<div class="box"><b>Коротко про головне:</b> алгоритм із повторенням — циклічний. У Скретч для безперервного повторення — команда <b>завжди</b>; разом із <b>якщо … то</b> цикл працює за умовою.</div>
+</section>
+
+<section class="slide" id="reflect"><span class="tm">≈2 хв</span>
+<h2>🌟 Рефлексія</h2>
+<h3>Світлофор: як ти засвоїв(ла) тему?</h3>
+<div class="tl"><button>🟢 Усе зрозуміло</button><button>🟡 Є питання</button><button>🔴 Потрібна допомога</button></div>
+<h3>Що було найцікавішим?</h3>
+<div class="chips"><button>Команда «завжди»</button><button>Спрайт зупиняється</button><button>Малювання мишею</button><button>Гімнастика для очей</button><button>Настрій котів</button></div>
+<h3>Доповни речення (усно)</h3>
+<ul><li>Сьогодні я дізнався(лась)…</li><li>Найскладніше було…</li><li>Наступного разу я хочу…</li></ul>
+</section>
+
+</main>
+<nav><button class="ghost" id="pv" aria-label="Назад">◀ Назад</button><span class="pg" id="pg"></span><button id="nx" aria-label="Далі">Далі ▶</button></nav>
+<script>
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+function blocks(a){return a.map(([t,x,k])=>k?`<div class="b w ${t}"><span>${x}</span><div class="in">${blocks(k)}</div></div>`:`<div class="b ${t}">${x}</div>`).join('')}
+$$('.script[data-s]').forEach(e=>e.innerHTML=blocks(JSON.parse(e.dataset.s)));
+const FL={
+forever:`<path d="M110 4V40" marker-end="url(#ar)"/><rect x="60" y="42" width="100" height="32" rx="4"/><text x="110" y="63">Команда</text><path d="M110 74V118H190V22H110" marker-end="url(#ar)"/>`,
+foreverif:`<path d="M110 4V24" marker-end="url(#ar)"/><path d="M110 24L165 50L110 76L55 50Z"/><text x="110" y="54">Умова</text><path d="M110 76V90" marker-end="url(#ar)"/><text x="124" y="87">Так</text><rect x="60" y="92" width="100" height="28" rx="4"/><text x="110" y="111">Команда</text><path d="M165 50H195V132H110"/><text x="183" y="44">Ні</text><path d="M110 120V132H18V10H110" marker-end="url(#ar)"/>`,
+until:`<path d="M110 4V24" marker-end="url(#ar)"/><path d="M110 24L165 50L110 76L55 50Z"/><text x="110" y="54">Умова</text><path d="M110 76V90" marker-end="url(#ar)"/><text x="124" y="87">Ні</text><rect x="60" y="92" width="100" height="28" rx="4"/><text x="110" y="111">Команда</text><path d="M110 120V134H18V12H110" marker-end="url(#ar)"/><path d="M165 50H200V146" marker-end="url(#ar)"/><text x="184" y="44">Так</text>`,
+count:`<path d="M110 2V14" marker-end="url(#ar)"/><path d="M45 36L65 14H155L175 36L155 58H65Z"/><text x="110" y="40">Повторити N разів</text><path d="M110 58V78" marker-end="url(#ar)"/><rect x="60" y="80" width="100" height="28" rx="4"/><text x="110" y="99">Команда</text><path d="M110 108V128H20V36H44" marker-end="url(#ar)"/><path d="M175 36H200V146" marker-end="url(#ar)"/>`};
+$$('.flow').forEach(e=>e.innerHTML=`<svg viewBox="0 0 220 150" fill="none" stroke="currentColor" stroke-width="2" role="img" aria-label="Блок-схема">${FL[e.dataset.f]}</svg>`);
+// Stage
+function Stage(el){
+const C=JSON.parse(el.dataset.cfg),m=C.mode,hat=["e","коли ⚑ натиснуто"],mv="перемістити на 100 кроків";
+const ctl={forever:`<label>Що повторювати: <select class="a"><option value="sq">Рух по квадрату</option><option value="col">Змінювати колір</option><option value="sz">Змінювати розмір</option></select></label>`,
+count:`<label>Сторін у фігурі: <select class="n"><option>3</option><option selected>4</option><option>5</option><option>6</option></select></label><label>Скільки фігур: <input type="range" class="k" min="1" max="8" value="5"> <b class="kv">5</b></label>`,
+until:`<button class="ghost tch">👆 Торкнутись вказівником</button><span class="hint">або наведи вказівник на кота</span>`,
+ifnot:`<span class="hint">Наведи вказівник на спрайт і відведи його</span>`}[m];
+el.innerHTML=`<div class="ctl">${ctl}</div><div class="stg"><canvas width="520" height="260"></canvas><span class="sp">${m==='forever'?'👾':'🐱'}</span><span class="say"></span></div><div class="btns"><button class="go">▶ Запустити</button><button class="stop ghost">⏹ Зупинити</button><button class="clr ghost">↺ Очистити</button></div><div class="script"></div>`;
+const cv=$('canvas',el),g=cv.getContext('2d'),sp=$('.sp',el),sy=$('.say',el),V=c=>{const e=$('.'+c,el);return e&&e.value};
+let x,y,d,h,z,gen,cur,rem,tm,mx=-999,my=-999,force=false;
+const st=m==='count'?[30,200]:[80,210];
+const place=()=>{const px=x/5.2+'%';sp.style.left=px;sp.style.top=y/2.6+'%';sp.style.filter=`hue-rotate(${h}deg)`;sp.style.fontSize=34*z+'px';sy.style.left=px;sy.style.top=(y-22*z)/2.6+'%'};
+const stop=()=>{clearInterval(tm);tm=null;gen=null;cur=null};
+function reset(){stop();g.clearRect(0,0,520,260);[x,y]=st;d=90;h=0;z=1;force=false;sy.style.display='none';sp.classList.remove('hit');place()}
+const touching=()=>force||Math.hypot(mx-x,my-y)<36;
+function* P(){
+if(m==='forever'){const a=V('a');if(a==='sq')for(;;){yield['m',100];yield['t',-90]}else for(;;){yield[a==='col'?'h':'z',a==='col'?25:.1];yield['w']}}
+if(m==='ifnot')for(;;){yield['m',100];yield['t',-90]}
+if(m==='until'){while(!touching()){yield['m',100];yield['t',-120];yield['w']}yield['s']}
+if(m==='count'){const n=+V('n'),k=+V('k');for(let j=0;j<k;j++){for(let i=0;i<n;i++){yield['m',60];yield['t',-360/n]}yield['m',60]}}}
+function tick(){
+if(m==='ifnot'&&touching()){sp.classList.add('hit');return}sp.classList.remove('hit');
+if(!cur){const r=gen.next();if(r.done){stop();return}cur=r.value;rem=cur[0]==='m'?cur[1]:cur[0]==='w'?18:0}
+const t=cur[0],v=cur[1];
+if(t==='m'){const s=Math.min(4,rem),r=d*Math.PI/180,nx=x+s*Math.sin(r),ny=y-s*Math.cos(r);g.strokeStyle='#ff9f1c';g.lineWidth=3;g.lineCap='round';g.beginPath();g.moveTo(x,y);g.lineTo(nx,ny);g.stroke();x=nx;y=ny;rem-=s;if(rem<=0)cur=null}
+else if(t==='w'){if(--rem<=0)cur=null}
+else{if(t==='t')d+=v;if(t==='h')h+=v;if(t==='z')z=Math.min(3.5,z+v);if(t==='s'){sy.textContent='Хмм…';sy.style.display='block'}cur=null}
+place()}
+function R(){let a;
+if(m==='forever'){const v=V('a');a=[hat,["c","завжди",v==='sq'?[["m",mv],["m","поворот ⟲ на 90 градусів"]]:v==='col'?[["l","змінити ефект колір на 25"],["c","чекати 1 секунд"]]:[["l","змінити розмір на 10"],["c","чекати 1 секунд"]]]]}
+if(m==='ifnot')a=[hat,["c","завжди",[["c","якщо <em class=h>не торкається вказівник ?</em> то",[["m",mv],["m","поворот ⟲ на 90 градусів"]]]]]];
+if(m==='until')a=[hat,["c","повторити до <em class=h>торкається вказівник ?</em>",[["m",mv],["m","поворот ⟲ на 120 градусів"]]],["l","подумати Хмм…"]];
+if(m==='count'){const n=+V('n'),k=+V('k');a=[hat,["c","повторити "+k,[["c","повторити "+n,[["m","перемістити на 60 кроків"],["m","поворот ⟲ на "+Math.round(360/n)+" градусів"]]],["m","перемістити на 60 кроків"]]]]}
+$('.script',el).innerHTML=blocks(a)}
+$('.stg',el).addEventListener('pointermove',e=>{const r=cv.getBoundingClientRect();mx=(e.clientX-r.left)*520/r.width;my=(e.clientY-r.top)*260/r.height});
+$('.stg',el).addEventListener('pointerleave',()=>{mx=my=-999});
+$('.go',el).onclick=()=>{reset();gen=P();tm=setInterval(tick,16)};
+$('.stop',el).onclick=stop;$('.clr',el).onclick=reset;
+const t=$('.tch',el);if(t)t.onclick=()=>{force=true};
+el.addEventListener('input',()=>{const k=$('.kv',el);if(k)k.textContent=V('k');R();reset()});
+reset();R()}
+$$('.stage').forEach(Stage);
+// quiz
+$$('.q').forEach(q=>{const a=+q.dataset.a,f=document.createElement('div');f.className='fb';q.append(f);let done=false;
+$$('button',q).forEach((b,i)=>b.onclick=()=>{if(done)return;done=true;b.classList.add(i===a?'ok':'no');if(i!==a)$$('button',q)[a].classList.add('ok');f.textContent=(i===a?'✔ Правильно! ':'✖ Не зовсім. ')+(q.dataset.e||'')})});
+$$('.tf').forEach(q=>{const a=+q.dataset.a,t=q.innerHTML;q.innerHTML=`<div>${t}</div><button>Так</button><button>Ні</button><span class="fb"></span>`;const bs=$$('button',q);let done=false;
+bs.forEach((b,i)=>b.onclick=()=>{if(done)return;done=true;const r=(i===0)===(a===1);b.classList.add(r?'ok':'no');$('.fb',q).textContent=r?'✔':'✖ '+(q.dataset.e||'')})});
+// mood
+$$('.mood button').forEach(b=>b.onclick=()=>{$$('.mood button').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');$('#mr').textContent=b.dataset.m});
+// eye gymnastics
+$$('.eye').forEach(el=>{el.innerHTML=`<div class="ey"><i></i></div><button>▶ Почати (30 с)</button><p class="hint et">Голову не повертай — стеж лише очима за синім кружечком.</p>`;const dot=$('i',el),tx=$('.et',el),bt=$('button',el);let raf;
+bt.onclick=()=>{cancelAnimationFrame(raf);const t0=performance.now();const f=now=>{const t=(now-t0)/1000;if(t>30){tx.textContent='Чудово! Кілька разів міцно змружся й поморгай 😌';dot.style.left=dot.style.top='50%';return}
+const p=Math.floor(t/10),s=t*2;let X=50,Y=50;if(p===0){X=50+40*Math.sin(s);tx.textContent='Стеж очима вліво — вправо ↔'}else if(p===1){Y=50+36*Math.sin(s);tx.textContent='Тепер вгору — вниз ↕'}else{X=50+40*Math.cos(s);Y=50+36*Math.sin(s);tx.textContent='А тепер по колу ⭕'}
+dot.style.left=X+'%';dot.style.top=Y+'%';raf=requestAnimationFrame(f)};raf=requestAnimationFrame(f)}});
+// timer
+$$('.timer').forEach(b=>{let s=+b.dataset.m*60,id=null;const sh=()=>b.textContent='⏱ '+String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')+(id?' (пауза)':' ▶');sh();
+b.onclick=()=>{if(id){clearInterval(id);id=null}else id=setInterval(()=>{if(--s<=0){clearInterval(id);id=null;s=0}sh()},1000);sh();if(id)b.textContent=b.textContent.replace(' ▶','').replace(' (пауза)','')};
+setInterval(()=>{if(id)b.textContent='⏱ '+String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')},500)});
+// reflection
+$$('.tl button').forEach(b=>b.onclick=()=>{$$('.tl button').forEach(x=>x.classList.remove('sel'));b.classList.add('sel')});
+$$('.chips button').forEach(b=>b.onclick=()=>b.classList.toggle('sel'));
+// nav
+const S=$$('.slide');let i=Math.max(0,S.findIndex(s=>s.id===location.hash.slice(1)));
+function go(n){i=Math.min(S.length-1,Math.max(0,n));S.forEach((s,k)=>s.classList.toggle('on',k===i));$('#pg').textContent=(i+1)+' / '+S.length;$('#pv').disabled=i===0;$('#nx').disabled=i===S.length-1;try{history.replaceState(null,'','#'+S[i].id)}catch(e){}window.scrollTo(0,0)}
+$('#pv').onclick=()=>go(i-1);$('#nx').onclick=()=>go(i+1);
+addEventListener('keydown',e=>{if(/INPUT|SELECT/.test(e.target.tagName))return;if(e.key==='ArrowRight')go(i+1);if(e.key==='ArrowLeft')go(i-1)});
+go(i);
+</script>
+</body>
+</html>
