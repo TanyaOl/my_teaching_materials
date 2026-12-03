@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="uk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Стіна цифрових знаків</title>
+<style>
+:root{--bg:#f7fbfc;--ink:#1b2a4a;--muted:#5b6b7d;--line:#d3e2e8;--teal:#0e8a9b;--blue:#2457a6;--violet:#6a4bc4}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Arial,Helvetica,sans-serif}
+header{background:linear-gradient(90deg,#0e8a9b,#2457a6 60%,#6a4bc4);color:#fff;padding:16px 22px;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+header h1{margin:0;font-size:26px;flex:1;min-width:260px}header .s{font-size:15px;opacity:.9}
+.bar{display:flex;gap:10px;flex-wrap:wrap;padding:12px 22px;align-items:center;background:#fff;border-bottom:1px solid var(--line)}
+.btn{font:inherit;font-weight:bold;font-size:14px;padding:8px 14px;border-radius:10px;border:2px solid var(--blue);background:#fff;color:var(--blue);cursor:pointer}.btn:hover{background:var(--blue);color:#fff}
+.btn.pri{background:var(--teal);border-color:var(--teal);color:#fff}
+#wall{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px;padding:20px 22px}
+.it{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;cursor:pointer;box-shadow:0 2px 8px rgba(27,42,74,.06);transition:transform .15s}
+.it:hover{transform:translateY(-3px)}.it img{width:100%;display:block;aspect-ratio:1240/1754;object-fit:cover;object-position:top}
+.it div{padding:6px 10px;font-size:13px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#empty{margin:60px auto;max-width:560px;text-align:center;color:var(--muted);font-size:18px;line-height:1.6;border:3px dashed #b9cbd3;border-radius:20px;padding:40px}
+#lb{display:none;position:fixed;inset:0;background:rgba(15,25,45,.93);z-index:10;align-items:center;justify-content:center}
+#lb.on{display:flex}#lb img{max-height:94vh;max-width:90vw;box-shadow:0 10px 40px #000;background:#fff}
+#lb button{position:absolute;top:50%;font-size:34px;background:rgba(255,255,255,.15);color:#fff;border:0;border-radius:50%;width:56px;height:56px;cursor:pointer}
+#prev{left:18px}#next{right:18px}#cl{top:18px!important;right:18px;font-size:28px!important}
+#cap{position:absolute;bottom:10px;left:0;right:0;text-align:center;color:#cfe0e8;font-size:15px}
+.drop #wall{outline:4px dashed var(--teal);outline-offset:-10px}
+</style></head><body>
+<header><h1 id="ttl" contenteditable="true" spellcheck="false">Стіна цифрових знаків · 10 клас</h1><div class="s"><span id="cnt">0</span> паспортів</div></header>
+<div class="bar"><input type="file" id="f" accept="image/png,image/jpeg" multiple><button class="btn" id="show">▶ Показ слайдів</button><button class="btn" id="shuf">🔀 Перемішати</button><button class="btn" id="fs">⛶ На весь екран</button><button class="btn" id="clr">Очистити</button><span style="color:var(--muted);font-size:13px">Можна перетягнути файли PNG на сторінку. Назву стіни можна змінити — клацни по ній.</span></div>
+<div id="empty">Додай паспорти учнів (файли <b>.png</b> з конструктора). Усі вони з’являться на стіні; клацни по паспорту, щоб розглянути його, а «Показ слайдів» змінює їх автоматично.</div>
+<div id="wall"></div>
+<div id="lb"><button id="prev">‹</button><img id="big" alt=""><button id="next">›</button><button id="cl">✕</button><div id="cap"></div></div>
+<script>
+var items=[],cur=0,timer=null;
+function add(files){[].slice.call(files).filter(function(f){return /^image\//.test(f.type);}).sort(function(a,b){return a.name.localeCompare(b.name);}).forEach(function(f){var r=new FileReader();r.onload=function(){items.push({n:f.name.replace(/\.[^.]+$/,'').replace(/^Pasport_/,'').replace(/_/g,' '),u:r.result});render();};r.readAsDataURL(f);});}
+function render(){var w=document.getElementById('wall');w.innerHTML='';items.forEach(function(it,i){var d=document.createElement('div');d.className='it';d.innerHTML='<img alt=""><div></div>';d.firstChild.src=it.u;d.lastChild.textContent=it.n;d.onclick=function(){open(i);};w.appendChild(d);});document.getElementById('cnt').textContent=items.length;document.getElementById('empty').style.display=items.length?'none':'block';}
+function open(i){cur=(i+items.length)%items.length;document.getElementById('big').src=items[cur].u;document.getElementById('cap').textContent=items[cur].n+'  ·  '+(cur+1)+' / '+items.length;document.getElementById('lb').classList.add('on');}
+function close(){document.getElementById('lb').classList.remove('on');stop();}
+function stop(){if(timer){clearInterval(timer);timer=null;document.getElementById('show').textContent='▶ Показ слайдів';}}
+document.getElementById('f').onchange=function(){add(this.files);this.value='';};
+document.getElementById('prev').onclick=function(){stop();open(cur-1);};document.getElementById('next').onclick=function(){stop();open(cur+1);};document.getElementById('cl').onclick=close;
+document.getElementById('show').onclick=function(){if(timer){stop();return;}if(!items.length)return;open(0);this_=document.getElementById('show');this_.textContent='⏸ Пауза';timer=setInterval(function(){open(cur+1);},7000);};
+document.getElementById('shuf').onclick=function(){for(var i=items.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=items[i];items[i]=items[j];items[j]=t;}render();};
+document.getElementById('clr').onclick=function(){if(items.length&&!confirm('Прибрати всі паспорти зі стіни?'))return;items=[];render();};
+document.getElementById('fs').onclick=function(){var e=document.documentElement;if(document.fullscreenElement)document.exitFullscreen();else if(e.requestFullscreen)e.requestFullscreen();};
+document.addEventListener('keydown',function(e){if(!document.getElementById('lb').classList.contains('on'))return;if(e.key==='Escape')close();if(e.key==='ArrowRight'){stop();open(cur+1);}if(e.key==='ArrowLeft'){stop();open(cur-1);}});
+['dragover','dragenter'].forEach(function(t){document.addEventListener(t,function(e){e.preventDefault();document.body.classList.add('drop');});});
+['dragleave','drop'].forEach(function(t){document.addEventListener(t,function(e){e.preventDefault();document.body.classList.remove('drop');if(t==='drop')add(e.dataTransfer.files);});});
+render();
+</script></body></html>
