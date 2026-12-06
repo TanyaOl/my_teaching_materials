@@ -1,0 +1,2451 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Урок 3. Лабораторія кольору — практична робота № 3</title>
+<style>
+
+:root{--bg:#f7fbfc;--ink:#1b2a4a;--muted:#5b6b7d;--line:#d3e2e8;--teal:#0e8a9b;--blue:#2457a6;--violet:#6a4bc4;--amber:#f2a93b;--red:#e5575b;--green:#2e9e6b;--tealL:#e6f5f7;--violetL:#f0ecfb;--card:#fff}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;background:#dfeaee;font-family:Arial,Helvetica,sans-serif;color:var(--ink)}
+#wrap{position:fixed;inset:0;display:flex;flex-direction:column}
+#main{flex:1;display:flex;min-height:0}
+#viewport{flex:1;position:relative;overflow:hidden}
+#stage{position:absolute;left:50%;top:50%;width:1280px;height:720px;transform-origin:center;background:var(--bg);box-shadow:0 10px 40px rgba(27,42,74,.18);overflow:hidden;border-radius:6px}
+#notes{width:0;overflow:hidden;background:#fff;border-left:1px solid var(--line);transition:width .3s}
+#notes.open{width:340px}
+#notes .in{width:340px;padding:18px;overflow:auto;height:100%;font-size:15px;line-height:1.5}
+#notes h4{margin:0 0 8px;color:var(--violet)}
+#notes .time{display:inline-block;background:var(--violetL);color:var(--violet);padding:2px 10px;border-radius:99px;font-size:13px;font-weight:bold;margin-bottom:10px}
+
+/* слайди */
+.slide{position:absolute;inset:0;padding:44px 64px 40px;opacity:0;visibility:hidden;transform:translateX(50px);transition:opacity .5s,transform .5s,visibility 0s .5s}
+.slide.on{opacity:1;visibility:visible;transform:none;transition:opacity .5s,transform .5s}
+.slide.past{transform:translateX(-50px)}
+h2.t{margin:0 0 24px;font-size:44px;line-height:1.1}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:0 3px 12px rgba(27,42,74,.07)}
+.tint{background:var(--tealL);border-radius:16px}
+.tintv{background:var(--violetL);border:1px solid #d8cdf3;border-radius:16px}
+.muted{color:var(--muted)}
+sub{font-size:.6em}sup{font-size:.6em}
+.disc{display:inline-flex;align-items:center;justify-content:center;border-radius:50%;color:#fff;font-weight:bold}
+
+/* кроки */
+.rv{opacity:0;transform:translateY(22px) scale(.97);transition:opacity .55s,transform .55s;pointer-events:none}
+.rv.in{opacity:1;transform:none;pointer-events:auto;transition-delay:calc(var(--i,0)*.13s)}
+.grow{opacity:1;transform:scaleX(0);transform-origin:left;transition:transform .8s cubic-bezier(.2,.8,.2,1)}
+.grow.in{transform:none;pointer-events:auto}
+.view{display:none}
+.view.on{display:block;animation:fadeUp .5s}
+@keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@keyframes pop{0%{opacity:0;transform:scale(.6) translateY(20px)}70%{transform:scale(1.06)}100%{opacity:1;transform:none}}
+@keyframes flipin{0%{transform:rotateX(90deg);opacity:0}100%{transform:none;opacity:1}}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
+.slide.on .pop{animation:pop .7s both;animation-delay:var(--d,0s)}
+
+/* таблиці */
+table{border-collapse:collapse;width:100%;font-size:22px}
+th{background:var(--teal);color:#fff;padding:12px 14px;font-size:20px}
+td{border:1px solid var(--line);padding:12px 14px;background:#fff}
+td.rl{background:var(--tealL);font-weight:bold}
+.flip{cursor:pointer;color:var(--violet);font-weight:bold;text-align:center;font-size:26px;user-select:none}
+.flip.open{color:var(--ink);font-size:20px;background:#eaf7f0;animation:flipin .5s}
+.mono{font-family:Consolas,Menlo,monospace}
+.kt td{padding:5px 12px}.kt th{padding:8px 12px}
+.ctl{white-space:nowrap}#bar{flex-wrap:nowrap}
+
+/* керування всередині слайдів */
+input[type=text],select{font:inherit;font-size:24px;padding:8px 12px;border:2px solid #b9cbd3;border-radius:12px;background:#fff;color:var(--ink)}
+input[type=text]:focus,select:focus{outline:none;border-color:var(--teal)}
+.btn{font:inherit;font-weight:bold;font-size:18px;padding:8px 16px;border-radius:12px;border:2px solid var(--blue);background:#fff;color:var(--blue);cursor:pointer}
+.btn:hover{background:var(--blue);color:#fff}
+.btn.on{background:var(--teal);border-color:var(--teal);color:#fff}
+.tabs{position:absolute;right:64px;top:44px;display:flex;gap:8px}
+.tabs .btn{font-size:16px;padding:6px 12px}
+
+/* таймер-віджет */
+.mt{display:inline-flex;align-items:center;gap:12px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:8px 14px}
+.mt b{font-size:34px;font-family:Consolas,Menlo,monospace;min-width:92px;color:var(--ink)}
+.mt .l{font-size:16px;color:var(--violet);font-weight:bold;max-width:380px}
+.mt.end b{color:var(--red);animation:pulse .6s infinite}
+.mt button{font:inherit;font-size:18px;border:1px solid var(--line);background:var(--tealL);border-radius:10px;padding:6px 12px;cursor:pointer}
+
+/* нижня панель */
+#bar{background:#fff;border-top:1px solid var(--line);padding:8px 14px;display:flex;gap:14px;align-items:center;font-size:14px}
+#tl{flex:1;position:relative;display:flex;gap:3px;height:34px}
+#tl .seg{border-radius:8px;background:#e8f0f3;display:flex;align-items:center;justify-content:center;font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;position:relative;transition:background .3s,color .3s;cursor:default}
+#tl .seg.on{background:var(--teal);color:#fff;font-weight:bold}
+#tl .seg.done{background:#bfe3e8;color:#2c6a74}
+#clock{position:absolute;top:-3px;bottom:-3px;width:3px;background:var(--violet);border-radius:3px;left:0;transition:left 1s linear}
+.ctl button{font:inherit;font-size:15px;border:1px solid var(--line);background:#fff;border-radius:10px;padding:6px 11px;cursor:pointer;color:var(--ink)}
+.ctl button:hover{background:var(--tealL)}
+#sched{min-width:130px;text-align:center;font-weight:bold}
+#cnt{min-width:70px;text-align:center;color:var(--muted)}
+#over,#help{position:fixed;inset:0;background:rgba(27,42,74,.82);display:none;align-items:center;justify-content:center;z-index:20}
+#over.on,#help.on{display:flex}
+#over .g{display:grid;grid-template-columns:repeat(4,230px);gap:12px;max-height:88vh;overflow:auto;padding:10px}
+#over .g div{background:#fff;border-radius:12px;padding:12px 14px;cursor:pointer;font-size:15px}
+#over .g div:hover{outline:3px solid var(--teal)}
+#over .g b{color:var(--teal)}
+#help .box{background:#fff;border-radius:18px;padding:26px 34px;max-width:560px;font-size:17px;line-height:1.8}
+kbd{background:#eef3f5;border:1px solid var(--line);border-radius:6px;padding:1px 8px;font-family:inherit;font-weight:bold}
+@media (prefers-reduced-motion:reduce){.rv,.slide,.grow{transition:none!important}.slide.on .pop{animation:none}}
+.pxg i{display:block;width:17px;height:17px}td.rl{text-align:left;font-weight:bold}input[type=range]{accent-color:#0e8a9b}.pxg i{display:block;width:17px;height:17px}
+.btn.lnk{text-decoration:none;display:inline-block}
+.btn.lnk:hover{color:#fff}
+.lnkt{word-break:break-all;color:var(--muted);margin-top:4px}
+canvas.qr{border:2px solid #cfdde3;border-radius:8px;background:#fff;display:block;margin:0 auto}
+.ck{display:flex;gap:18px;align-items:center;padding:20px 24px;font:inherit;font-size:27px;text-align:left;cursor:pointer;color:var(--ink)}
+.ck .bx{font-size:48px;color:var(--teal);line-height:1}
+.ck.on{background:#eaf7f0;border-color:var(--green)}
+.ck.on .bx{color:var(--green)}
+.bitb{font:inherit;font-weight:bold;font-size:34px;width:92px;height:96px;border-radius:14px;border:3px solid #b9cbd3;background:#fff;color:var(--ink);cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.1}
+.bitb small{font-size:15px;color:var(--muted);font-weight:normal}
+.bitb.on{background:var(--teal);border-color:var(--teal);color:#fff}.bitb.on small{color:#e6f5f7}
+.orbit{animation:orb 6s linear infinite}
+@keyframes orb{to{transform:rotate(360deg)}}
+#lk{position:fixed;inset:0;background:rgba(27,42,74,.82);display:none;align-items:center;justify-content:center;z-index:30}
+#lk.on{display:flex}
+#lk .box{background:#fff;border-radius:18px;padding:22px 30px;width:780px;max-width:94vw;max-height:94vh;overflow:auto;font-size:16px}
+#lk label{display:block;font-weight:bold;margin-top:12px;font-size:16px}
+#lk input{width:100%;font-size:16px;padding:8px 10px;margin-top:4px}
+#lk .warn{color:#b36b00;font-size:14px;font-weight:normal}
+#lk .row{display:flex;gap:10px;margin-top:18px}
+.nt p{margin:0 0 10px}.nt .k{display:block;font-weight:bold;color:var(--teal);font-size:13px;text-transform:uppercase;letter-spacing:.04em}
+.nt .ok{background:#eaf7f0;border-radius:8px;padding:6px 10px}.nt .x{background:#fff6e5;border-radius:8px;padding:6px 10px;font-size:14px}
+@media (max-width:900px){#bar{flex-wrap:wrap}#tl{display:none}}
+
+@keyframes nf{0%,100%{transform:scale(1.35)}50%{transform:scale(.3)}}
+.nf{animation:nf 4s ease-in-out infinite}
+
+#eye-ov{display:none;position:absolute;left:0;top:0;right:0;bottom:0;background:#f7fbfc;z-index:30;padding:30px 60px}
+#eye-ov.on{display:block}
+
+#mood-ov{display:none;position:absolute;left:0;top:0;right:0;bottom:0;background:#f7fbfc;z-index:30;padding:30px 60px}
+#mood-ov.on{display:block}
+
+.mt-tile{transition:transform .15s,box-shadow .15s}.mt-tile:hover{transform:translateY(-4px)}
+.mt-tile.sel{box-shadow:0 0 0 6px #1b2a4a,0 10px 24px rgba(27,42,74,.35)!important;transform:scale(1.04)}
+#mq{position:absolute;left:0;top:0;right:0;bottom:0;background:rgba(27,42,74,.45);z-index:5;align-items:center;justify-content:center}
+#mq-card{width:780px;background:#fff;border-radius:28px;border-top:14px solid #ccc;padding:30px 40px 32px;text-align:center;box-shadow:0 20px 50px rgba(0,0,0,.3)}
+#mq-card.in{animation:mqPop .35s ease}
+#mq-sw{width:64px;height:64px;border-radius:50%;margin:-62px auto 10px;border:5px solid #fff;box-shadow:0 4px 12px rgba(0,0,0,.25)}
+#mq-m{font-size:34px;font-weight:bold;color:#1b2a4a;line-height:1.15}
+#mq-d{font-size:23px;color:#5b6b7d;line-height:1.3;margin:8px 0 16px}
+#mq-lab{font-size:20px;color:#5b6b7d;letter-spacing:.04em;text-transform:uppercase;border-top:2px solid #e3ecf0;padding-top:14px}
+#mq-q{font-size:36px;font-weight:bold;line-height:1.25;margin-top:8px;min-height:110px;display:flex;align-items:center;justify-content:center;color:#1b2a4a}
+#mq-q.in{animation:mqIn .45s ease}
+@keyframes mqPop{from{opacity:0;transform:translateY(24px) scale(.94)}to{opacity:1;transform:none}}
+@keyframes mqIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+
+</style>
+</head>
+<body>
+<div id="wrap">
+ <div id="main">
+  <div id="viewport">
+   <div id="stage">
+<!-- 1 -->
+<section class="slide" data-steps="0">
+  <div style="position:absolute;right:-180px;top:-200px;width:620px;height:620px;border-radius:50%;background:#eaf4f6"></div>
+  <div style="position:absolute;left:64px;top:60px;width:700px">
+    <div style="color:var(--teal);font-weight:bold;letter-spacing:.06em;font-size:20px" class="pop">ІНФОРМАТИКА · 10 КЛАС · ПРАКТИЧНА РОБОТА № 3</div>
+    <h1 class="pop" style="--d:.15s;font-size:72px;line-height:1.04;margin:18px 0 18px">Лабораторія кольору</h1>
+    <div class="pop" style="--d:.3s;font-size:30px;color:var(--blue);line-height:1.25">Опрацювання колірних моделей у векторному графічному редакторі</div>
+    <div style="display:flex;gap:12px;margin-top:40px">
+      <span class="pop" style="--d:.5s;padding:9px 22px;border-radius:99px;border:2px solid #b9cbd3;font-weight:bold;color:var(--muted);font-size:20px">КОД</span>
+      <span class="pop" style="--d:.6s;padding:9px 22px;border-radius:99px;border:2px solid #b9cbd3;font-weight:bold;color:var(--muted);font-size:20px">СИМВОЛ</span>
+      <span class="pop" style="--d:.7s;padding:9px 22px;border-radius:99px;border:2px solid #b9cbd3;font-weight:bold;color:var(--muted);font-size:20px">ПІКСЕЛЬ</span>
+      <span class="pop" style="--d:.8s;padding:9px 22px;border-radius:99px;background:var(--teal);color:#fff;font-weight:bold;font-size:20px">КОЛІР</span>
+    </div>
+    <div class="pop" style="--d:.9s;margin-top:30px;font-size:22px;color:var(--muted)">Завершальний урок проєкту «Паспорт цифрового знака»</div>
+  </div>
+  <div class="pop" style="--d:.6s;position:absolute;right:96px;top:120px;width:380px;height:380px;border-radius:50%;background:conic-gradient(#f00,#ff0,#0f0,#0ff,#00f,#f0f,#f00)"><div style="position:absolute;inset:92px;border-radius:50%;background:#f7fbfc"></div><div class="mono" style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:38px;font-weight:bold;color:#b36b00"><span style="background:#FFA500;color:#fff;padding:12px 22px;border-radius:16px;text-shadow:0 1px 2px rgba(0,0,0,.3)">#FFA500</span></div></div>
+</section>
+
+<!-- 2 -->
+<section class="slide" data-steps="0">
+  <h2 class="t" style="margin-bottom:18px">Паспорт цифрового знака: три розділи</h2>
+  <div style="display:flex;gap:34px;align-items:flex-start">
+    <div style="flex:1.15">
+      <div class="card" style="padding:12px 20px;display:flex;gap:16px;align-items:center"><span class="disc" style="width:58px;height:58px;background:var(--teal);font-size:30px;flex:none">1</span><div><div style="font-size:27px;font-weight:bold">Кодування символів</div><div class="muted" style="font-size:21px">«Код мого девізу» · урок 1</div></div></div>
+      <div class="card" style="margin-top:12px;padding:12px 20px;display:flex;gap:16px;align-items:center"><span class="disc" style="width:58px;height:58px;background:var(--blue);font-size:30px;flex:none">2</span><div><div style="font-size:27px;font-weight:bold">Кодування зображень</div><div class="muted" style="font-size:21px">«Мій знак у пікселях» · урок 2</div></div></div>
+      <div class="card" style="margin-top:12px;padding:12px 20px;display:flex;gap:16px;align-items:center;border:3px solid var(--violet);background:var(--violetL)"><span class="disc" style="width:58px;height:58px;background:var(--violet);font-size:30px;flex:none">3</span><div><div style="font-size:27px;font-weight:bold">Колір знака</div><div class="muted" style="font-size:21px">«Колір мого знака» · <b style="color:var(--violet)">сьогодні</b></div></div></div>
+      <div class="tint" style="margin-top:18px;padding:14px 22px;font-size:23px;line-height:1.4"><b>Мета уроку:</b> задавати колір у різних моделях, виконати практичну роботу у векторному редакторі й зібрати готовий Паспорт.</div>
+    </div>
+    <div style="flex:1">
+      <div style="border:3px solid #d3e2e8;border-radius:18px;overflow:hidden;background:#fff">
+        <div style="background:linear-gradient(90deg,#0e8a9b,#2457a6 60%,#6a4bc4);color:#fff;padding:10px 16px"><div style="font-size:13px;font-weight:bold;letter-spacing:.04em">ІНФОРМАТИКА · 10 КЛАС · ПРОЄКТ</div><div style="font-size:24px;font-weight:bold">ПАСПОРТ ЦИФРОВОГО ЗНАКА</div></div>
+        <div style="padding:12px;display:grid;grid-template-columns:1fr 1fr;gap:10px">
+          <div style="grid-column:1/3;border:2px solid #d3e2e8;border-radius:12px;padding:8px 12px"><div style="font-weight:bold;color:var(--teal);font-size:16px">1 · Код девізу</div><div class="mono" style="font-size:17px;margin-top:2px">Б І Т &nbsp; U+0411 U+0406 U+0422</div></div>
+          <div style="border:2px solid #d3e2e8;border-radius:12px;padding:8px 12px"><div style="font-weight:bold;color:var(--blue);font-size:16px">2 · Знак у пікселях</div><div style="margin-top:6px"><div class="pxg" style="display:grid;grid-template-columns:repeat(8,17px);gap:1px;width:fit-content"><i style="background:#FFF3D6"></i><i style="background:#FFF3D6"></i><i style="background:#2457A6"></i><i style="background:#2457A6"></i><i style="background:#2457A6"></i><i style="background:#2457A6"></i><i style="background:#FFF3D6"></i><i style="background:#FFF3D6"></i><i style="background:#FFF3D6"></i><i style="background:#2457A6"></i><i style="background:#FFF3D6"></i><i style="background:#FFF3D6"></i><i style="background:#FFF3D6"></i><i style="background:#FFF3D6"></i><i style="background:#2457A6"></i><i style="background:#FFF3D6"></i><i style="background:#2457A6"></i><i style="background:#FFF3D6"></i><i style="background:#2457A6"></i><i style="background:#FFF3D6"></i><i style="background:#FFF3D6"></i><i style="background:#2457A6"></i><i style="background:#FFF3D6"></i><i style="background:#2457A6"></i><i style="background:#2457A6"></i><i style="background:#FFF3D6"></i><i style="background:#FFF3D6"></i><i style="background:#FFF3D6"></i><i style="background:#FFF3D6"></i><i style="background:#FFF3D6"></i><i style="background:#FFF3D6"></i><i style="background:#2457A6"></i><i style="background:#2457A6"></i><i style="background:#FFF3D6"></i><i style="background:#2457A6"></i><i style="background:#FFF3D6"></i><i style="background:#FFF3D6"></i><i style="background:#2457A6"></i><i style="background:#FFF3D6"></i><i style="background:#2457A6"></i><i style="background:#2457A6"></i><i style="background:#FFF3D6"></i><i style="background:#FFF3D6"></i><i style="background:#2457A6"></i><i style="background:#2457A6"></i><i style="background:#FFF3D6"></i><i style="background:#FFF3D6"></i><i style="background:#2457A6"></i><i style="background:#FFF3D6"></i><i style="background:#2457A6"></i><i style="background:#FFF3D6"></i><i style="background:#FFF3D6"></i><i style="background:#FFF3D6"></i><i style="background:#FFF3D6"></i><i style="background:#2457A6"></i><i style="background:#FFF3D6"></i><i style="background:#FFF3D6"></i><i style="background:#FFF3D6"></i><i style="background:#2457A6"></i><i style="background:#2457A6"></i><i style="background:#2457A6"></i><i style="background:#2457A6"></i><i style="background:#FFF3D6"></i><i style="background:#FFF3D6"></i></div></div></div>
+          <div style="border:3px solid var(--violet);border-radius:12px;padding:8px 12px"><div style="font-weight:bold;color:var(--violet);font-size:16px">3 · Колір знака</div><div style="display:flex;gap:8px;margin-top:8px"><span style="width:56px;height:44px;border-radius:8px;border:2px solid #b9cbd3;background:#2457A6"></span><span style="width:56px;height:44px;border-radius:8px;border:2px solid #b9cbd3;background:#FFF3D6"></span></div><div class="mono" style="font-size:14px;margin-top:8px">#2457A6<br>#FFF3D6</div></div>
+        </div>
+      </div>
+      <div class="muted" style="font-size:19px;margin-top:8px;text-align:center">Приклад готового Паспорта</div>
+    </div>
+  </div>
+</section>
+
+<!-- 3 -->
+<section class="slide" data-steps="0">
+  <h2 class="t" style="margin-bottom:16px">Правила безпеки за комп’ютером</h2>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px"><div class="card" style="padding:14px 20px;display:flex;gap:18px;align-items:center;height:112px"><span class="disc" style="width:64px;height:64px;background:var(--teal);font-size:32px;flex:none">🪑</span><span style="font-size:25px;line-height:1.2"><b>Сиди правильно</b><br><span class="muted" style="font-size:20px">спина пряма, екран на відстані витягнутої руки</span></span></div><div class="card" style="padding:14px 20px;display:flex;gap:18px;align-items:center;height:112px"><span class="disc" style="width:64px;height:64px;background:var(--blue);font-size:32px;flex:none">🔌</span><span style="font-size:25px;line-height:1.2"><b>Не чіпай дроти й розетки</b><br><span class="muted" style="font-size:20px">вмикай і вимикай техніку лише з дозволу вчителя</span></span></div><div class="card" style="padding:14px 20px;display:flex;gap:18px;align-items:center;height:112px"><span class="disc" style="width:64px;height:64px;background:var(--violet);font-size:32px;flex:none">💧</span><span style="font-size:25px;line-height:1.2"><b>Сухі руки, чистий стіл</b><br><span class="muted" style="font-size:20px">не їж і не пий біля комп’ютера</span></span></div><div class="card" style="padding:14px 20px;display:flex;gap:18px;align-items:center;height:112px"><span class="disc" style="width:64px;height:64px;background:var(--teal);font-size:32px;flex:none">🌐</span><span style="font-size:25px;line-height:1.2"><b>Працюй лише з потрібним</b><br><span class="muted" style="font-size:20px">без дозволу вчителя не відкривай сторонніх сайтів і файлів</span></span></div><div class="card" style="padding:14px 20px;display:flex;gap:18px;align-items:center;height:112px"><span class="disc" style="width:64px;height:64px;background:var(--blue);font-size:32px;flex:none">👀</span><span style="font-size:25px;line-height:1.2"><b>Бережи очі</b><br><span class="muted" style="font-size:20px">роби паузи, відводь погляд від екрана</span></span></div><div class="card" style="padding:14px 20px;display:flex;gap:18px;align-items:center;height:112px"><span class="disc" style="width:64px;height:64px;background:var(--violet);font-size:32px;flex:none">🚨</span><span style="font-size:25px;line-height:1.2"><b>Щось не так?</b><br><span class="muted" style="font-size:20px">іскри, дим, запах, збій — одразу скажи вчителю</span></span></div></div>
+</section>
+
+<!-- 4 -->
+<section class="slide" data-steps="4">
+  <h2 class="t" style="margin-bottom:18px">Один колір — чотири записи</h2>
+  <div style="display:flex;gap:34px;align-items:flex-start">
+    <div style="flex:.8;text-align:center"><div style="width:250px;height:250px;border-radius:24px;background:#FFA500;margin:0 auto;border:3px solid #e1c07a"></div><div style="font-size:28px;font-weight:bold;margin-top:12px;color:#b36b00">Помаранчевий</div></div>
+    <div style="flex:1.25">
+      <div class="card rv" data-s="1" style="padding:12px 22px;display:flex;gap:18px;align-items:center"><span style="width:110px;font-size:28px;font-weight:bold;color:var(--blue)">RGB</span><span class="mono" style="font-size:32px">255, 165, 0</span></div>
+      <div class="card rv" data-s="2" style="padding:12px 22px;display:flex;gap:18px;align-items:center;margin-top:12px"><span style="width:110px;font-size:28px;font-weight:bold;color:var(--teal)">HSL</span><span class="mono" style="font-size:32px">≈39°, 100%, 50%</span></div>
+      <div class="card rv" data-s="3" style="padding:12px 22px;display:flex;gap:18px;align-items:center;margin-top:12px"><span style="width:110px;font-size:28px;font-weight:bold;color:var(--violet)">CMYK</span><span class="mono" style="font-size:32px">0, 35, 100, 0</span><span class="muted" style="font-size:17px;line-height:1.15">демонстраційне<br>наближення</span></div>
+      <div class="card rv" data-s="4" style="padding:12px 22px;display:flex;gap:18px;align-items:center;margin-top:12px"><span style="width:110px;font-size:28px;font-weight:bold;color:var(--ink)">HEX</span><span class="mono" style="font-size:32px">#FFA500</span></div>
+    </div>
+  </div>
+  <div class="tintv" style="margin-top:24px;padding:16px 30px;font-size:30px"><b>Гіпотеза:</b> колір той самий, а числа різні. Чому?</div>
+</section>
+
+<!-- 5 -->
+<section class="slide" data-steps="5">
+  <h2 class="t" style="margin-bottom:14px">Що таке колір?</h2>
+  <div class="tintv" style="padding:14px 28px;font-size:32px"><b>Колір — це відчуття світла.</b> Світло — електромагнітні хвилі різної довжини.</div>
+  <div class="card rv" data-s="1" style="margin-top:14px;padding:14px 24px"><div style="height:56px;border-radius:12px;background:linear-gradient(90deg,#6a00d6,#2a4bff,#00b7ff,#14c46a,#f2e600,#ff9f00,#ff1f1f)"></div>
+    <div style="display:flex;justify-content:space-between;font-size:20px;margin-top:6px" class="muted"><span>короткі хвилі</span><span>довжина хвилі → колір</span><span>довгі хвилі</span></div></div>
+  <div class="rv" data-s="2" style="display:flex;gap:16px;margin-top:14px;font-size:24px">
+    <div class="card" style="flex:1;padding:12px 18px;display:flex;gap:14px;align-items:center"><span style="width:46px;height:46px;border-radius:50%;background:#ff3b3b;flex:none"></span><span><b>L</b> — довгі хвилі<br><span class="muted" style="font-size:19px">найкраще реагують на червоне</span></span></div>
+    <div class="card" style="flex:1;padding:12px 18px;display:flex;gap:14px;align-items:center"><span style="width:46px;height:46px;border-radius:50%;background:#1fc35a;flex:none"></span><span><b>M</b> — середні хвилі<br><span class="muted" style="font-size:19px">найкраще реагують на зелене</span></span></div>
+    <div class="card" style="flex:1;padding:12px 18px;display:flex;gap:14px;align-items:center"><span style="width:46px;height:46px;border-radius:50%;background:#2457ff;flex:none"></span><span><b>S</b> — короткі хвилі<br><span class="muted" style="font-size:19px">найкраще реагують на синє</span></span></div></div>
+  <div class="rv" data-s="3" style="margin-top:16px;text-align:center;font-size:32px"><span class="muted" style="font-size:22px">Сітківка ока має 3 типи колбочок. Тому в RGB три канали — </span><b>3 сигнали → мозок → колір</b></div>
+  <div class="card rv" data-s="4" style="margin-top:14px;padding:12px 24px;display:flex;gap:18px;align-items:center;font-size:27px"><span style="width:56px;height:56px;border-radius:12px;background:#6b7a99;color:#fff;font-size:20px;font-weight:bold;line-height:1.1;display:flex;align-items:center;justify-content:center;text-align:center;flex:none">12<br>34</span><span><b>Комп’ютер бачить лише числа.</b> Колірна модель — правило, як записати колір числами.</span></div>
+  <div class="tint rv" data-s="5" style="margin-top:12px;padding:12px 26px;font-size:27px;text-align:center">Різні моделі — різні правила запису. Тому <b>один колір має кілька записів</b>.</div>
+</section>
+
+<!-- 6 -->
+<section class="slide" data-steps="0">
+  <h2 class="t" style="margin-bottom:10px">Два способи отримати колір: збери кола</h2>
+  <div style="display:flex;gap:26px">
+    <div class="card" style="flex:1;padding:10px 18px;text-align:center"><div style="font-size:32px;font-weight:bold;color:var(--blue)">RGB — світлова модель</div>
+      <div class="muted" style="font-size:21px;line-height:1.25;margin:2px 0 6px">Адитивне змішування червоного, зеленого й синього світла для цифрових екранів</div>
+      <canvas id="mx-a" class="mxc" width="300" height="240" style="width:380px;height:304px;touch-action:none;cursor:grab;border-radius:10px;border:2px solid #b9cbd3"></canvas>
+      <div class="mxb" id="mb-a" style="margin:4px 0"></div>
+      <div id="mc-a" style="font-size:24px;font-weight:bold;min-height:30px">R + G + B = білий</div>
+      <div class="muted" style="font-size:20px">Головне призначення: дисплеї, смартфони, монітори</div></div>
+    <div class="card" style="flex:1;padding:10px 18px;text-align:center"><div style="font-size:32px;font-weight:bold;color:var(--violet)">CMYK — фарбова модель</div>
+      <div class="muted" style="font-size:21px;line-height:1.25;margin:2px 0 6px">Субтрактивне поглинання світла шарами напівпрозорих фарб для друку на папері</div>
+      <canvas id="mx-s" class="mxc" width="300" height="240" style="width:380px;height:304px;touch-action:none;cursor:grab;border-radius:10px;border:2px solid #b9cbd3"></canvas>
+      <div class="mxb" id="mb-s" style="margin:4px 0"></div>
+      <div id="mc-s" style="font-size:24px;font-weight:bold;min-height:30px">C + M + Y ≈ брудний темний</div>
+      <div class="muted" style="font-size:20px">Головне призначення: поліграфія, друк на папері</div></div>
+  </div>
+</section>
+
+<!-- 7 -->
+<section class="slide" data-steps="0">
+  <h2 class="t" style="margin-bottom:8px">Модель RGB: три канали по 8 бітів</h2>
+  <div class="tintv" style="margin:0 0 12px;padding:8px 22px;font-size:24px"><b>RGB — світлова (адитивна) модель.</b> Призначення: дисплеї, смартфони, монітори — усе, що випромінює світло.</div>
+  <div style="display:flex;gap:30px">
+    <div style="width:330px"><div id="rg-sw" style="height:230px;border-radius:20px;border:3px solid #cfdde3;background:rgb(255,165,0)"></div>
+      <div id="rg-v" class="mono" style="font-size:28px;font-weight:bold;margin-top:12px;text-align:center">RGB(255, 165, 0)</div>
+      <div id="rg-hex" class="mono" style="font-size:44px;font-weight:bold;margin-top:4px;text-align:center;color:var(--violet)">#FFA500</div></div>
+    <div style="flex:1">
+      <div class="card" style="padding:14px 22px">
+        <div style="display:grid;grid-template-columns:44px 1fr 80px 70px 140px;gap:12px;align-items:center;font-size:26px">
+          <b style="color:#d62828">R</b><input type="range" id="rg-r" min="0" max="255" value="255"><b class="mono" id="rg-nr">255</b><b class="mono" id="rg-hr" style="color:var(--violet)">FF</b><span class="mono" id="rg-br" style="font-size:20px">11111111</span>
+          <b style="color:#2e9e6b">G</b><input type="range" id="rg-g" min="0" max="255" value="165"><b class="mono" id="rg-ng">165</b><b class="mono" id="rg-hg" style="color:var(--violet)">A5</b><span class="mono" id="rg-bg" style="font-size:20px">10100101</span>
+          <b style="color:#2457a6">B</b><input type="range" id="rg-b" min="0" max="255" value="0"><b class="mono" id="rg-nb">0</b><b class="mono" id="rg-hb" style="color:var(--violet)">00</b><span class="mono" id="rg-bb" style="font-size:20px">00000000</span>
+        </div>
+        <div class="muted" style="font-size:18px;margin-top:6px">число 0–255 · шістнадцятковий запис · двійковий код (8 бітів)</div>
+      </div>
+      <div id="rg-pre" style="margin-top:14px;display:flex;gap:8px;flex-wrap:wrap"></div>
+      <div class="tint" style="margin-top:14px;padding:14px 22px;font-size:25px;line-height:1.4"><b>3 × 8 = 24 біти</b> (True Color) · <b>256³ = 16 777 216</b> кольорів<br><span style="font-size:19px">R+G = жовтий (255, 255, 0) · G+B = блакитний (0, 255, 255) · R+B = пурпуровий (255, 0, 255)</span><div style="display:flex;gap:14px;margin-top:8px;font-size:18px;align-items:center"><span style="width:50px;height:30px;border:2px solid #b9cbd3;border-radius:6px;background:#fff"></span>білий RGB(255, 255, 255)<span style="width:50px;height:30px;border-radius:6px;background:#000"></span>чорний RGB(0, 0, 0)</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 8 -->
+<section class="slide" data-steps="4">
+  <h2 class="t" style="margin-bottom:10px">Розшифровуємо #FFA500</h2>
+  <div style="display:flex;gap:6px;justify-content:center;font-size:24px;margin-bottom:8px" class="mono"><span style="display:inline-block;min-width:36px;text-align:center;border:2px solid #b9cbd3;border-radius:8px;background:#fff;color:#1b2a4a">0</span><span style="display:inline-block;min-width:36px;text-align:center;border:2px solid #b9cbd3;border-radius:8px;background:#fff;color:#1b2a4a">1</span><span style="display:inline-block;min-width:36px;text-align:center;border:2px solid #b9cbd3;border-radius:8px;background:#fff;color:#1b2a4a">2</span><span style="display:inline-block;min-width:36px;text-align:center;border:2px solid #b9cbd3;border-radius:8px;background:#fff;color:#1b2a4a">3</span><span style="display:inline-block;min-width:36px;text-align:center;border:2px solid #b9cbd3;border-radius:8px;background:#fff;color:#1b2a4a">4</span><span style="display:inline-block;min-width:36px;text-align:center;border:2px solid #b9cbd3;border-radius:8px;background:#fff;color:#1b2a4a">5</span><span style="display:inline-block;min-width:36px;text-align:center;border:2px solid #b9cbd3;border-radius:8px;background:#fff;color:#1b2a4a">6</span><span style="display:inline-block;min-width:36px;text-align:center;border:2px solid #b9cbd3;border-radius:8px;background:#fff;color:#1b2a4a">7</span><span style="display:inline-block;min-width:36px;text-align:center;border:2px solid #b9cbd3;border-radius:8px;background:#fff;color:#1b2a4a">8</span><span style="display:inline-block;min-width:36px;text-align:center;border:2px solid #b9cbd3;border-radius:8px;background:#fff;color:#1b2a4a">9</span><span style="display:inline-block;min-width:36px;text-align:center;border:2px solid #b9cbd3;border-radius:8px;background:#fff;color:#2457a6">A</span><span style="display:inline-block;min-width:36px;text-align:center;border:2px solid #b9cbd3;border-radius:8px;background:#fff;color:#2457a6">B</span><span style="display:inline-block;min-width:36px;text-align:center;border:2px solid #b9cbd3;border-radius:8px;background:#fff;color:#2457a6">C</span><span style="display:inline-block;min-width:36px;text-align:center;border:2px solid #b9cbd3;border-radius:8px;background:#fff;color:#2457a6">D</span><span style="display:inline-block;min-width:36px;text-align:center;border:2px solid #b9cbd3;border-radius:8px;background:#fff;color:#2457a6">E</span><span style="display:inline-block;min-width:36px;text-align:center;border:2px solid #b9cbd3;border-radius:8px;background:#fff;color:#2457a6">F</span></div>
+  <div style="display:flex;gap:14px;justify-content:center;align-items:center;font-size:64px;font-weight:bold">
+    <span class="mono" style="color:#8aa0ab">#</span>
+    <span class="mono card" style="padding:4px 24px;background:#1b2a4a;color:#fff">FF</span><span class="mono card" style="padding:4px 24px;background:#1b2a4a;color:#fff">A5</span><span class="mono card" style="padding:4px 24px;background:#1b2a4a;color:#fff">00</span></div>
+  <div style="display:flex;gap:20px;justify-content:center;margin-top:20px;font-size:24px;line-height:1.35">
+    <div class="card rv" data-s="1" style="padding:12px 20px;text-align:center"><div style="font-size:26px;font-weight:bold;color:#d62828">R = 255</div><b class="mono">255 : 16 = 15, ост. 15</b><br>15 → F, 15 → F → <b class="mono" style="color:#d62828;font-size:34px">FF</b><div class="muted" style="font-size:17px">15·16 + 15 = 255</div></div>
+    <div class="card rv" data-s="2" style="padding:12px 20px;text-align:center"><div style="font-size:26px;font-weight:bold;color:#2e9e6b">G = 165</div><b class="mono">165 : 16 = 10, ост. 5</b><br>10 → A, 5 → 5 → <b class="mono" style="color:#2e9e6b;font-size:34px">A5</b><div class="muted" style="font-size:17px">10·16 + 5 = 165 ✓</div></div>
+    <div class="card rv" data-s="3" style="padding:12px 20px;text-align:center"><div style="font-size:26px;font-weight:bold;color:#2457a6">B = 0</div><b class="mono">0 : 16 = 0, ост. 0</b><br>0 → 0, 0 → 0 → <b class="mono" style="color:#2457a6;font-size:34px">00</b><div class="muted" style="font-size:17px">два розряди завжди</div></div></div>
+  <div class="rv" data-s="4" style="text-align:center;margin-top:16px"><span class="tintv mono" style="display:inline-block;padding:10px 28px;font-size:30px;font-weight:bold">#FFA500 = RGB(255, 165, 0) <span style="display:inline-block;width:46px;height:30px;border-radius:8px;background:#FFA500;vertical-align:middle;margin-left:8px"></span></span></div>
+  <div style="text-align:center;margin-top:14px;font-size:28px;line-height:1.4;color:var(--ink)"><b>HEX — компактний веб-код:</b> не окрема модель, а <b>шістнадцятковий запис RGB</b> (<b class="mono">#RRGGBB</b>) для зручного розміщення в HTML та CSS.<br><span style="font-size:26px"><b>Призначення:</b> веб-розробка та веб-дизайн</span></div>
+</section>
+
+<!-- 9 -->
+<section class="slide" data-steps="0">
+  <h2 class="t" style="margin-bottom:12px">HSL: тон, насиченість, світлість</h2>
+  <div style="display:flex;gap:30px">
+    <div style="position:relative;width:400px;height:420px;flex:none">
+      <div id="hs-ring" style="position:absolute;left:20px;top:10px;width:380px;height:380px;border-radius:50%;background:conic-gradient(#f00,#ff0,#0f0,#0ff,#00f,#f0f,#f00)"><div style="position:absolute;inset:70px;border-radius:50%;background:#f7fbfc"></div>
+        <div id="hs-mk" style="position:absolute;left:50%;top:50%;width:0;height:0"><div style="position:absolute;left:-17px;top:-175px;width:34px;height:34px;border-radius:50%;border:5px solid #fff;box-shadow:0 0 0 3px #1b2a4a;background:#fff" id="hs-dot"></div></div>
+        <div id="hs-sw" style="position:absolute;inset:100px;border-radius:50%;border:3px solid #cfdde3"></div></div>
+      <b class="mono" style="position:absolute;left:190px;top:-8px;font-size:20px">R 0°</b>
+      <b class="mono" style="position:absolute;left:342px;top:90px;font-size:20px;background:#fff;border-radius:8px;padding:0 4px">Y 60°</b>
+      <b class="mono" style="position:absolute;left:342px;top:288px;font-size:20px;background:#fff;border-radius:8px;padding:0 4px">G 120°</b>
+      <b class="mono" style="position:absolute;left:-2px;top:288px;font-size:20px;background:#fff;border-radius:8px;padding:0 4px">B 240°</b>
+    </div>
+    <div style="flex:1">
+      <div class="card" style="padding:14px 22px"><div style="display:grid;grid-template-columns:130px 1fr 90px;gap:12px;align-items:center;font-size:25px">
+        <b style="color:var(--blue)">H · тон</b><input type="range" id="hs-h" min="0" max="359" value="39"><b class="mono" id="hs-hv">39°</b>
+        <b style="color:var(--teal)">S · насич.</b><input type="range" id="hs-s" min="0" max="100" value="100"><b class="mono" id="hs-sv">100%</b>
+        <b style="color:var(--violet)">L · світл.</b><input type="range" id="hs-l" min="0" max="100" value="50"><b class="mono" id="hs-lv">50%</b></div></div>
+      <div id="hs-out" class="mono" style="margin-top:14px;font-size:22px;font-weight:bold;text-align:center">HSL(39°, 100%, 50%) → RGB(255, 166, 0)</div>
+      <div class="tint" style="margin-top:14px;padding:14px 22px;font-size:24px;line-height:1.4"><b>H · тон</b> — місце на колірному колі, 0–360°. <b>S · насиченість</b> — 0–100 %. <b>L · світлість</b> — 0–100 %.</div>
+      <div class="tintv" style="margin-top:12px;padding:12px 22px;font-size:24px">Помаранчевий ≈ <b>39°</b>: між червоним (0°) і жовтим (60°)</div>
+      <div style="margin-top:12px;font-size:25px;line-height:1.4;color:var(--ink)"><b>HSL — перцепційна модель:</b> описує колір через тон, насиченість і світлість для інтуїтивного добору. Призначення: інтуїтивне налаштування кольору.</div>
+    </div>
+  </div>
+</section>
+
+<!-- 10 -->
+<section class="slide" data-steps="0">
+  <h2 class="t" style="margin-bottom:14px">CMYK: колір для друку</h2>
+  <div style="display:flex;gap:30px">
+    <div style="width:330px"><div id="cm-sw" style="height:230px;border-radius:20px;border:3px solid #cfdde3;background:rgb(255,166,0)"></div>
+      <div id="cm-v" class="mono" style="font-size:26px;font-weight:bold;margin-top:12px;text-align:center">CMYK(0, 35, 100, 0)</div>
+      <div id="cm-rgb" class="mono muted" style="font-size:19px;text-align:center;margin-top:4px">на екрані: RGB(255, 166, 0)</div></div>
+    <div style="flex:1">
+      <div class="card" style="padding:14px 22px"><div style="display:grid;grid-template-columns:44px 1fr 90px;gap:12px;align-items:center;font-size:26px">
+        <b style="color:#0aa5b8">C</b><input type="range" id="cm-c" min="0" max="100" value="0"><b class="mono" id="cm-cv">0%</b>
+        <b style="color:#d6249f">M</b><input type="range" id="cm-m" min="0" max="100" value="35"><b class="mono" id="cm-mv">35%</b>
+        <b style="color:#b89b00">Y</b><input type="range" id="cm-y" min="0" max="100" value="100"><b class="mono" id="cm-yv">100%</b>
+        <b style="color:#333">K</b><input type="range" id="cm-k" min="0" max="100" value="0"><b class="mono" id="cm-kv">0%</b></div></div>
+      <div id="cm-pre" style="margin-top:14px;display:flex;gap:8px;flex-wrap:wrap"></div>
+      <div class="tint" style="margin-top:14px;padding:14px 22px;font-size:25px;line-height:1.4"><b>C</b> блакитний (поглинає червоне), <b>M</b> пурпуровий (зелене), <b>Y</b> жовтий (синє), <b>K</b> — чистий чорний, текст. C + M + Y ≈ брудний темний.</div>
+      <div class="note" style="margin-top:10px;padding:12px 20px;font-size:21px;line-height:1.4;background:#fff6dd;border:2px solid #f0d58a;border-radius:12px">⚠ <b>На папері колір залежить від:</b> принтера · паперу · колірного профілю.<br><span style="font-size:18px">CMYK(0, 35, 100, 0) для помаранчевого та перетворення RGB → CMYK тут — <b>демонстраційне наближення</b>.</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 11 -->
+<section class="slide" data-steps="0">
+  <h2 class="t" style="margin-bottom:12px">Лабораторія: змінюй будь-яку модель</h2>
+  <div class="card" style="padding:16px 24px"><div id="lab3"></div></div>
+  <div class="tint" style="margin-top:12px;padding:12px 22px;font-size:23px">Введи інші числа в RGB, HSL, CMYK або HEX — решта записів перерахуються. <b>Колір — один.</b></div>
+</section>
+
+<!-- 12 -->
+<section class="slide" data-steps="0">
+  <h2 class="t" style="margin-bottom:14px">Відкрий практичну картку</h2>
+  <div style="display:flex;gap:34px;align-items:flex-start">
+    <div style="flex:1.5;font-size:28px;line-height:1.35">
+      <div class="card" style="padding:14px 24px;display:flex;gap:18px;align-items:center"><span class="disc" style="width:50px;height:50px;background:var(--teal);font-size:26px;flex:none">1</span><span>Відкрий картку на <b>своєму комп’ютері</b></span></div>
+      <div class="card" style="padding:14px 24px;margin-top:12px;display:flex;gap:18px;align-items:center"><span class="disc" style="width:50px;height:50px;background:var(--blue);font-size:26px;flex:none">2</span><span>Впиши <b>прізвище, ім’я, клас</b></span></div>
+      <div class="card" style="padding:14px 24px;margin-top:12px;display:flex;gap:18px;align-items:center"><span class="disc" style="width:50px;height:50px;background:var(--violet);font-size:26px;flex:none">3</span><span>У «<b>Колірній лабораторії</b>» картки введи 255, 165, 0 і знайди <b>HEX, H і CMYK</b> помаранчевого</span></div>
+    </div>
+    <div class="card" style="flex:1;padding:16px 20px;text-align:center"><div style="font-weight:bold;font-size:24px;color:var(--blue)">Практична картка</div><div style="margin:10px auto 0;width:200px"><canvas class="qr" data-k="card" width="200" height="200" style="width:200px;height:200px"></canvas></div><div style="margin-top:10px"><a class="btn lnk" data-k="card" target="_blank" rel="noopener" style="font-size:19px;padding:8px 18px">Відкрити картку ↗</a></div></div>
+  </div>
+  <div style="margin-top:22px"><button class="btn" id="eye-open" style="font-size:22px;padding:10px 22px">Хвилинка для очей</button></div>
+  <div id="eye-ov">
+    <div style="display:flex;justify-content:space-between;align-items:center"><h2 class="t" style="margin:0">Хвилинка для очей</h2><button class="btn" id="eye-close" style="font-size:20px;padding:6px 18px">✕ Закрити</button></div>
+    <div style="display:flex;gap:30px;align-items:flex-start;margin-top:14px">
+      <div style="width:560px;height:420px;border-radius:20px;border:3px solid #cfdde3;position:relative;overflow:hidden;background:#f7fbfc">
+        <div id="ev0" style="position:absolute;inset:0;font-size:30px;color:var(--muted);text-align:center;padding:170px 30px 0">Натисни ▶ — далі все йде саме. Очі відкриті!</div>
+        <div id="ev1" style="position:absolute;inset:0;display:none"><div style="position:absolute;left:100px;top:20px;width:360px;height:360px;border-radius:50%;background:conic-gradient(#f00,#ff0,#0f0,#0ff,#00f,#f0f,#f00)"><div style="position:absolute;inset:70px;border-radius:50%;background:#f7fbfc"></div><div class="orbit" style="position:absolute;inset:0"><i style="position:absolute;left:50%;top:6px;width:34px;height:34px;margin-left:-17px;border-radius:50%;background:#fff;border:5px solid #1b2a4a"></i></div></div></div>
+        <div id="ev2" style="position:absolute;inset:0;display:none;text-align:center;background:#f7fbfc"><div style="padding-top:26px;font-size:30px;font-weight:bold;color:var(--blue)">Близько ↔ далеко</div><div class="nf" style="margin:46px auto 0;width:150px;height:150px;border-radius:50%;background:#2457a6"></div><div style="padding-top:44px;font-size:22px;color:var(--muted)">палець перед носом → найдальший предмет</div></div>
+        <div id="ev3" style="position:absolute;inset:0;display:none;background:#fff"><svg viewBox="0 0 560 420" style="width:100%;height:100%"><path id="inf8" d="M280 210 C 360 90, 500 90, 500 210 C 500 330, 360 330, 280 210 C 200 90, 60 90, 60 210 C 60 330, 200 330, 280 210 Z" fill="none" stroke="#cfdde3" stroke-width="6"/><circle r="18" fill="#6a4bc4"><animateMotion dur="6s" repeatCount="indefinite"><mpath href="#inf8"/></animateMotion></circle></svg></div>
+      </div>
+      <div style="flex:1">
+        <div class="card" style="padding:14px 22px;font-size:27px;line-height:1.5">
+          <div id="es1"><b style="color:var(--teal)">1.</b> Стеж очима за кулькою по колу відтінків, голова нерухома.</div>
+          <div id="es2" style="margin-top:8px"><b style="color:var(--blue)">2.</b> Близько — далеко: палець перед носом, потім найдальший предмет у класі. Повтори.</div>
+          <div id="es3" style="margin-top:8px"><b style="color:var(--violet)">3.</b> Стеж очима за кулькою по «вісімці» ∞, голова нерухома.</div></div>
+        <div style="margin-top:20px;display:flex;gap:14px;align-items:center"><button class="btn pri" id="eye-go" style="font-size:24px;padding:8px 20px">▶</button><b id="eye-t" class="mono" style="font-size:36px">00:30</b><span id="eye-l" style="font-size:22px;font-weight:bold;color:var(--violet)"></span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 13 -->
+<section class="slide" data-steps="0">
+  <h2 class="t" style="margin-bottom:12px;font-size:36px">Опрацювання колірних моделей у векторному графічному редакторі</h2>
+  <div style="display:flex;gap:26px">
+    <div style="flex:1.7;font-size:25px;line-height:1.28">
+      <div class="card" style="padding:10px 20px;margin-bottom:8px"><b>Створи правильний трикутник і вимкни контур.</b></div>
+      <div class="card" style="padding:10px 20px"><ol style="margin:0;padding-left:30px">
+        <li style="margin-bottom:5px">«Дублювати» двічі — <b>три трикутники</b>. Задай <b>червоний, зелений, синій</b>: в RGB один канал 255, два інші 0. У <b>HSL</b> запиши H.</li>
+        <li style="margin-bottom:5px">Ще <b>три копії</b>. У <b>CMYK</b> добери <b>блакитний, пурпуровий, жовтий</b> (в RGB два канали по 255, один 0). Запиши H.</li>
+        <li style="margin-bottom:5px">Розстав <b>шість трикутників у ряд за веселкою</b>, додай підписи <b>R, G, B, C, M, Y</b>.</li>
+        <li style="margin-bottom:5px">Продублюй один, задай копії <b>помаранчевий</b> і поклади в правильне місце ряду. Запиши <b>RGB і HSL</b>. Сформулюй <b>висновок</b>: як різні моделі описують той самий колір.</li>
+        <li>«Завантажити SVG».</li></ol></div>
+    </div>
+    <div style="flex:1;display:flex;flex-direction:column;gap:12px;align-items:center">
+      <div class="card" style="padding:12px 16px;text-align:center;width:100%"><div style="font-weight:bold;font-size:20px;color:var(--teal)">Векторний редактор</div><div style="margin:6px auto 0;width:150px"><canvas class="qr" data-k="editor" width="150" height="150" style="width:150px;height:150px"></canvas></div><div style="margin-top:6px"><a class="btn lnk" data-k="editor" target="_blank" rel="noopener" style="font-size:17px;padding:6px 14px">Відкрити редактор ↗</a></div></div>
+      <div class="card" style="padding:12px 16px;text-align:center;width:100%"><div style="font-weight:bold;font-size:20px;color:var(--blue)">Практична картка</div><div style="margin:6px auto 0;width:150px"><canvas class="qr" data-k="card" width="150" height="150" style="width:150px;height:150px"></canvas></div><div style="margin-top:6px"><a class="btn lnk" data-k="card" target="_blank" rel="noopener" style="font-size:17px;padding:6px 14px">Відкрити картку ↗</a></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 14 -->
+<section class="slide" data-steps="1">
+  <h2 class="t" style="margin-bottom:12px">Що має вийти</h2>
+  <div class="card" style="padding:12px 20px;position:relative"><svg viewBox="0 0 1100 230" style="width:100%;height:230px" id="tgt"></svg><div class="rv" data-s="1" style="position:absolute;left:0;top:0;right:0;bottom:0;background:#fff;border-radius:inherit;padding:12px 20px"><svg viewBox="0 0 1100 230" style="width:100%;height:230px"><polygon points="75,20 140,150 10,150" fill="#ff0000" stroke="none"/><text x="75" y="182" text-anchor="middle" font-size="30" font-weight="bold" fill="#1b2a4a" font-family="Arial">R</text><text x="75" y="212" text-anchor="middle" font-size="22" fill="#5b6b7d" font-family="Arial">H 0°</text><polygon points="230,20 295,150 165,150" fill="#FFA500" stroke="none"/><text x="230" y="182" text-anchor="middle" font-size="30" font-weight="bold" fill="#1b2a4a" font-family="Arial">помар.</text><text x="230" y="212" text-anchor="middle" font-size="22" fill="#5b6b7d" font-family="Arial">H ≈ 39°</text><polygon points="385,20 450,150 320,150" fill="#ffff00" stroke="none"/><text x="385" y="182" text-anchor="middle" font-size="30" font-weight="bold" fill="#1b2a4a" font-family="Arial">Y</text><text x="385" y="212" text-anchor="middle" font-size="22" fill="#5b6b7d" font-family="Arial">H 60°</text><polygon points="540,20 605,150 475,150" fill="#00ff00" stroke="none"/><text x="540" y="182" text-anchor="middle" font-size="30" font-weight="bold" fill="#1b2a4a" font-family="Arial">G</text><text x="540" y="212" text-anchor="middle" font-size="22" fill="#5b6b7d" font-family="Arial">H 120°</text><polygon points="695,20 760,150 630,150" fill="#00ffff" stroke="none"/><text x="695" y="182" text-anchor="middle" font-size="30" font-weight="bold" fill="#1b2a4a" font-family="Arial">C</text><text x="695" y="212" text-anchor="middle" font-size="22" fill="#5b6b7d" font-family="Arial">H 180°</text><polygon points="850,20 915,150 785,150" fill="#0000ff" stroke="none"/><text x="850" y="182" text-anchor="middle" font-size="30" font-weight="bold" fill="#1b2a4a" font-family="Arial">B</text><text x="850" y="212" text-anchor="middle" font-size="22" fill="#5b6b7d" font-family="Arial">H 240°</text><polygon points="1005,20 1070,150 940,150" fill="#ff00ff" stroke="none"/><text x="1005" y="182" text-anchor="middle" font-size="30" font-weight="bold" fill="#1b2a4a" font-family="Arial">M</text><text x="1005" y="212" text-anchor="middle" font-size="22" fill="#5b6b7d" font-family="Arial">H 300°</text></svg></div></div>
+  <div style="display:flex;gap:24px;margin-top:14px;align-items:center">
+    <div class="mt" id="mt-prac" data-sec="690" data-phases="0:1. R, G, B|180:2. C, M, Y|360:3. Ряд і підписи|510:4. Помаранчевий|630:5. SVG"><button data-a="go">▶</button><b>11:30</b><span class="l"></span><button data-a="reset">↺</button></div>
+    <div class="tint" style="flex:1;padding:12px 20px;font-size:22px;line-height:1.35">Ряд — <b>за веселкою (H зростає)</b>. Де помаранчевий? <span class="muted" style="font-size:18px">Клік → правильний ряд.</span></div>
+  </div>
+</section>
+
+<!-- 15 -->
+<section class="slide" data-steps="4">
+  <h2 class="t" style="margin-bottom:12px">Самоперевірка: відкрий відповіді</h2>
+  <table id="key-tbl"><tr><th style="width:36%">Колір</th><th>RGB</th><th>H (тон)</th></tr><tr><td class="rl"><span style="display:inline-block;width:30px;height:30px;border-radius:8px;vertical-align:middle;margin-right:10px;border:2px solid #b9cbd3;background:#f00"></span>R · червоний</td><td class="flip rv mono" data-s="1" data-a="255, 0, 0">?</td><td class="flip rv mono" data-s="1" data-a="0°">?</td></tr><tr><td class="rl"><span style="display:inline-block;width:30px;height:30px;border-radius:8px;vertical-align:middle;margin-right:10px;border:2px solid #b9cbd3;background:#0f0"></span>G · зелений</td><td class="flip rv mono" data-s="1" data-a="0, 255, 0">?</td><td class="flip rv mono" data-s="1" data-a="120°">?</td></tr><tr><td class="rl"><span style="display:inline-block;width:30px;height:30px;border-radius:8px;vertical-align:middle;margin-right:10px;border:2px solid #b9cbd3;background:#00f"></span>B · синій</td><td class="flip rv mono" data-s="1" data-a="0, 0, 255">?</td><td class="flip rv mono" data-s="1" data-a="240°">?</td></tr><tr><td class="rl"><span style="display:inline-block;width:30px;height:30px;border-radius:8px;vertical-align:middle;margin-right:10px;border:2px solid #b9cbd3;background:#0ff"></span>C · блакитний</td><td class="flip rv mono" data-s="2" data-a="0, 255, 255">?</td><td class="flip rv mono" data-s="2" data-a="180°">?</td></tr><tr><td class="rl"><span style="display:inline-block;width:30px;height:30px;border-radius:8px;vertical-align:middle;margin-right:10px;border:2px solid #b9cbd3;background:#f0f"></span>M · пурпуровий</td><td class="flip rv mono" data-s="2" data-a="255, 0, 255">?</td><td class="flip rv mono" data-s="2" data-a="300°">?</td></tr><tr><td class="rl"><span style="display:inline-block;width:30px;height:30px;border-radius:8px;vertical-align:middle;margin-right:10px;border:2px solid #b9cbd3;background:#ff0"></span>Y · жовтий</td><td class="flip rv mono" data-s="2" data-a="255, 255, 0">?</td><td class="flip rv mono" data-s="2" data-a="60°">?</td></tr><tr><td class="rl"><span style="display:inline-block;width:30px;height:30px;border-radius:8px;vertical-align:middle;margin-right:10px;border:2px solid #b9cbd3;background:#FFA500"></span>Помаранчевий (CMYK ≈ 0, 35, 100, 0)</td><td class="flip rv mono" data-s="3" data-a="255, 165, 0">?</td><td class="flip rv mono" data-s="3" data-a="≈ 39°">?</td></tr></table>
+  <div class="tintv rv" data-s="4" style="margin-top:12px;padding:12px 26px;font-size:28px;text-align:center">Ряд за веселкою: <b>R → Y → G → C → B → M</b> <span class="muted" style="font-size:20px">(0° → 60° → 120° → 180° → 240° → 300°)</span></div>
+</section>
+
+<!-- 16 -->
+<section class="slide" data-steps="0">
+  <h2 class="t" style="margin-bottom:12px">Колір мого знака</h2>
+  <div style="display:flex;gap:26px">
+    <div style="width:330px"><canvas id="sg-cv" width="320" height="320" style="width:320px;height:320px;border:3px solid #b9cbd3;border-radius:12px;background:#fff"></canvas><div class="muted" style="text-align:center;font-size:18px;margin-top:4px">знак 8 × 8 · перевір, чи читається</div></div>
+    <div style="flex:1">
+      <div class="card" style="padding:12px 20px;font-size:24px">
+        <div style="display:flex;gap:12px;align-items:center"><b style="width:140px">Знак:</b><input type="text" id="sg-fg" value="#2457A6" style="width:180px" maxlength="7" spellcheck="false"></div>
+        <div style="display:flex;gap:12px;align-items:center;margin-top:10px"><b style="width:140px">Тло:</b><input type="text" id="sg-bg" value="#FFF3D6" style="width:180px" maxlength="7" spellcheck="false"></div>
+        <div id="sg-msg" style="margin-top:10px;font-size:21px;font-weight:bold"></div></div>
+      <div class="tintv" style="margin-top:12px;padding:12px 20px;font-size:22px;line-height:1.35"><b>Приклад:</b> два кольори — два коди
+        <div style="display:flex;gap:14px;margin-top:8px;align-items:center"><span style="width:90px;height:50px;border-radius:10px;border:2px solid #b9cbd3;background:#2457A6"></span><b class="mono">#2457A6</b><span style="width:90px;height:50px;border-radius:10px;border:2px solid #b9cbd3;background:#FFF3D6"></span><b class="mono">#FFF3D6</b></div></div>
+      <div class="card" style="margin-top:12px;padding:10px 20px;font-size:21px;line-height:1.4">1. Обери шаблон або «Власний знак» · 2. Обери колір знака й тла · Перевір читабельність на зображенні 8×8 · 3. Запиши <b>два HEX</b> у картку · 4. Збережи <b>TXT</b></div>
+      <div style="margin-top:10px"><a class="btn lnk" data-k="card" target="_blank" rel="noopener" style="font-size:17px;padding:6px 14px">Практична картка ↗</a></div>
+    </div>
+  </div>
+</section>
+
+<!-- 17 -->
+<section class="slide" data-steps="5">
+  <h2 class="t" style="margin-bottom:8px;font-size:34px">Проблемне питання: колір той самий, а числа різні — чому?</h2>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:10px">
+<div class="card rv" data-s="2" style="padding:12px 16px;display:flex;gap:14px;border-top:6px solid #2457a6">
+      <div style="flex:none;width:92px;padding-top:4px"><svg viewBox="0 0 92 92" width="92" height="92"><rect x="6" y="12" width="80" height="54" rx="7" fill="#3a4150"/><rect x="12" y="18" width="68" height="42" rx="3" fill="#1b2a4a"/><rect x="31" y="26" width="30" height="26" rx="3" fill="#ffa500"/><rect x="40" y="66" width="12" height="10" fill="#6d7686"/><rect x="26" y="76" width="40" height="6" rx="3" fill="#3a4150"/></svg></div>
+      <div style="flex:1;min-width:0"><div style="font-size:26px;font-weight:bold;color:#2457a6">RGB — світлова модель</div>
+      <div style="font-size:16px;line-height:1.2;color:#5b6b7d;margin:2px 0 6px">Адитивне змішування червоного, зеленого й синього світла для цифрових екранів</div>
+      <div style="display:inline-block;background:#fff4e0;border-radius:10px;padding:2px 12px;font-size:20px;margin-bottom:6px"><b>Код кольору:</b> <b style="color:#e08a00">255, 165, 0</b></div>
+      <div style="display:flex;align-items:center;gap:8px;font-size:16px;margin:2px 0"><span style="width:62px;text-align:right">Red:</span><div style="flex:1;height:18px;border-radius:9px;background:#e6edf1"><div style="width:100%;min-width:30px;height:100%;border-radius:9px;background:linear-gradient(90deg,#c0392b,#ff8a00);color:#fff;font-weight:bold;font-size:14px;line-height:18px;text-align:right;padding-right:7px;box-sizing:border-box">255</div></div></div><div style="display:flex;align-items:center;gap:8px;font-size:16px;margin:2px 0"><span style="width:62px;text-align:right">Green:</span><div style="flex:1;height:18px;border-radius:9px;background:#e6edf1"><div style="width:65%;min-width:30px;height:100%;border-radius:9px;background:linear-gradient(90deg,#1f8a4c,#7fd18a);color:#fff;font-weight:bold;font-size:14px;line-height:18px;text-align:right;padding-right:7px;box-sizing:border-box">165</div></div></div><div style="display:flex;align-items:center;gap:8px;font-size:16px;margin:2px 0"><span style="width:62px;text-align:right">Blue:</span><div style="flex:1;height:18px;border-radius:9px;background:#e6edf1"><div style="width:0%;min-width:30px;height:100%;border-radius:9px;background:#4a67d6;color:#fff;font-weight:bold;font-size:14px;line-height:18px;text-align:right;padding-right:7px;box-sizing:border-box">0</div></div></div><div style="font-size:18px;margin-top:6px"><b>Призначення:</b> дисплеї, смартфони, монітори</div></div></div><div class="card rv" data-s="3" style="padding:12px 16px;display:flex;gap:14px;border-top:6px solid #8a3fb5">
+      <div style="flex:none;width:92px;padding-top:4px"><svg viewBox="0 0 92 92" width="92" height="92"><rect x="22" y="8" width="9" height="16" fill="#00aeef"/><rect x="33" y="8" width="9" height="16" fill="#ec008c"/><rect x="44" y="8" width="9" height="16" fill="#ffd400"/><rect x="55" y="8" width="9" height="16" fill="#222"/><rect x="8" y="24" width="76" height="34" rx="7" fill="#8892a0"/><rect x="14" y="30" width="64" height="8" rx="3" fill="#5c6573"/><rect x="22" y="52" width="48" height="30" fill="#fff" stroke="#c5ced6"/><rect x="28" y="58" width="16" height="12" fill="#ffa500"/><rect x="48" y="58" width="16" height="3" fill="#c5ced6"/><rect x="48" y="65" width="16" height="3" fill="#c5ced6"/></svg></div>
+      <div style="flex:1;min-width:0"><div style="font-size:26px;font-weight:bold;color:#8a3fb5">CMYK — фарбова модель</div>
+      <div style="font-size:16px;line-height:1.2;color:#5b6b7d;margin:2px 0 6px">Субтрактивне поглинання світла шарами напівпрозорих фарб для друку на папері</div>
+      <div style="display:inline-block;background:#fff4e0;border-radius:10px;padding:2px 12px;font-size:20px;margin-bottom:6px"><b>Код кольору:</b> <b style="color:#e08a00">0, 35, 100, 0 <span style="font-size:13px;color:#5b6b7d">(наближення)</span></b></div>
+      <div style="display:flex;gap:22px"><div style="text-align:center;font-size:15px;line-height:1.15"><div style="width:26px;height:34px;margin:0 auto 2px;background:#00aeef;border-radius:50% 50% 50% 50%/62% 62% 38% 38%"></div>Cyan<br><b style="color:#00aeef">0%</b></div><div style="text-align:center;font-size:15px;line-height:1.15"><div style="width:26px;height:34px;margin:0 auto 2px;background:#ec008c;border-radius:50% 50% 50% 50%/62% 62% 38% 38%"></div>Magenta<br><b style="color:#ec008c">35%</b></div><div style="text-align:center;font-size:15px;line-height:1.15"><div style="width:26px;height:34px;margin:0 auto 2px;background:#e0b800;border-radius:50% 50% 50% 50%/62% 62% 38% 38%"></div>Yellow<br><b style="color:#e0b800">100%</b></div><div style="text-align:center;font-size:15px;line-height:1.15"><div style="width:26px;height:34px;margin:0 auto 2px;background:#222;border-radius:50% 50% 50% 50%/62% 62% 38% 38%"></div>Black<br><b style="color:#222">0%</b></div></div><div style="font-size:18px;margin-top:6px"><b>Призначення:</b> поліграфія, друк на папері</div></div></div><div class="card rv" data-s="4" style="padding:12px 16px;display:flex;gap:14px;border-top:6px solid #0e8a96">
+      <div style="flex:none;width:92px;padding-top:4px"><div style="width:84px;height:84px;border-radius:50%;background:conic-gradient(red,yellow,lime,cyan,blue,magenta,red);position:relative;margin:4px"><div style="position:absolute;inset:28px;border-radius:50%;background:#fff"></div><i style="position:absolute;left:68px;top:34px;width:16px;height:16px;border-radius:50%;background:#ffa500;border:3px solid #1b2a4a;box-sizing:border-box"></i></div></div>
+      <div style="flex:1;min-width:0"><div style="font-size:26px;font-weight:bold;color:#0e8a96">HSL — перцепційна модель</div>
+      <div style="font-size:16px;line-height:1.2;color:#5b6b7d;margin:2px 0 6px">Описує колір через тон, насиченість і світлість для інтуїтивного добору</div>
+      <div style="display:inline-block;background:#fff4e0;border-radius:10px;padding:2px 12px;font-size:20px;margin-bottom:6px"><b>Код кольору:</b> <b style="color:#e08a00">39°, 100%, 50%</b></div>
+      <div style="display:flex;align-items:center;gap:8px;font-size:16px;margin:3px 0"><span style="width:118px">Hue: 39°</span><div style="flex:1;height:12px;border-radius:6px;background:linear-gradient(90deg,red,yellow,lime,cyan,blue,magenta,red);position:relative"><i style="position:absolute;left:11%;top:-4px;width:18px;height:18px;border-radius:50%;background:#fff;border:3px solid #1b2a4a;box-sizing:border-box;margin-left:-9px"></i></div></div><div style="display:flex;align-items:center;gap:8px;font-size:16px;margin:3px 0"><span style="width:118px">Saturation: 100%</span><div style="flex:1;height:12px;border-radius:6px;background:linear-gradient(90deg,#999,#ffa500);position:relative"><i style="position:absolute;left:100%;top:-4px;width:18px;height:18px;border-radius:50%;background:#fff;border:3px solid #1b2a4a;box-sizing:border-box;margin-left:-9px"></i></div></div><div style="display:flex;align-items:center;gap:8px;font-size:16px;margin:3px 0"><span style="width:118px">Lightness: 50%</span><div style="flex:1;height:12px;border-radius:6px;background:linear-gradient(90deg,#000,#ffa500,#fff);position:relative"><i style="position:absolute;left:50%;top:-4px;width:18px;height:18px;border-radius:50%;background:#fff;border:3px solid #1b2a4a;box-sizing:border-box;margin-left:-9px"></i></div></div><div style="font-size:18px;margin-top:6px"><b>Призначення:</b> інтуїтивне налаштування кольору</div></div></div><div class="card rv" data-s="5" style="padding:12px 16px;display:flex;gap:14px;border-top:6px solid #c46a00">
+      <div style="flex:none;width:92px;padding-top:4px"><svg viewBox="0 0 92 92" width="92" height="92"><rect x="6" y="12" width="80" height="62" rx="7" fill="#1b2a4a"/><circle cx="16" cy="22" r="3" fill="#ff5f57"/><circle cx="26" cy="22" r="3" fill="#febc2e"/><circle cx="36" cy="22" r="3" fill="#28c840"/><text x="46" y="60" text-anchor="middle" font-family="monospace" font-weight="bold" font-size="26" fill="#ffa500">&lt;/&gt;</text></svg></div>
+      <div style="flex:1;min-width:0"><div style="font-size:26px;font-weight:bold;color:#c46a00">HEX — компактний веб-код</div>
+      <div style="font-size:16px;line-height:1.2;color:#5b6b7d;margin:2px 0 6px">Записує RGB у шістнадцятковій системі для зручного розміщення в HTML та CSS</div>
+      <div style="display:inline-block;background:#fff4e0;border-radius:10px;padding:2px 12px;font-size:20px;margin-bottom:6px"><b>Код кольору:</b> <b style="color:#e08a00">#FFA500</b></div>
+      <div style="display:flex;gap:18px"><div style="text-align:center;font-size:15px"><div style="width:58px;height:50px;background:#f59e0b;color:#1b2a4a;clip-path:polygon(25% 0,75% 0,100% 50%,75% 100%,25% 100%,0 50%);font:bold 22px monospace;line-height:50px">FF</div>(255)</div><div style="text-align:center;font-size:15px"><div style="width:58px;height:50px;background:#e09a2b;color:#1b2a4a;clip-path:polygon(25% 0,75% 0,100% 50%,75% 100%,25% 100%,0 50%);font:bold 22px monospace;line-height:50px">A5</div>(165)</div><div style="text-align:center;font-size:15px"><div style="width:58px;height:50px;background:#1b2a4a;color:#fff;clip-path:polygon(25% 0,75% 0,100% 50%,75% 100%,25% 100%,0 50%);font:bold 22px monospace;line-height:50px">00</div>(0)</div></div><div style="font-size:18px;margin-top:6px"><b>Призначення:</b> веб-розробка та веб-дизайн</div></div></div>
+  </div>
+  <div class="rv" data-s="1" style="background:#e8f6ef;border:2px solid #bfe3d0;border-radius:16px;padding:6px 20px;margin-top:10px;font-size:25px"><b style="color:#2e9e6b">Відповідь:</b> <b>Один колір — чотири моделі:</b> параметри помаранчевого</div>
+</section>
+
+<!-- 18 -->
+<section class="slide" data-steps="0">
+  <h2 class="t" style="margin-bottom:8px">Повторення: перевір себе</h2>
+  <div id="qz" class="card" style="padding:20px 28px;min-height:470px"></div>
+</section>
+
+<!-- 19 -->
+<section class="slide" data-steps="5">
+  <h2 class="t" style="margin-bottom:12px">Паспорт цифрового знака — завершуємо вдома</h2>
+  <div style="display:flex;gap:26px">
+    <div style="flex:1.6;font-size:27px">
+      <div class="card rv" data-s="1" style="padding:14px 22px;display:flex;gap:18px;align-items:center"><span class="disc" style="width:50px;height:50px;background:var(--teal);font-size:26px;flex:none">1</span><span>Відкрий <b>конструктор</b></span></div>
+      <div class="card rv" data-s="2" style="padding:14px 22px;margin-top:10px;display:flex;gap:18px;align-items:center"><span class="disc" style="width:50px;height:50px;background:var(--blue);font-size:24px;flex:none">2</span><span>«<b>Імпорт з карток</b>» → додай <b>три TXT</b></span></div>
+      <div class="card rv" data-s="3" style="padding:14px 22px;margin-top:10px;display:flex;gap:18px;align-items:center"><span class="disc" style="width:50px;height:50px;background:var(--violet);font-size:24px;flex:none">3</span><span>Перевір <b>розділи</b> Паспорта</span></div>
+      <div class="card rv" data-s="4" style="padding:14px 22px;margin-top:10px;display:flex;gap:18px;align-items:center"><span class="disc" style="width:50px;height:50px;background:var(--green);font-size:24px;flex:none">4</span><span>Збережи <b>PNG</b></span></div>
+      <div class="card rv" data-s="5" style="padding:14px 22px;margin-top:10px;display:flex;gap:18px;align-items:center;background:#eaf7f0"><span class="disc" style="width:50px;height:50px;background:var(--orange,#e9892b);font-size:24px;flex:none">5</span><span>Виклади Паспорт на <b>стіну цифрових знаків</b></span></div>
+      <div style="margin-top:22px"><button class="btn" id="mood-open" style="font-size:24px;padding:12px 26px">🎨 Рефлексія: колір мого настрою</button></div>
+    </div>
+    <div style="flex:1;display:flex;flex-direction:column;gap:12px">
+      <div class="card" style="padding:12px 16px;text-align:center"><div style="font-weight:bold;font-size:20px;color:var(--violet)">Конструктор паспорта цифрового знака</div><div style="margin:6px auto 0;width:170px"><canvas class="qr" data-k="pp" width="170" height="170" style="width:170px;height:170px"></canvas></div><div style="margin-top:6px"><a class="btn lnk" data-k="pp" target="_blank" rel="noopener" style="font-size:16px;padding:5px 12px">Відкрити конструктор ↗</a></div></div>
+      <div class="card" style="padding:12px 16px;text-align:center"><div style="font-weight:bold;font-size:20px;color:var(--green)">Стіна знаків · 🌐</div><div style="margin:6px auto 0;width:170px"><canvas class="qr" data-k="wall" width="170" height="170" style="width:170px;height:170px"></canvas></div><div style="margin-top:6px"><a class="btn lnk" data-k="wall" target="_blank" rel="noopener" style="font-size:16px;padding:5px 12px">Стіна цифрових знаків ↗</a></div></div>
+    </div>
+  </div>
+  <div id="mood-ov">
+    <div style="display:flex;justify-content:space-between;align-items:center"><h2 class="t" style="margin:0">🎨 Рефлексія: мій колір сьогодні</h2><button class="btn" id="mood-close" style="font-size:20px;padding:6px 18px">✕ Закрити</button></div>
+    <div class="muted" style="font-size:28px;margin:10px 0 22px">Обери колір, який символізує твій настрій після уроку</div>
+    <div id="mood-tiles" style="display:grid;grid-template-columns:repeat(4,1fr);gap:20px"></div>
+    <div id="mq" style="display:none"><div id="mq-card"><div id="mq-sw"></div><div id="mq-m"></div><div id="mq-d"></div><div id="mq-lab">Твоє запитання</div><div id="mq-q"></div><div style="display:flex;gap:14px;justify-content:center;margin-top:26px"><button class="btn" id="mq-next" style="font-size:22px;padding:10px 22px">↻ Інше запитання</button><button class="btn" id="mq-back" style="font-size:22px;padding:10px 22px">🎨 Обрати інший колір</button></div></div></div>
+  </div>
+</section>
+   </div>
+  </div>
+  <aside id="notes"><div class="in"><h4>Нотатки вчителя</h4><div class="time" id="n-time"></div><div id="n-body"></div></div></aside>
+ </div>
+ <div id="bar">
+  <div class="ctl"><button id="b-prev" title="Назад (←)">◀</button> <button id="b-next" title="Далі (→, Пробіл)">▶</button></div>
+  <div id="cnt"></div>
+  <div id="tl"><div id="clock"></div></div>
+  <div id="sched"></div>
+  <div class="ctl"><button id="b-timer" title="Старт/пауза таймера уроку (T)">⏱ <span id="elapsed">0:00</span> / 45:00</button> <button id="b-links" title="Налаштування посилань (L)">⚙ Посилання</button> <button id="b-notes" title="Нотатки (N)">📝</button> <button id="b-over" title="Огляд слайдів (O)">▦</button> <button id="b-full" title="Повний екран (F)">⛶</button> <button id="b-help" title="Підказка (?)">?</button></div>
+ </div>
+</div>
+<div id="over"><div class="g" id="over-g"></div></div>
+<div id="help" onclick="this.classList.remove('on')"><div class="box"><b>Керування уроком</b><br><kbd>→</kbd> <kbd>Пробіл</kbd> наступний крок або слайд · <kbd>←</kbd> назад<br><kbd>N</kbd> нотатки вчителя · <kbd>T</kbd> таймер уроку · <kbd>O</kbd> огляд слайдів<br><kbd>F</kbd> повний екран · <kbd>L</kbd> посилання · <kbd>Esc</kbd> закрити вікна<br>Клацання по порожньому місцю слайда — теж «далі».<br>Слайди, лабораторія й таймери працюють без інтернету. Редактор, картка, конструктор і Padlet відкриваються за посиланнями й потребують інтернету.</div></div>
+<div id="lk"><div class="box"><b style="font-size:22px">Посилання уроку</b><div class="muted" style="margin-top:4px">Кнопка, текст і QR-код кожного ресурсу завжди ведуть на одну адресу й оновлюються разом. Зберігається в цьому браузері.</div><div id="lk-fields"></div><div class="row"><button class="btn" id="lk-save">Зберегти</button><button class="btn" id="lk-reset">Адреси за замовчуванням</button><button class="btn" id="lk-close">Закрити</button></div></div></div>
+<script>var qrcode = function() {
+  /**
+   * qrcode
+   * @param typeNumber 1 to 40
+   * @param errorCorrectionLevel 'L','M','Q','H'
+   */
+  var qrcode = function(typeNumber, errorCorrectionLevel) {
+    var PAD0 = 0xEC;
+    var PAD1 = 0x11;
+    var _typeNumber = typeNumber;
+    var _errorCorrectionLevel = QRErrorCorrectionLevel[errorCorrectionLevel];
+    var _modules = null;
+    var _moduleCount = 0;
+    var _dataCache = null;
+    var _dataList = [];
+    var _this = {};
+    var makeImpl = function(test, maskPattern) {
+      _moduleCount = _typeNumber * 4 + 17;
+      _modules = function(moduleCount) {
+        var modules = new Array(moduleCount);
+        for (var row = 0; row < moduleCount; row += 1) {
+          modules[row] = new Array(moduleCount);
+          for (var col = 0; col < moduleCount; col += 1) {
+            modules[row][col] = null;
+          }
+        }
+        return modules;
+      }(_moduleCount);
+      setupPositionProbePattern(0, 0);
+      setupPositionProbePattern(_moduleCount - 7, 0);
+      setupPositionProbePattern(0, _moduleCount - 7);
+      setupPositionAdjustPattern();
+      setupTimingPattern();
+      setupTypeInfo(test, maskPattern);
+      if (_typeNumber >= 7) {
+        setupTypeNumber(test);
+      }
+      if (_dataCache == null) {
+        _dataCache = createData(_typeNumber, _errorCorrectionLevel, _dataList);
+      }
+      mapData(_dataCache, maskPattern);
+    };
+    var setupPositionProbePattern = function(row, col) {
+      for (var r = -1; r <= 7; r += 1) {
+        if (row + r <= -1 || _moduleCount <= row + r) continue;
+        for (var c = -1; c <= 7; c += 1) {
+          if (col + c <= -1 || _moduleCount <= col + c) continue;
+          if ( (0 <= r && r <= 6 && (c == 0 || c == 6) )
+              || (0 <= c && c <= 6 && (r == 0 || r == 6) )
+              || (2 <= r && r <= 4 && 2 <= c && c <= 4) ) {
+            _modules[row + r][col + c] = true;
+          } else {
+            _modules[row + r][col + c] = false;
+          }
+        }
+      }
+    };
+    var getBestMaskPattern = function() {
+      var minLostPoint = 0;
+      var pattern = 0;
+      for (var i = 0; i < 8; i += 1) {
+        makeImpl(true, i);
+        var lostPoint = QRUtil.getLostPoint(_this);
+        if (i == 0 || minLostPoint > lostPoint) {
+          minLostPoint = lostPoint;
+          pattern = i;
+        }
+      }
+      return pattern;
+    };
+    var setupTimingPattern = function() {
+      for (var r = 8; r < _moduleCount - 8; r += 1) {
+        if (_modules[r][6] != null) {
+          continue;
+        }
+        _modules[r][6] = (r % 2 == 0);
+      }
+      for (var c = 8; c < _moduleCount - 8; c += 1) {
+        if (_modules[6][c] != null) {
+          continue;
+        }
+        _modules[6][c] = (c % 2 == 0);
+      }
+    };
+    var setupPositionAdjustPattern = function() {
+      var pos = QRUtil.getPatternPosition(_typeNumber);
+      for (var i = 0; i < pos.length; i += 1) {
+        for (var j = 0; j < pos.length; j += 1) {
+          var row = pos[i];
+          var col = pos[j];
+          if (_modules[row][col] != null) {
+            continue;
+          }
+          for (var r = -2; r <= 2; r += 1) {
+            for (var c = -2; c <= 2; c += 1) {
+              if (r == -2 || r == 2 || c == -2 || c == 2
+                  || (r == 0 && c == 0) ) {
+                _modules[row + r][col + c] = true;
+              } else {
+                _modules[row + r][col + c] = false;
+              }
+            }
+          }
+        }
+      }
+    };
+    var setupTypeNumber = function(test) {
+      var bits = QRUtil.getBCHTypeNumber(_typeNumber);
+      for (var i = 0; i < 18; i += 1) {
+        var mod = (!test && ( (bits >> i) & 1) == 1);
+        _modules[Math.floor(i / 3)][i % 3 + _moduleCount - 8 - 3] = mod;
+      }
+      for (var i = 0; i < 18; i += 1) {
+        var mod = (!test && ( (bits >> i) & 1) == 1);
+        _modules[i % 3 + _moduleCount - 8 - 3][Math.floor(i / 3)] = mod;
+      }
+    };
+    var setupTypeInfo = function(test, maskPattern) {
+      var data = (_errorCorrectionLevel << 3) | maskPattern;
+      var bits = QRUtil.getBCHTypeInfo(data);
+      for (var i = 0; i < 15; i += 1) {
+        var mod = (!test && ( (bits >> i) & 1) == 1);
+        if (i < 6) {
+          _modules[i][8] = mod;
+        } else if (i < 8) {
+          _modules[i + 1][8] = mod;
+        } else {
+          _modules[_moduleCount - 15 + i][8] = mod;
+        }
+      }
+      for (var i = 0; i < 15; i += 1) {
+        var mod = (!test && ( (bits >> i) & 1) == 1);
+        if (i < 8) {
+          _modules[8][_moduleCount - i - 1] = mod;
+        } else if (i < 9) {
+          _modules[8][15 - i - 1 + 1] = mod;
+        } else {
+          _modules[8][15 - i - 1] = mod;
+        }
+      }
+      _modules[_moduleCount - 8][8] = (!test);
+    };
+    var mapData = function(data, maskPattern) {
+      var inc = -1;
+      var row = _moduleCount - 1;
+      var bitIndex = 7;
+      var byteIndex = 0;
+      var maskFunc = QRUtil.getMaskFunction(maskPattern);
+      for (var col = _moduleCount - 1; col > 0; col -= 2) {
+        if (col == 6) col -= 1;
+        while (true) {
+          for (var c = 0; c < 2; c += 1) {
+            if (_modules[row][col - c] == null) {
+              var dark = false;
+              if (byteIndex < data.length) {
+                dark = ( ( (data[byteIndex] >>> bitIndex) & 1) == 1);
+              }
+              var mask = maskFunc(row, col - c);
+              if (mask) {
+                dark = !dark;
+              }
+              _modules[row][col - c] = dark;
+              bitIndex -= 1;
+              if (bitIndex == -1) {
+                byteIndex += 1;
+                bitIndex = 7;
+              }
+            }
+          }
+          row += inc;
+          if (row < 0 || _moduleCount <= row) {
+            row -= inc;
+            inc = -inc;
+            break;
+          }
+        }
+      }
+    };
+    var createBytes = function(buffer, rsBlocks) {
+      var offset = 0;
+      var maxDcCount = 0;
+      var maxEcCount = 0;
+      var dcdata = new Array(rsBlocks.length);
+      var ecdata = new Array(rsBlocks.length);
+      for (var r = 0; r < rsBlocks.length; r += 1) {
+        var dcCount = rsBlocks[r].dataCount;
+        var ecCount = rsBlocks[r].totalCount - dcCount;
+        maxDcCount = Math.max(maxDcCount, dcCount);
+        maxEcCount = Math.max(maxEcCount, ecCount);
+        dcdata[r] = new Array(dcCount);
+        for (var i = 0; i < dcdata[r].length; i += 1) {
+          dcdata[r][i] = 0xff & buffer.getBuffer()[i + offset];
+        }
+        offset += dcCount;
+        var rsPoly = QRUtil.getErrorCorrectPolynomial(ecCount);
+        var rawPoly = qrPolynomial(dcdata[r], rsPoly.getLength() - 1);
+        var modPoly = rawPoly.mod(rsPoly);
+        ecdata[r] = new Array(rsPoly.getLength() - 1);
+        for (var i = 0; i < ecdata[r].length; i += 1) {
+          var modIndex = i + modPoly.getLength() - ecdata[r].length;
+          ecdata[r][i] = (modIndex >= 0)? modPoly.getAt(modIndex) : 0;
+        }
+      }
+      var totalCodeCount = 0;
+      for (var i = 0; i < rsBlocks.length; i += 1) {
+        totalCodeCount += rsBlocks[i].totalCount;
+      }
+      var data = new Array(totalCodeCount);
+      var index = 0;
+      for (var i = 0; i < maxDcCount; i += 1) {
+        for (var r = 0; r < rsBlocks.length; r += 1) {
+          if (i < dcdata[r].length) {
+            data[index] = dcdata[r][i];
+            index += 1;
+          }
+        }
+      }
+      for (var i = 0; i < maxEcCount; i += 1) {
+        for (var r = 0; r < rsBlocks.length; r += 1) {
+          if (i < ecdata[r].length) {
+            data[index] = ecdata[r][i];
+            index += 1;
+          }
+        }
+      }
+      return data;
+    };
+    var createData = function(typeNumber, errorCorrectionLevel, dataList) {
+      var rsBlocks = QRRSBlock.getRSBlocks(typeNumber, errorCorrectionLevel);
+      var buffer = qrBitBuffer();
+      for (var i = 0; i < dataList.length; i += 1) {
+        var data = dataList[i];
+        buffer.put(data.getMode(), 4);
+        buffer.put(data.getLength(), QRUtil.getLengthInBits(data.getMode(), typeNumber) );
+        data.write(buffer);
+      }
+      var totalDataCount = 0;
+      for (var i = 0; i < rsBlocks.length; i += 1) {
+        totalDataCount += rsBlocks[i].dataCount;
+      }
+      if (buffer.getLengthInBits() > totalDataCount * 8) {
+        throw 'code length overflow. ('
+          + buffer.getLengthInBits()
+          + '>'
+          + totalDataCount * 8
+          + ')';
+      }
+      if (buffer.getLengthInBits() + 4 <= totalDataCount * 8) {
+        buffer.put(0, 4);
+      }
+      while (buffer.getLengthInBits() % 8 != 0) {
+        buffer.putBit(false);
+      }
+      while (true) {
+        if (buffer.getLengthInBits() >= totalDataCount * 8) {
+          break;
+        }
+        buffer.put(PAD0, 8);
+        if (buffer.getLengthInBits() >= totalDataCount * 8) {
+          break;
+        }
+        buffer.put(PAD1, 8);
+      }
+      return createBytes(buffer, rsBlocks);
+    };
+    _this.addData = function(data, mode) {
+      mode = mode || 'Byte';
+      var newData = null;
+      switch(mode) {
+      case 'Numeric' :
+        newData = qrNumber(data);
+        break;
+      case 'Alphanumeric' :
+        newData = qrAlphaNum(data);
+        break;
+      case 'Byte' :
+        newData = qr8BitByte(data);
+        break;
+      case 'Kanji' :
+        newData = qrKanji(data);
+        break;
+      default :
+        throw 'mode:' + mode;
+      }
+      _dataList.push(newData);
+      _dataCache = null;
+    };
+    _this.isDark = function(row, col) {
+      if (row < 0 || _moduleCount <= row || col < 0 || _moduleCount <= col) {
+        throw row + ',' + col;
+      }
+      return _modules[row][col];
+    };
+    _this.getModuleCount = function() {
+      return _moduleCount;
+    };
+    _this.make = function() {
+      if (_typeNumber < 1) {
+        var typeNumber = 1;
+        for (; typeNumber < 40; typeNumber++) {
+          var rsBlocks = QRRSBlock.getRSBlocks(typeNumber, _errorCorrectionLevel);
+          var buffer = qrBitBuffer();
+          for (var i = 0; i < _dataList.length; i++) {
+            var data = _dataList[i];
+            buffer.put(data.getMode(), 4);
+            buffer.put(data.getLength(), QRUtil.getLengthInBits(data.getMode(), typeNumber) );
+            data.write(buffer);
+          }
+          var totalDataCount = 0;
+          for (var i = 0; i < rsBlocks.length; i++) {
+            totalDataCount += rsBlocks[i].dataCount;
+          }
+          if (buffer.getLengthInBits() <= totalDataCount * 8) {
+            break;
+          }
+        }
+        _typeNumber = typeNumber;
+      }
+      makeImpl(false, getBestMaskPattern() );
+    };
+    _this.createTableTag = function(cellSize, margin) {
+      cellSize = cellSize || 2;
+      margin = (typeof margin == 'undefined')? cellSize * 4 : margin;
+      var qrHtml = '';
+      qrHtml += '<table style="';
+      qrHtml += ' border-width: 0px; border-style: none;';
+      qrHtml += ' border-collapse: collapse;';
+      qrHtml += ' padding: 0px; margin: ' + margin + 'px;';
+      qrHtml += '">';
+      qrHtml += '<tbody>';
+      for (var r = 0; r < _this.getModuleCount(); r += 1) {
+        qrHtml += '<tr>';
+        for (var c = 0; c < _this.getModuleCount(); c += 1) {
+          qrHtml += '<td style="';
+          qrHtml += ' border-width: 0px; border-style: none;';
+          qrHtml += ' border-collapse: collapse;';
+          qrHtml += ' padding: 0px; margin: 0px;';
+          qrHtml += ' width: ' + cellSize + 'px;';
+          qrHtml += ' height: ' + cellSize + 'px;';
+          qrHtml += ' background-color: ';
+          qrHtml += _this.isDark(r, c)? '#000000' : '#ffffff';
+          qrHtml += ';';
+          qrHtml += '"/>';
+        }
+        qrHtml += '</tr>';
+      }
+      qrHtml += '</tbody>';
+      qrHtml += '</table>';
+      return qrHtml;
+    };
+    _this.createSvgTag = function(cellSize, margin, alt, title) {
+      var opts = {};
+      if (typeof arguments[0] == 'object') {
+        opts = arguments[0];
+        cellSize = opts.cellSize;
+        margin = opts.margin;
+        alt = opts.alt;
+        title = opts.title;
+      }
+      cellSize = cellSize || 2;
+      margin = (typeof margin == 'undefined')? cellSize * 4 : margin;
+      alt = (typeof alt === 'string') ? {text: alt} : alt || {};
+      alt.text = alt.text || null;
+      alt.id = (alt.text) ? alt.id || 'qrcode-description' : null;
+      title = (typeof title === 'string') ? {text: title} : title || {};
+      title.text = title.text || null;
+      title.id = (title.text) ? title.id || 'qrcode-title' : null;
+      var size = _this.getModuleCount() * cellSize + margin * 2;
+      var c, mc, r, mr, qrSvg='', rect;
+      rect = 'l' + cellSize + ',0 0,' + cellSize +
+        ' -' + cellSize + ',0 0,-' + cellSize + 'z ';
+      qrSvg += '<svg version="1.1" xmlns="http://www.w3.org/2000/svg"';
+      qrSvg += !opts.scalable ? ' width="' + size + 'px" height="' + size + 'px"' : '';
+      qrSvg += ' viewBox="0 0 ' + size + ' ' + size + '" ';
+      qrSvg += ' preserveAspectRatio="xMinYMin meet"';
+      qrSvg += (title.text || alt.text) ? ' role="img" aria-labelledby="' +
+          escapeXml([title.id, alt.id].join(' ').trim() ) + '"' : '';
+      qrSvg += '>';
+      qrSvg += (title.text) ? '<title id="' + escapeXml(title.id) + '">' +
+          escapeXml(title.text) + '</title>' : '';
+      qrSvg += (alt.text) ? '<description id="' + escapeXml(alt.id) + '">' +
+          escapeXml(alt.text) + '</description>' : '';
+      qrSvg += '<rect width="100%" height="100%" fill="white" cx="0" cy="0"/>';
+      qrSvg += '<path d="';
+      for (r = 0; r < _this.getModuleCount(); r += 1) {
+        mr = r * cellSize + margin;
+        for (c = 0; c < _this.getModuleCount(); c += 1) {
+          if (_this.isDark(r, c) ) {
+            mc = c*cellSize+margin;
+            qrSvg += 'M' + mc + ',' + mr + rect;
+          }
+        }
+      }
+      qrSvg += '" stroke="transparent" fill="black"/>';
+      qrSvg += '</svg>';
+      return qrSvg;
+    };
+    _this.createDataURL = function(cellSize, margin) {
+      cellSize = cellSize || 2;
+      margin = (typeof margin == 'undefined')? cellSize * 4 : margin;
+      var size = _this.getModuleCount() * cellSize + margin * 2;
+      var min = margin;
+      var max = size - margin;
+      return createDataURL(size, size, function(x, y) {
+        if (min <= x && x < max && min <= y && y < max) {
+          var c = Math.floor( (x - min) / cellSize);
+          var r = Math.floor( (y - min) / cellSize);
+          return _this.isDark(r, c)? 0 : 1;
+        } else {
+          return 1;
+        }
+      } );
+    };
+    _this.createImgTag = function(cellSize, margin, alt) {
+      cellSize = cellSize || 2;
+      margin = (typeof margin == 'undefined')? cellSize * 4 : margin;
+      var size = _this.getModuleCount() * cellSize + margin * 2;
+      var img = '';
+      img += '<img';
+      img += '\u0020src="';
+      img += _this.createDataURL(cellSize, margin);
+      img += '"';
+      img += '\u0020width="';
+      img += size;
+      img += '"';
+      img += '\u0020height="';
+      img += size;
+      img += '"';
+      if (alt) {
+        img += '\u0020alt="';
+        img += escapeXml(alt);
+        img += '"';
+      }
+      img += '/>';
+      return img;
+    };
+    var escapeXml = function(s) {
+      var escaped = '';
+      for (var i = 0; i < s.length; i += 1) {
+        var c = s.charAt(i);
+        switch(c) {
+        case '<': escaped += '&lt;'; break;
+        case '>': escaped += '&gt;'; break;
+        case '&': escaped += '&amp;'; break;
+        case '"': escaped += '&quot;'; break;
+        default : escaped += c; break;
+        }
+      }
+      return escaped;
+    };
+    var _createHalfASCII = function(margin) {
+      var cellSize = 1;
+      margin = (typeof margin == 'undefined')? cellSize * 2 : margin;
+      var size = _this.getModuleCount() * cellSize + margin * 2;
+      var min = margin;
+      var max = size - margin;
+      var y, x, r1, r2, p;
+      var blocks = {
+        '██': '█',
+        '█ ': '▀',
+        ' █': '▄',
+        '  ': ' '
+      };
+      var blocksLastLineNoMargin = {
+        '██': '▀',
+        '█ ': '▀',
+        ' █': ' ',
+        '  ': ' '
+      };
+      var ascii = '';
+      for (y = 0; y < size; y += 2) {
+        r1 = Math.floor((y - min) / cellSize);
+        r2 = Math.floor((y + 1 - min) / cellSize);
+        for (x = 0; x < size; x += 1) {
+          p = '█';
+          if (min <= x && x < max && min <= y && y < max && _this.isDark(r1, Math.floor((x - min) / cellSize))) {
+            p = ' ';
+          }
+          if (min <= x && x < max && min <= y+1 && y+1 < max && _this.isDark(r2, Math.floor((x - min) / cellSize))) {
+            p += ' ';
+          }
+          else {
+            p += '█';
+          }
+          ascii += (margin < 1 && y+1 >= max) ? blocksLastLineNoMargin[p] : blocks[p];
+        }
+        ascii += '\n';
+      }
+      if (size % 2 && margin > 0) {
+        return ascii.substring(0, ascii.length - size - 1) + Array(size+1).join('▀');
+      }
+      return ascii.substring(0, ascii.length-1);
+    };
+    _this.createASCII = function(cellSize, margin) {
+      cellSize = cellSize || 1;
+      if (cellSize < 2) {
+        return _createHalfASCII(margin);
+      }
+      cellSize -= 1;
+      margin = (typeof margin == 'undefined')? cellSize * 2 : margin;
+      var size = _this.getModuleCount() * cellSize + margin * 2;
+      var min = margin;
+      var max = size - margin;
+      var y, x, r, p;
+      var white = Array(cellSize+1).join('██');
+      var black = Array(cellSize+1).join('  ');
+      var ascii = '';
+      var line = '';
+      for (y = 0; y < size; y += 1) {
+        r = Math.floor( (y - min) / cellSize);
+        line = '';
+        for (x = 0; x < size; x += 1) {
+          p = 1;
+          if (min <= x && x < max && min <= y && y < max && _this.isDark(r, Math.floor((x - min) / cellSize))) {
+            p = 0;
+          }
+          line += p ? white : black;
+        }
+        for (r = 0; r < cellSize; r += 1) {
+          ascii += line + '\n';
+        }
+      }
+      return ascii.substring(0, ascii.length-1);
+    };
+    _this.renderTo2dContext = function(context, cellSize) {
+      cellSize = cellSize || 2;
+      var length = _this.getModuleCount();
+      for (var row = 0; row < length; row++) {
+        for (var col = 0; col < length; col++) {
+          context.fillStyle = _this.isDark(row, col) ? 'black' : 'white';
+          context.fillRect(col * cellSize, row * cellSize, cellSize, cellSize);
+        }
+      }
+    }
+    return _this;
+  };
+  qrcode.stringToBytesFuncs = {
+    'default' : function(s) {
+      var bytes = [];
+      for (var i = 0; i < s.length; i += 1) {
+        var c = s.charCodeAt(i);
+        bytes.push(c & 0xff);
+      }
+      return bytes;
+    }
+  };
+  qrcode.stringToBytes = qrcode.stringToBytesFuncs['default'];
+  /**
+   * @param unicodeData base64 string of byte array.
+   * [16bit Unicode],[16bit Bytes], ...
+   * @param numChars
+   */
+  qrcode.createStringToBytes = function(unicodeData, numChars) {
+    var unicodeMap = function() {
+      var bin = base64DecodeInputStream(unicodeData);
+      var read = function() {
+        var b = bin.read();
+        if (b == -1) throw 'eof';
+        return b;
+      };
+      var count = 0;
+      var unicodeMap = {};
+      while (true) {
+        var b0 = bin.read();
+        if (b0 == -1) break;
+        var b1 = read();
+        var b2 = read();
+        var b3 = read();
+        var k = String.fromCharCode( (b0 << 8) | b1);
+        var v = (b2 << 8) | b3;
+        unicodeMap[k] = v;
+        count += 1;
+      }
+      if (count != numChars) {
+        throw count + ' != ' + numChars;
+      }
+      return unicodeMap;
+    }();
+    var unknownChar = '?'.charCodeAt(0);
+    return function(s) {
+      var bytes = [];
+      for (var i = 0; i < s.length; i += 1) {
+        var c = s.charCodeAt(i);
+        if (c < 128) {
+          bytes.push(c);
+        } else {
+          var b = unicodeMap[s.charAt(i)];
+          if (typeof b == 'number') {
+            if ( (b & 0xff) == b) {
+              bytes.push(b);
+            } else {
+              bytes.push(b >>> 8);
+              bytes.push(b & 0xff);
+            }
+          } else {
+            bytes.push(unknownChar);
+          }
+        }
+      }
+      return bytes;
+    };
+  };
+  var QRMode = {
+    MODE_NUMBER :    1 << 0,
+    MODE_ALPHA_NUM : 1 << 1,
+    MODE_8BIT_BYTE : 1 << 2,
+    MODE_KANJI :     1 << 3
+  };
+  var QRErrorCorrectionLevel = {
+    L : 1,
+    M : 0,
+    Q : 3,
+    H : 2
+  };
+  var QRMaskPattern = {
+    PATTERN000 : 0,
+    PATTERN001 : 1,
+    PATTERN010 : 2,
+    PATTERN011 : 3,
+    PATTERN100 : 4,
+    PATTERN101 : 5,
+    PATTERN110 : 6,
+    PATTERN111 : 7
+  };
+  var QRUtil = function() {
+    var PATTERN_POSITION_TABLE = [
+      [],
+      [6, 18],
+      [6, 22],
+      [6, 26],
+      [6, 30],
+      [6, 34],
+      [6, 22, 38],
+      [6, 24, 42],
+      [6, 26, 46],
+      [6, 28, 50],
+      [6, 30, 54],
+      [6, 32, 58],
+      [6, 34, 62],
+      [6, 26, 46, 66],
+      [6, 26, 48, 70],
+      [6, 26, 50, 74],
+      [6, 30, 54, 78],
+      [6, 30, 56, 82],
+      [6, 30, 58, 86],
+      [6, 34, 62, 90],
+      [6, 28, 50, 72, 94],
+      [6, 26, 50, 74, 98],
+      [6, 30, 54, 78, 102],
+      [6, 28, 54, 80, 106],
+      [6, 32, 58, 84, 110],
+      [6, 30, 58, 86, 114],
+      [6, 34, 62, 90, 118],
+      [6, 26, 50, 74, 98, 122],
+      [6, 30, 54, 78, 102, 126],
+      [6, 26, 52, 78, 104, 130],
+      [6, 30, 56, 82, 108, 134],
+      [6, 34, 60, 86, 112, 138],
+      [6, 30, 58, 86, 114, 142],
+      [6, 34, 62, 90, 118, 146],
+      [6, 30, 54, 78, 102, 126, 150],
+      [6, 24, 50, 76, 102, 128, 154],
+      [6, 28, 54, 80, 106, 132, 158],
+      [6, 32, 58, 84, 110, 136, 162],
+      [6, 26, 54, 82, 110, 138, 166],
+      [6, 30, 58, 86, 114, 142, 170]
+    ];
+    var G15 = (1 << 10) | (1 << 8) | (1 << 5) | (1 << 4) | (1 << 2) | (1 << 1) | (1 << 0);
+    var G18 = (1 << 12) | (1 << 11) | (1 << 10) | (1 << 9) | (1 << 8) | (1 << 5) | (1 << 2) | (1 << 0);
+    var G15_MASK = (1 << 14) | (1 << 12) | (1 << 10) | (1 << 4) | (1 << 1);
+    var _this = {};
+    var getBCHDigit = function(data) {
+      var digit = 0;
+      while (data != 0) {
+        digit += 1;
+        data >>>= 1;
+      }
+      return digit;
+    };
+    _this.getBCHTypeInfo = function(data) {
+      var d = data << 10;
+      while (getBCHDigit(d) - getBCHDigit(G15) >= 0) {
+        d ^= (G15 << (getBCHDigit(d) - getBCHDigit(G15) ) );
+      }
+      return ( (data << 10) | d) ^ G15_MASK;
+    };
+    _this.getBCHTypeNumber = function(data) {
+      var d = data << 12;
+      while (getBCHDigit(d) - getBCHDigit(G18) >= 0) {
+        d ^= (G18 << (getBCHDigit(d) - getBCHDigit(G18) ) );
+      }
+      return (data << 12) | d;
+    };
+    _this.getPatternPosition = function(typeNumber) {
+      return PATTERN_POSITION_TABLE[typeNumber - 1];
+    };
+    _this.getMaskFunction = function(maskPattern) {
+      switch (maskPattern) {
+      case QRMaskPattern.PATTERN000 :
+        return function(i, j) { return (i + j) % 2 == 0; };
+      case QRMaskPattern.PATTERN001 :
+        return function(i, j) { return i % 2 == 0; };
+      case QRMaskPattern.PATTERN010 :
+        return function(i, j) { return j % 3 == 0; };
+      case QRMaskPattern.PATTERN011 :
+        return function(i, j) { return (i + j) % 3 == 0; };
+      case QRMaskPattern.PATTERN100 :
+        return function(i, j) { return (Math.floor(i / 2) + Math.floor(j / 3) ) % 2 == 0; };
+      case QRMaskPattern.PATTERN101 :
+        return function(i, j) { return (i * j) % 2 + (i * j) % 3 == 0; };
+      case QRMaskPattern.PATTERN110 :
+        return function(i, j) { return ( (i * j) % 2 + (i * j) % 3) % 2 == 0; };
+      case QRMaskPattern.PATTERN111 :
+        return function(i, j) { return ( (i * j) % 3 + (i + j) % 2) % 2 == 0; };
+      default :
+        throw 'bad maskPattern:' + maskPattern;
+      }
+    };
+    _this.getErrorCorrectPolynomial = function(errorCorrectLength) {
+      var a = qrPolynomial([1], 0);
+      for (var i = 0; i < errorCorrectLength; i += 1) {
+        a = a.multiply(qrPolynomial([1, QRMath.gexp(i)], 0) );
+      }
+      return a;
+    };
+    _this.getLengthInBits = function(mode, type) {
+      if (1 <= type && type < 10) {
+        switch(mode) {
+        case QRMode.MODE_NUMBER    : return 10;
+        case QRMode.MODE_ALPHA_NUM : return 9;
+        case QRMode.MODE_8BIT_BYTE : return 8;
+        case QRMode.MODE_KANJI     : return 8;
+        default :
+          throw 'mode:' + mode;
+        }
+      } else if (type < 27) {
+        switch(mode) {
+        case QRMode.MODE_NUMBER    : return 12;
+        case QRMode.MODE_ALPHA_NUM : return 11;
+        case QRMode.MODE_8BIT_BYTE : return 16;
+        case QRMode.MODE_KANJI     : return 10;
+        default :
+          throw 'mode:' + mode;
+        }
+      } else if (type < 41) {
+        switch(mode) {
+        case QRMode.MODE_NUMBER    : return 14;
+        case QRMode.MODE_ALPHA_NUM : return 13;
+        case QRMode.MODE_8BIT_BYTE : return 16;
+        case QRMode.MODE_KANJI     : return 12;
+        default :
+          throw 'mode:' + mode;
+        }
+      } else {
+        throw 'type:' + type;
+      }
+    };
+    _this.getLostPoint = function(qrcode) {
+      var moduleCount = qrcode.getModuleCount();
+      var lostPoint = 0;
+      for (var row = 0; row < moduleCount; row += 1) {
+        for (var col = 0; col < moduleCount; col += 1) {
+          var sameCount = 0;
+          var dark = qrcode.isDark(row, col);
+          for (var r = -1; r <= 1; r += 1) {
+            if (row + r < 0 || moduleCount <= row + r) {
+              continue;
+            }
+            for (var c = -1; c <= 1; c += 1) {
+              if (col + c < 0 || moduleCount <= col + c) {
+                continue;
+              }
+              if (r == 0 && c == 0) {
+                continue;
+              }
+              if (dark == qrcode.isDark(row + r, col + c) ) {
+                sameCount += 1;
+              }
+            }
+          }
+          if (sameCount > 5) {
+            lostPoint += (3 + sameCount - 5);
+          }
+        }
+      };
+      for (var row = 0; row < moduleCount - 1; row += 1) {
+        for (var col = 0; col < moduleCount - 1; col += 1) {
+          var count = 0;
+          if (qrcode.isDark(row, col) ) count += 1;
+          if (qrcode.isDark(row + 1, col) ) count += 1;
+          if (qrcode.isDark(row, col + 1) ) count += 1;
+          if (qrcode.isDark(row + 1, col + 1) ) count += 1;
+          if (count == 0 || count == 4) {
+            lostPoint += 3;
+          }
+        }
+      }
+      for (var row = 0; row < moduleCount; row += 1) {
+        for (var col = 0; col < moduleCount - 6; col += 1) {
+          if (qrcode.isDark(row, col)
+              && !qrcode.isDark(row, col + 1)
+              &&  qrcode.isDark(row, col + 2)
+              &&  qrcode.isDark(row, col + 3)
+              &&  qrcode.isDark(row, col + 4)
+              && !qrcode.isDark(row, col + 5)
+              &&  qrcode.isDark(row, col + 6) ) {
+            lostPoint += 40;
+          }
+        }
+      }
+      for (var col = 0; col < moduleCount; col += 1) {
+        for (var row = 0; row < moduleCount - 6; row += 1) {
+          if (qrcode.isDark(row, col)
+              && !qrcode.isDark(row + 1, col)
+              &&  qrcode.isDark(row + 2, col)
+              &&  qrcode.isDark(row + 3, col)
+              &&  qrcode.isDark(row + 4, col)
+              && !qrcode.isDark(row + 5, col)
+              &&  qrcode.isDark(row + 6, col) ) {
+            lostPoint += 40;
+          }
+        }
+      }
+      var darkCount = 0;
+      for (var col = 0; col < moduleCount; col += 1) {
+        for (var row = 0; row < moduleCount; row += 1) {
+          if (qrcode.isDark(row, col) ) {
+            darkCount += 1;
+          }
+        }
+      }
+      var ratio = Math.abs(100 * darkCount / moduleCount / moduleCount - 50) / 5;
+      lostPoint += ratio * 10;
+      return lostPoint;
+    };
+    return _this;
+  }();
+  var QRMath = function() {
+    var EXP_TABLE = new Array(256);
+    var LOG_TABLE = new Array(256);
+    for (var i = 0; i < 8; i += 1) {
+      EXP_TABLE[i] = 1 << i;
+    }
+    for (var i = 8; i < 256; i += 1) {
+      EXP_TABLE[i] = EXP_TABLE[i - 4]
+        ^ EXP_TABLE[i - 5]
+        ^ EXP_TABLE[i - 6]
+        ^ EXP_TABLE[i - 8];
+    }
+    for (var i = 0; i < 255; i += 1) {
+      LOG_TABLE[EXP_TABLE[i] ] = i;
+    }
+    var _this = {};
+    _this.glog = function(n) {
+      if (n < 1) {
+        throw 'glog(' + n + ')';
+      }
+      return LOG_TABLE[n];
+    };
+    _this.gexp = function(n) {
+      while (n < 0) {
+        n += 255;
+      }
+      while (n >= 256) {
+        n -= 255;
+      }
+      return EXP_TABLE[n];
+    };
+    return _this;
+  }();
+  function qrPolynomial(num, shift) {
+    if (typeof num.length == 'undefined') {
+      throw num.length + '/' + shift;
+    }
+    var _num = function() {
+      var offset = 0;
+      while (offset < num.length && num[offset] == 0) {
+        offset += 1;
+      }
+      var _num = new Array(num.length - offset + shift);
+      for (var i = 0; i < num.length - offset; i += 1) {
+        _num[i] = num[i + offset];
+      }
+      return _num;
+    }();
+    var _this = {};
+    _this.getAt = function(index) {
+      return _num[index];
+    };
+    _this.getLength = function() {
+      return _num.length;
+    };
+    _this.multiply = function(e) {
+      var num = new Array(_this.getLength() + e.getLength() - 1);
+      for (var i = 0; i < _this.getLength(); i += 1) {
+        for (var j = 0; j < e.getLength(); j += 1) {
+          num[i + j] ^= QRMath.gexp(QRMath.glog(_this.getAt(i) ) + QRMath.glog(e.getAt(j) ) );
+        }
+      }
+      return qrPolynomial(num, 0);
+    };
+    _this.mod = function(e) {
+      if (_this.getLength() - e.getLength() < 0) {
+        return _this;
+      }
+      var ratio = QRMath.glog(_this.getAt(0) ) - QRMath.glog(e.getAt(0) );
+      var num = new Array(_this.getLength() );
+      for (var i = 0; i < _this.getLength(); i += 1) {
+        num[i] = _this.getAt(i);
+      }
+      for (var i = 0; i < e.getLength(); i += 1) {
+        num[i] ^= QRMath.gexp(QRMath.glog(e.getAt(i) ) + ratio);
+      }
+      return qrPolynomial(num, 0).mod(e);
+    };
+    return _this;
+  };
+  var QRRSBlock = function() {
+    var RS_BLOCK_TABLE = [
+      [1, 26, 19],
+      [1, 26, 16],
+      [1, 26, 13],
+      [1, 26, 9],
+      [1, 44, 34],
+      [1, 44, 28],
+      [1, 44, 22],
+      [1, 44, 16],
+      [1, 70, 55],
+      [1, 70, 44],
+      [2, 35, 17],
+      [2, 35, 13],
+      [1, 100, 80],
+      [2, 50, 32],
+      [2, 50, 24],
+      [4, 25, 9],
+      [1, 134, 108],
+      [2, 67, 43],
+      [2, 33, 15, 2, 34, 16],
+      [2, 33, 11, 2, 34, 12],
+      [2, 86, 68],
+      [4, 43, 27],
+      [4, 43, 19],
+      [4, 43, 15],
+      [2, 98, 78],
+      [4, 49, 31],
+      [2, 32, 14, 4, 33, 15],
+      [4, 39, 13, 1, 40, 14],
+      [2, 121, 97],
+      [2, 60, 38, 2, 61, 39],
+      [4, 40, 18, 2, 41, 19],
+      [4, 40, 14, 2, 41, 15],
+      [2, 146, 116],
+      [3, 58, 36, 2, 59, 37],
+      [4, 36, 16, 4, 37, 17],
+      [4, 36, 12, 4, 37, 13],
+      [2, 86, 68, 2, 87, 69],
+      [4, 69, 43, 1, 70, 44],
+      [6, 43, 19, 2, 44, 20],
+      [6, 43, 15, 2, 44, 16],
+      [4, 101, 81],
+      [1, 80, 50, 4, 81, 51],
+      [4, 50, 22, 4, 51, 23],
+      [3, 36, 12, 8, 37, 13],
+      [2, 116, 92, 2, 117, 93],
+      [6, 58, 36, 2, 59, 37],
+      [4, 46, 20, 6, 47, 21],
+      [7, 42, 14, 4, 43, 15],
+      [4, 133, 107],
+      [8, 59, 37, 1, 60, 38],
+      [8, 44, 20, 4, 45, 21],
+      [12, 33, 11, 4, 34, 12],
+      [3, 145, 115, 1, 146, 116],
+      [4, 64, 40, 5, 65, 41],
+      [11, 36, 16, 5, 37, 17],
+      [11, 36, 12, 5, 37, 13],
+      [5, 109, 87, 1, 110, 88],
+      [5, 65, 41, 5, 66, 42],
+      [5, 54, 24, 7, 55, 25],
+      [11, 36, 12, 7, 37, 13],
+      [5, 122, 98, 1, 123, 99],
+      [7, 73, 45, 3, 74, 46],
+      [15, 43, 19, 2, 44, 20],
+      [3, 45, 15, 13, 46, 16],
+      [1, 135, 107, 5, 136, 108],
+      [10, 74, 46, 1, 75, 47],
+      [1, 50, 22, 15, 51, 23],
+      [2, 42, 14, 17, 43, 15],
+      [5, 150, 120, 1, 151, 121],
+      [9, 69, 43, 4, 70, 44],
+      [17, 50, 22, 1, 51, 23],
+      [2, 42, 14, 19, 43, 15],
+      [3, 141, 113, 4, 142, 114],
+      [3, 70, 44, 11, 71, 45],
+      [17, 47, 21, 4, 48, 22],
+      [9, 39, 13, 16, 40, 14],
+      [3, 135, 107, 5, 136, 108],
+      [3, 67, 41, 13, 68, 42],
+      [15, 54, 24, 5, 55, 25],
+      [15, 43, 15, 10, 44, 16],
+      [4, 144, 116, 4, 145, 117],
+      [17, 68, 42],
+      [17, 50, 22, 6, 51, 23],
+      [19, 46, 16, 6, 47, 17],
+      [2, 139, 111, 7, 140, 112],
+      [17, 74, 46],
+      [7, 54, 24, 16, 55, 25],
+      [34, 37, 13],
+      [4, 151, 121, 5, 152, 122],
+      [4, 75, 47, 14, 76, 48],
+      [11, 54, 24, 14, 55, 25],
+      [16, 45, 15, 14, 46, 16],
+      [6, 147, 117, 4, 148, 118],
+      [6, 73, 45, 14, 74, 46],
+      [11, 54, 24, 16, 55, 25],
+      [30, 46, 16, 2, 47, 17],
+      [8, 132, 106, 4, 133, 107],
+      [8, 75, 47, 13, 76, 48],
+      [7, 54, 24, 22, 55, 25],
+      [22, 45, 15, 13, 46, 16],
+      [10, 142, 114, 2, 143, 115],
+      [19, 74, 46, 4, 75, 47],
+      [28, 50, 22, 6, 51, 23],
+      [33, 46, 16, 4, 47, 17],
+      [8, 152, 122, 4, 153, 123],
+      [22, 73, 45, 3, 74, 46],
+      [8, 53, 23, 26, 54, 24],
+      [12, 45, 15, 28, 46, 16],
+      [3, 147, 117, 10, 148, 118],
+      [3, 73, 45, 23, 74, 46],
+      [4, 54, 24, 31, 55, 25],
+      [11, 45, 15, 31, 46, 16],
+      [7, 146, 116, 7, 147, 117],
+      [21, 73, 45, 7, 74, 46],
+      [1, 53, 23, 37, 54, 24],
+      [19, 45, 15, 26, 46, 16],
+      [5, 145, 115, 10, 146, 116],
+      [19, 75, 47, 10, 76, 48],
+      [15, 54, 24, 25, 55, 25],
+      [23, 45, 15, 25, 46, 16],
+      [13, 145, 115, 3, 146, 116],
+      [2, 74, 46, 29, 75, 47],
+      [42, 54, 24, 1, 55, 25],
+      [23, 45, 15, 28, 46, 16],
+      [17, 145, 115],
+      [10, 74, 46, 23, 75, 47],
+      [10, 54, 24, 35, 55, 25],
+      [19, 45, 15, 35, 46, 16],
+      [17, 145, 115, 1, 146, 116],
+      [14, 74, 46, 21, 75, 47],
+      [29, 54, 24, 19, 55, 25],
+      [11, 45, 15, 46, 46, 16],
+      [13, 145, 115, 6, 146, 116],
+      [14, 74, 46, 23, 75, 47],
+      [44, 54, 24, 7, 55, 25],
+      [59, 46, 16, 1, 47, 17],
+      [12, 151, 121, 7, 152, 122],
+      [12, 75, 47, 26, 76, 48],
+      [39, 54, 24, 14, 55, 25],
+      [22, 45, 15, 41, 46, 16],
+      [6, 151, 121, 14, 152, 122],
+      [6, 75, 47, 34, 76, 48],
+      [46, 54, 24, 10, 55, 25],
+      [2, 45, 15, 64, 46, 16],
+      [17, 152, 122, 4, 153, 123],
+      [29, 74, 46, 14, 75, 47],
+      [49, 54, 24, 10, 55, 25],
+      [24, 45, 15, 46, 46, 16],
+      [4, 152, 122, 18, 153, 123],
+      [13, 74, 46, 32, 75, 47],
+      [48, 54, 24, 14, 55, 25],
+      [42, 45, 15, 32, 46, 16],
+      [20, 147, 117, 4, 148, 118],
+      [40, 75, 47, 7, 76, 48],
+      [43, 54, 24, 22, 55, 25],
+      [10, 45, 15, 67, 46, 16],
+      [19, 148, 118, 6, 149, 119],
+      [18, 75, 47, 31, 76, 48],
+      [34, 54, 24, 34, 55, 25],
+      [20, 45, 15, 61, 46, 16]
+    ];
+    var qrRSBlock = function(totalCount, dataCount) {
+      var _this = {};
+      _this.totalCount = totalCount;
+      _this.dataCount = dataCount;
+      return _this;
+    };
+    var _this = {};
+    var getRsBlockTable = function(typeNumber, errorCorrectionLevel) {
+      switch(errorCorrectionLevel) {
+      case QRErrorCorrectionLevel.L :
+        return RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 0];
+      case QRErrorCorrectionLevel.M :
+        return RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 1];
+      case QRErrorCorrectionLevel.Q :
+        return RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 2];
+      case QRErrorCorrectionLevel.H :
+        return RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 3];
+      default :
+        return undefined;
+      }
+    };
+    _this.getRSBlocks = function(typeNumber, errorCorrectionLevel) {
+      var rsBlock = getRsBlockTable(typeNumber, errorCorrectionLevel);
+      if (typeof rsBlock == 'undefined') {
+        throw 'bad rs block @ typeNumber:' + typeNumber +
+            '/errorCorrectionLevel:' + errorCorrectionLevel;
+      }
+      var length = rsBlock.length / 3;
+      var list = [];
+      for (var i = 0; i < length; i += 1) {
+        var count = rsBlock[i * 3 + 0];
+        var totalCount = rsBlock[i * 3 + 1];
+        var dataCount = rsBlock[i * 3 + 2];
+        for (var j = 0; j < count; j += 1) {
+          list.push(qrRSBlock(totalCount, dataCount) );
+        }
+      }
+      return list;
+    };
+    return _this;
+  }();
+  var qrBitBuffer = function() {
+    var _buffer = [];
+    var _length = 0;
+    var _this = {};
+    _this.getBuffer = function() {
+      return _buffer;
+    };
+    _this.getAt = function(index) {
+      var bufIndex = Math.floor(index / 8);
+      return ( (_buffer[bufIndex] >>> (7 - index % 8) ) & 1) == 1;
+    };
+    _this.put = function(num, length) {
+      for (var i = 0; i < length; i += 1) {
+        _this.putBit( ( (num >>> (length - i - 1) ) & 1) == 1);
+      }
+    };
+    _this.getLengthInBits = function() {
+      return _length;
+    };
+    _this.putBit = function(bit) {
+      var bufIndex = Math.floor(_length / 8);
+      if (_buffer.length <= bufIndex) {
+        _buffer.push(0);
+      }
+      if (bit) {
+        _buffer[bufIndex] |= (0x80 >>> (_length % 8) );
+      }
+      _length += 1;
+    };
+    return _this;
+  };
+  var qrNumber = function(data) {
+    var _mode = QRMode.MODE_NUMBER;
+    var _data = data;
+    var _this = {};
+    _this.getMode = function() {
+      return _mode;
+    };
+    _this.getLength = function(buffer) {
+      return _data.length;
+    };
+    _this.write = function(buffer) {
+      var data = _data;
+      var i = 0;
+      while (i + 2 < data.length) {
+        buffer.put(strToNum(data.substring(i, i + 3) ), 10);
+        i += 3;
+      }
+      if (i < data.length) {
+        if (data.length - i == 1) {
+          buffer.put(strToNum(data.substring(i, i + 1) ), 4);
+        } else if (data.length - i == 2) {
+          buffer.put(strToNum(data.substring(i, i + 2) ), 7);
+        }
+      }
+    };
+    var strToNum = function(s) {
+      var num = 0;
+      for (var i = 0; i < s.length; i += 1) {
+        num = num * 10 + chatToNum(s.charAt(i) );
+      }
+      return num;
+    };
+    var chatToNum = function(c) {
+      if ('0' <= c && c <= '9') {
+        return c.charCodeAt(0) - '0'.charCodeAt(0);
+      }
+      throw 'illegal char :' + c;
+    };
+    return _this;
+  };
+  var qrAlphaNum = function(data) {
+    var _mode = QRMode.MODE_ALPHA_NUM;
+    var _data = data;
+    var _this = {};
+    _this.getMode = function() {
+      return _mode;
+    };
+    _this.getLength = function(buffer) {
+      return _data.length;
+    };
+    _this.write = function(buffer) {
+      var s = _data;
+      var i = 0;
+      while (i + 1 < s.length) {
+        buffer.put(
+          getCode(s.charAt(i) ) * 45 +
+          getCode(s.charAt(i + 1) ), 11);
+        i += 2;
+      }
+      if (i < s.length) {
+        buffer.put(getCode(s.charAt(i) ), 6);
+      }
+    };
+    var getCode = function(c) {
+      if ('0' <= c && c <= '9') {
+        return c.charCodeAt(0) - '0'.charCodeAt(0);
+      } else if ('A' <= c && c <= 'Z') {
+        return c.charCodeAt(0) - 'A'.charCodeAt(0) + 10;
+      } else {
+        switch (c) {
+        case ' ' : return 36;
+        case '$' : return 37;
+        case '%' : return 38;
+        case '*' : return 39;
+        case '+' : return 40;
+        case '-' : return 41;
+        case '.' : return 42;
+        case '/' : return 43;
+        case ':' : return 44;
+        default :
+          throw 'illegal char :' + c;
+        }
+      }
+    };
+    return _this;
+  };
+  var qr8BitByte = function(data) {
+    var _mode = QRMode.MODE_8BIT_BYTE;
+    var _data = data;
+    var _bytes = qrcode.stringToBytes(data);
+    var _this = {};
+    _this.getMode = function() {
+      return _mode;
+    };
+    _this.getLength = function(buffer) {
+      return _bytes.length;
+    };
+    _this.write = function(buffer) {
+      for (var i = 0; i < _bytes.length; i += 1) {
+        buffer.put(_bytes[i], 8);
+      }
+    };
+    return _this;
+  };
+  var qrKanji = function(data) {
+    var _mode = QRMode.MODE_KANJI;
+    var _data = data;
+    var stringToBytes = qrcode.stringToBytesFuncs['SJIS'];
+    if (!stringToBytes) {
+      throw 'sjis not supported.';
+    }
+    !function(c, code) {
+      var test = stringToBytes(c);
+      if (test.length != 2 || ( (test[0] << 8) | test[1]) != code) {
+        throw 'sjis not supported.';
+      }
+    }('\u53cb', 0x9746);
+    var _bytes = stringToBytes(data);
+    var _this = {};
+    _this.getMode = function() {
+      return _mode;
+    };
+    _this.getLength = function(buffer) {
+      return ~~(_bytes.length / 2);
+    };
+    _this.write = function(buffer) {
+      var data = _bytes;
+      var i = 0;
+      while (i + 1 < data.length) {
+        var c = ( (0xff & data[i]) << 8) | (0xff & data[i + 1]);
+        if (0x8140 <= c && c <= 0x9FFC) {
+          c -= 0x8140;
+        } else if (0xE040 <= c && c <= 0xEBBF) {
+          c -= 0xC140;
+        } else {
+          throw 'illegal char at ' + (i + 1) + '/' + c;
+        }
+        c = ( (c >>> 8) & 0xff) * 0xC0 + (c & 0xff);
+        buffer.put(c, 13);
+        i += 2;
+      }
+      if (i < data.length) {
+        throw 'illegal char at ' + (i + 1);
+      }
+    };
+    return _this;
+  };
+  var byteArrayOutputStream = function() {
+    var _bytes = [];
+    var _this = {};
+    _this.writeByte = function(b) {
+      _bytes.push(b & 0xff);
+    };
+    _this.writeShort = function(i) {
+      _this.writeByte(i);
+      _this.writeByte(i >>> 8);
+    };
+    _this.writeBytes = function(b, off, len) {
+      off = off || 0;
+      len = len || b.length;
+      for (var i = 0; i < len; i += 1) {
+        _this.writeByte(b[i + off]);
+      }
+    };
+    _this.writeString = function(s) {
+      for (var i = 0; i < s.length; i += 1) {
+        _this.writeByte(s.charCodeAt(i) );
+      }
+    };
+    _this.toByteArray = function() {
+      return _bytes;
+    };
+    _this.toString = function() {
+      var s = '';
+      s += '[';
+      for (var i = 0; i < _bytes.length; i += 1) {
+        if (i > 0) {
+          s += ',';
+        }
+        s += _bytes[i];
+      }
+      s += ']';
+      return s;
+    };
+    return _this;
+  };
+  var base64EncodeOutputStream = function() {
+    var _buffer = 0;
+    var _buflen = 0;
+    var _length = 0;
+    var _base64 = '';
+    var _this = {};
+    var writeEncoded = function(b) {
+      _base64 += String.fromCharCode(encode(b & 0x3f) );
+    };
+    var encode = function(n) {
+      if (n < 0) {
+      } else if (n < 26) {
+        return 0x41 + n;
+      } else if (n < 52) {
+        return 0x61 + (n - 26);
+      } else if (n < 62) {
+        return 0x30 + (n - 52);
+      } else if (n == 62) {
+        return 0x2b;
+      } else if (n == 63) {
+        return 0x2f;
+      }
+      throw 'n:' + n;
+    };
+    _this.writeByte = function(n) {
+      _buffer = (_buffer << 8) | (n & 0xff);
+      _buflen += 8;
+      _length += 1;
+      while (_buflen >= 6) {
+        writeEncoded(_buffer >>> (_buflen - 6) );
+        _buflen -= 6;
+      }
+    };
+    _this.flush = function() {
+      if (_buflen > 0) {
+        writeEncoded(_buffer << (6 - _buflen) );
+        _buffer = 0;
+        _buflen = 0;
+      }
+      if (_length % 3 != 0) {
+        var padlen = 3 - _length % 3;
+        for (var i = 0; i < padlen; i += 1) {
+          _base64 += '=';
+        }
+      }
+    };
+    _this.toString = function() {
+      return _base64;
+    };
+    return _this;
+  };
+  var base64DecodeInputStream = function(str) {
+    var _str = str;
+    var _pos = 0;
+    var _buffer = 0;
+    var _buflen = 0;
+    var _this = {};
+    _this.read = function() {
+      while (_buflen < 8) {
+        if (_pos >= _str.length) {
+          if (_buflen == 0) {
+            return -1;
+          }
+          throw 'unexpected end of file./' + _buflen;
+        }
+        var c = _str.charAt(_pos);
+        _pos += 1;
+        if (c == '=') {
+          _buflen = 0;
+          return -1;
+        } else if (c.match(/^\s$/) ) {
+          continue;
+        }
+        _buffer = (_buffer << 6) | decode(c.charCodeAt(0) );
+        _buflen += 6;
+      }
+      var n = (_buffer >>> (_buflen - 8) ) & 0xff;
+      _buflen -= 8;
+      return n;
+    };
+    var decode = function(c) {
+      if (0x41 <= c && c <= 0x5a) {
+        return c - 0x41;
+      } else if (0x61 <= c && c <= 0x7a) {
+        return c - 0x61 + 26;
+      } else if (0x30 <= c && c <= 0x39) {
+        return c - 0x30 + 52;
+      } else if (c == 0x2b) {
+        return 62;
+      } else if (c == 0x2f) {
+        return 63;
+      } else {
+        throw 'c:' + c;
+      }
+    };
+    return _this;
+  };
+  var gifImage = function(width, height) {
+    var _width = width;
+    var _height = height;
+    var _data = new Array(width * height);
+    var _this = {};
+    _this.setPixel = function(x, y, pixel) {
+      _data[y * _width + x] = pixel;
+    };
+    _this.write = function(out) {
+      out.writeString('GIF87a');
+      out.writeShort(_width);
+      out.writeShort(_height);
+      out.writeByte(0x80); // 2bit
+      out.writeByte(0);
+      out.writeByte(0);
+      out.writeByte(0x00);
+      out.writeByte(0x00);
+      out.writeByte(0x00);
+      out.writeByte(0xff);
+      out.writeByte(0xff);
+      out.writeByte(0xff);
+      out.writeString(',');
+      out.writeShort(0);
+      out.writeShort(0);
+      out.writeShort(_width);
+      out.writeShort(_height);
+      out.writeByte(0);
+      var lzwMinCodeSize = 2;
+      var raster = getLZWRaster(lzwMinCodeSize);
+      out.writeByte(lzwMinCodeSize);
+      var offset = 0;
+      while (raster.length - offset > 255) {
+        out.writeByte(255);
+        out.writeBytes(raster, offset, 255);
+        offset += 255;
+      }
+      out.writeByte(raster.length - offset);
+      out.writeBytes(raster, offset, raster.length - offset);
+      out.writeByte(0x00);
+      out.writeString(';');
+    };
+    var bitOutputStream = function(out) {
+      var _out = out;
+      var _bitLength = 0;
+      var _bitBuffer = 0;
+      var _this = {};
+      _this.write = function(data, length) {
+        if ( (data >>> length) != 0) {
+          throw 'length over';
+        }
+        while (_bitLength + length >= 8) {
+          _out.writeByte(0xff & ( (data << _bitLength) | _bitBuffer) );
+          length -= (8 - _bitLength);
+          data >>>= (8 - _bitLength);
+          _bitBuffer = 0;
+          _bitLength = 0;
+        }
+        _bitBuffer = (data << _bitLength) | _bitBuffer;
+        _bitLength = _bitLength + length;
+      };
+      _this.flush = function() {
+        if (_bitLength > 0) {
+          _out.writeByte(_bitBuffer);
+        }
+      };
+      return _this;
+    };
+    var getLZWRaster = function(lzwMinCodeSize) {
+      var clearCode = 1 << lzwMinCodeSize;
+      var endCode = (1 << lzwMinCodeSize) + 1;
+      var bitLength = lzwMinCodeSize + 1;
+      var table = lzwTable();
+      for (var i = 0; i < clearCode; i += 1) {
+        table.add(String.fromCharCode(i) );
+      }
+      table.add(String.fromCharCode(clearCode) );
+      table.add(String.fromCharCode(endCode) );
+      var byteOut = byteArrayOutputStream();
+      var bitOut = bitOutputStream(byteOut);
+      bitOut.write(clearCode, bitLength);
+      var dataIndex = 0;
+      var s = String.fromCharCode(_data[dataIndex]);
+      dataIndex += 1;
+      while (dataIndex < _data.length) {
+        var c = String.fromCharCode(_data[dataIndex]);
+        dataIndex += 1;
+        if (table.contains(s + c) ) {
+          s = s + c;
+        } else {
+          bitOut.write(table.indexOf(s), bitLength);
+          if (table.size() < 0xfff) {
+            if (table.size() == (1 << bitLength) ) {
+              bitLength += 1;
+            }
+            table.add(s + c);
+          }
+          s = c;
+        }
+      }
+      bitOut.write(table.indexOf(s), bitLength);
+      bitOut.write(endCode, bitLength);
+      bitOut.flush();
+      return byteOut.toByteArray();
+    };
+    var lzwTable = function() {
+      var _map = {};
+      var _size = 0;
+      var _this = {};
+      _this.add = function(key) {
+        if (_this.contains(key) ) {
+          throw 'dup key:' + key;
+        }
+        _map[key] = _size;
+        _size += 1;
+      };
+      _this.size = function() {
+        return _size;
+      };
+      _this.indexOf = function(key) {
+        return _map[key];
+      };
+      _this.contains = function(key) {
+        return typeof _map[key] != 'undefined';
+      };
+      return _this;
+    };
+    return _this;
+  };
+  var createDataURL = function(width, height, getPixel) {
+    var gif = gifImage(width, height);
+    for (var y = 0; y < height; y += 1) {
+      for (var x = 0; x < width; x += 1) {
+        gif.setPixel(x, y, getPixel(x, y) );
+      }
+    }
+    var b = byteArrayOutputStream();
+    gif.write(b);
+    var base64 = base64EncodeOutputStream();
+    var bytes = b.toByteArray();
+    for (var i = 0; i < bytes.length; i += 1) {
+      base64.writeByte(bytes[i]);
+    }
+    base64.flush();
+    return 'data:image/gif;base64,' + base64;
+  };
+  return qrcode;
+}();
+!function() {
+  qrcode.stringToBytesFuncs['UTF-8'] = function(s) {
+    function toUTF8Array(str) {
+      var utf8 = [];
+      for (var i=0; i < str.length; i++) {
+        var charcode = str.charCodeAt(i);
+        if (charcode < 0x80) utf8.push(charcode);
+        else if (charcode < 0x800) {
+          utf8.push(0xc0 | (charcode >> 6),
+              0x80 | (charcode & 0x3f));
+        }
+        else if (charcode < 0xd800 || charcode >= 0xe000) {
+          utf8.push(0xe0 | (charcode >> 12),
+              0x80 | ((charcode>>6) & 0x3f),
+              0x80 | (charcode & 0x3f));
+        }
+        else {
+          i++;
+          charcode = 0x10000 + (((charcode & 0x3ff)<<10)
+            | (str.charCodeAt(i) & 0x3ff));
+          utf8.push(0xf0 | (charcode >>18),
+              0x80 | ((charcode>>12) & 0x3f),
+              0x80 | ((charcode>>6) & 0x3f),
+              0x80 | (charcode & 0x3f));
+        }
+      }
+      return utf8;
+    }
+    return toUTF8Array(s);
+  };
+}();
+(function (factory) {
+  if (typeof define === 'function' && define.amd) {
+      define([], factory);
+  } else if (typeof exports === 'object') {
+      module.exports = factory();
+  }
+}(function () {
+    return qrcode;
+}));</script>
+<script>/* ===== Col: колірні моделі та «Колірна лабораторія» ===== */
+var Col=(function(){
+ var C={};
+ function h2(n){var s=n.toString(16).toUpperCase();return s.length<2?'0'+s:s;}
+ C.hex=function(r,g,b){return '#'+h2(r)+h2(g)+h2(b);};
+ C.parseHex=function(s){s=String(s).trim().replace(/^#/,'');if(/^[0-9a-fA-F]{3}$/.test(s))s=s.replace(/(.)/g,'$1$1');if(!/^[0-9a-fA-F]{6}$/.test(s))return null;return [parseInt(s.slice(0,2),16),parseInt(s.slice(2,4),16),parseInt(s.slice(4,6),16)];};
+ C.rgb2hsl=function(r,g,b){r/=255;g/=255;b/=255;var mx=Math.max(r,g,b),mn=Math.min(r,g,b),d=mx-mn,h=0,s=0,l=(mx+mn)/2;
+  if(d>0){s=d/(1-Math.abs(2*l-1));if(mx===r)h=60*(((g-b)/d)%6);else if(mx===g)h=60*((b-r)/d+2);else h=60*((r-g)/d+4);if(h<0)h+=360;}
+  return [Math.round(h)%360,Math.round(s*100),Math.round(l*100)];};
+ C.hsl2rgb=function(h,s,l){s/=100;l/=100;var c=(1-Math.abs(2*l-1))*s,x=c*(1-Math.abs((h/60)%2-1)),m=l-c/2,r=0,g=0,b=0;h=((h%360)+360)%360;
+  if(h<60){r=c;g=x;}else if(h<120){r=x;g=c;}else if(h<180){g=c;b=x;}else if(h<240){g=x;b=c;}else if(h<300){r=x;b=c;}else{r=c;b=x;}
+  return [Math.round((r+m)*255),Math.round((g+m)*255),Math.round((b+m)*255)];};
+ C.rgb2cmyk=function(r,g,b){r/=255;g/=255;b/=255;var k=1-Math.max(r,g,b);if(k>=1)return [0,0,0,100];
+  return [Math.round((1-r-k)/(1-k)*100),Math.round((1-g-k)/(1-k)*100),Math.round((1-b-k)/(1-k)*100),Math.round(k*100)];};
+ C.cmyk2rgb=function(c,m,y,k){c/=100;m/=100;y/=100;k/=100;return [Math.round(255*(1-c)*(1-k)),Math.round(255*(1-m)*(1-k)),Math.round(255*(1-y)*(1-k))];};
+ C.css=function(r,g,b){return 'rgb('+r+','+g+','+b+')';};
+ /* кольори практичної роботи (у порядку створення) та місце в ряду за веселкою */
+ C.SIX=[{n:'Червоний',l:'R',rgb:[255,0,0],pos:1},{n:'Зелений',l:'G',rgb:[0,255,0],pos:3},{n:'Синій',l:'B',rgb:[0,0,255],pos:5},{n:'Блакитний',l:'C',rgb:[0,255,255],pos:4},{n:'Пурпуровий',l:'M',rgb:[255,0,255],pos:6},{n:'Жовтий',l:'Y',rgb:[255,255,0],pos:2}];
+ C.ORANGE={n:'Помаранчевий',l:'—',rgb:[255,165,0]};
+ C.txt=function(rgb){var r=rgb[0],g=rgb[1],b=rgb[2],h=C.rgb2hsl(r,g,b),k=C.rgb2cmyk(r,g,b);
+  return {rgb:r+', '+g+', '+b,hsl:h[0]+'°, '+h[1]+'%, '+h[2]+'%',cmyk:k.join(', '),hex:C.hex(r,g,b),h:h[0]};};
+ /* інтерактивна лабораторія: 4 моделі, змінюємо будь-яку — решта оновлюються */
+ C.Lab=function(root,opt){
+  opt=opt||{};var st=[255,165,0];
+  var css='<style>.cl{display:flex;gap:22px;flex-wrap:wrap;align-items:flex-start;font-family:Arial,sans-serif;color:#1b2a4a}.cl .sw{width:200px;height:200px;border-radius:16px;border:3px solid #cfdde3}.cl fieldset{border:2px solid #d5e2e8;border-radius:12px;padding:8px 14px 12px;margin:0 0 10px;min-width:0}.cl legend{font-weight:bold;color:#0e8a9b;padding:0 6px}.cl input[type=text]{width:66px;padding:7px 8px;font:inherit;font-size:'+(opt.fs||18)+'px;text-align:center;border:2px solid #b9cbd3;border-radius:8px}.cl .pre{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.cl .pre button{width:36px;height:36px;border-radius:8px;border:2px solid #b9cbd3;cursor:pointer;padding:0}.cl .pre button.on{border-color:#1b2a4a;box-shadow:0 0 0 2px #fff inset}.cl small{color:#5b6b7b;display:block;margin-top:4px}</style>';
+  root.innerHTML=css+'<div class="cl"><div><div class="sw"></div><div class="pre"></div><small class="info"></small></div><div style="flex:1;min-width:300px"><fieldset><legend>RGB (0–255)</legend><label>R <input type="text" data-m="r0"></label> <label>G <input type="text" data-m="r1"></label> <label>B <input type="text" data-m="r2"></label></fieldset><fieldset><legend>HSL (H 0–360°, S і L у %)</legend><label>H <input type="text" data-m="h0"></label> <label>S <input type="text" data-m="h1"></label> <label>L <input type="text" data-m="h2"></label></fieldset><fieldset><legend>CMYK (у %)</legend><label>C <input type="text" data-m="c0"></label> <label>M <input type="text" data-m="c1"></label> <label>Y <input type="text" data-m="c2"></label> <label>K <input type="text" data-m="c3"></label></fieldset><fieldset><legend>HEX</legend><input type="text" data-m="x" style="width:120px"></fieldset></div></div>';
+  var q=function(m){return root.querySelector('[data-m="'+m+'"]');},sw=root.querySelector('.sw'),info=root.querySelector('.info');
+  function show(except){var h=C.rgb2hsl(st[0],st[1],st[2]),k=C.rgb2cmyk(st[0],st[1],st[2]);
+   if(except!=='r')for(var i=0;i<3;i++)q('r'+i).value=st[i];
+   if(except!=='h')for(i=0;i<3;i++)q('h'+i).value=h[i];
+   if(except!=='c')for(i=0;i<4;i++)q('c'+i).value=k[i];
+   if(except!=='x')q('x').value=C.hex(st[0],st[1],st[2]);
+   sw.style.background=C.css(st[0],st[1],st[2]);
+   info.textContent='Один колір — чотири записи: RGB('+st.join(', ')+') · HSL('+h[0]+'°, '+h[1]+'%, '+h[2]+'%) · CMYK('+k.join(', ')+') · '+C.hex(st[0],st[1],st[2]);
+   [].forEach.call(root.querySelectorAll('.pre button'),function(b){b.classList.toggle('on',b.dataset.c===st.join(','));});
+   if(opt.onchange)opt.onchange(st.slice());}
+  function num(v,mn,mx){v=parseFloat(String(v).replace(',','.'));if(isNaN(v))return null;return Math.max(mn,Math.min(mx,v));}
+  [].forEach.call(root.querySelectorAll('input'),function(inp){inp.addEventListener('input',function(){var m=inp.dataset.m,t=m[0],v;
+   if(t==='r'){var a=[0,1,2].map(function(i){return num(q('r'+i).value,0,255);});if(a.indexOf(null)>=0)return;st=a.map(Math.round);show('r');}
+   else if(t==='h'){var h=[num(q('h0').value,0,360),num(q('h1').value,0,100),num(q('h2').value,0,100)];if(h.indexOf(null)>=0)return;st=C.hsl2rgb(h[0],h[1],h[2]);show('h');}
+   else if(t==='c'){var c=[0,1,2,3].map(function(i){return num(q('c'+i).value,0,100);});if(c.indexOf(null)>=0)return;st=C.cmyk2rgb(c[0],c[1],c[2],c[3]);show('c');}
+   else{var p=C.parseHex(q('x').value);if(!p)return;st=p;show('x');}});});
+  var pre=root.querySelector('.pre');
+  C.SIX.concat([C.ORANGE]).forEach(function(c){var b=document.createElement('button');b.style.background=C.css.apply(null,c.rgb);b.title=c.n;b.dataset.c=c.rgb.join(',');b.onclick=function(){st=c.rgb.slice();show();};pre.appendChild(b);});
+  root.__set=function(a){st=a.slice();show();};
+  show();
+ };
+ return C;
+})();
+
+</script>
+<script>window.__DATA={"stages": [[5, "Вступ, безпека"], [9, "Пояснення, лабораторія, розминка"], [12, "Практична (свій ПК)"], [2, "Самоперевірка"], [5, "Колір знака"], [4, "Висновок, підсумки"], [8, "Паспорт, рефлексія, повторення"]], "slideStage": [0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 2, 2, 3, 4, 5, 6, 6], "titles": ["Титул", "Паспорт: три розділи", "Правила безпеки", "Гіпотеза: помаранчевий", "Що таке колір", "Екран і друк: збери кола", "RGB: три канали по 8 бітів", "HEX: розшифровуємо #FFA500", "HSL: тон, насиченість, світлість", "CMYK для друку", "Лабораторія HEX", "Практична картка · хвилинка для очей", "Практична робота", "Практика в парах", "Самоперевірка", "Колір мого знака", "Питання до класу й підсумок: один колір — чотири моделі", "Повторення: інтерактивна вправа", "Паспорт — вдома · рефлексія"], "notes": [{"sec": 30, "title": "Титул", "q": "Привітання. Сьогодні остання зустріч проєкту «Паспорт цифрового знака»: працюємо з кольором, а Паспорт завершимо вдома.", "a": "—", "x": "Кільце на титулі — усі відтінки за кутом H; у центрі код #FFA500."}, {"sec": 45, "title": "Паспорт: три розділи", "q": "Покажіть зразок Паспорта з трьома розділами. Запитання: «Які два розділи у вас уже є? Що додаємо сьогодні?»", "a": "Розділ 1 — код девізу, розділ 2 — знак у пікселях; сьогодні розділ 3 «Колір знака»; збирання Паспорта — вдома.", "x": "Розділи з’являються кроками 1–3."}, {"sec": 60, "title": "Правила безпеки", "q": "Правила відкривайте по одному; нехай учні прочитають вголос. Запитання: «Усім зрозуміло?»", "a": "Сидіти правильно, не чіпати дроти, сухі руки, лише потрібне, берегти очі, про несправності — вчителю.", "x": "УТОЧНИТИ: за потреби звірте з інструкцією вашої школи."}, {"sec": 90, "title": "Гіпотеза: помаранчевий", "q": "Покажіть помаранчевий. Запитання: «Колір той самий, а записи різні. Чому?» Подумай — обговори в парі — поділися. Далі кроками 1–4 відкрийте записи.", "a": "Різні моделі по-різному описують один колір: для екрана, для друку, за тоном, шістнадцятково.", "x": "Гіпотези — усно, на дошці 2–3 штуки; повернемося до них у висновку. CMYK (0, 35, 100, 0) — лише демонстраційне наближення."}, {"sec": 75, "title": "Що таке колір", "q": "Запитання: «Що таке колір?» Відкривайте кроки: спектр → три типи колбочок L, M, S → «3 сигнали → мозок → колір».", "a": "Колір — відчуття світла; сітківка має 3 типи колбочок, тому в RGB три канали.", "x": "Достатньо 45 с: це місток до RGB."}, {"sec": 60, "title": "Екран і друк: збери кола", "q": "Запитання: «Чому екран додає світло, а принтер забирає?» Учні (або ви) перетягують кола, вмикають і вимикають R, G, B та C, M, Y, тиснуть «Зібрати». Підпис під колом показує, який колір вийшов.", "a": "Екран випромінює світло — RGB; фарби поглинають — CMYK.", "x": "Крок 1 — RGB (R+G+B = білий), крок 2 — CMYK, крок 3 — висновок."}, {"sec": 75, "title": "RGB: три канали по 8 бітів", "q": "Рухайте R, G, B. Запитання: «Скільки бітів на один канал? Скільки на три?» Покажіть чорний, білий, жовтий (R+G). Кнопка «Помаранчевий»: 255, 165, 0.", "a": "3 × 8 = 24 біти (True Color); 256³ = 16 777 216 кольорів.", "x": "Повзунки не перемикають слайд. Біля кожного каналу число, шістнадцятковий запис і двійковий код. Білий RGB(255, 255, 255), чорний RGB(0, 0, 0)."}, {"sec": 75, "title": "HEX: розшифровуємо #FFA500", "q": "Спершу цифри 0–9, A–F (A = 10 … F = 15). Відкривайте кроки: 255 : 16 = 15, ост. 15 → FF;  A5 = 10·16 + 5 = 165; 00 = 0. Запитання: «Де в записі HEX сховано 165?»", "a": "HEX — не окрема модель, а шістнадцятковий запис RGB: #RRGGBB.", "x": "Крок 4: RGB(255, 165, 0) = #FFA500."}, {"sec": 60, "title": "HSL: тон, насиченість, світлість", "q": "Рухайте H: маркер ходить по колу. Запитання: «Де на колі помаранчевий?» Назвіть опорні точки R 0°, Y 60°, G 120°, B 240°.", "a": "Помаранчевий ≈ 39°, між червоним (0°) і жовтим (60°).", "x": "Терміни: тон H, насиченість S, світлість L. Далі в практичній записуємо саме H."}, {"sec": 60, "title": "CMYK для друку", "q": "Кнопки C, M, Y, K і «Помаранчевий». Запитання: «Яка модель для екрана, а яка для друку?»", "a": "RGB — для екрана, CMYK — для друку.", "x": "Формулу показуйте лише вчителю: R = 255 × (1 − C) × (1 − K), аналогічно G з M і B з Y (C, M, Y, K у частках від 1). CMYK (0, 35, 100, 0) для помаранчевого — демонстраційне наближення; на папері колір залежить від принтера, паперу й колірного профілю; перетворення RGB → CMYK тут наближене. Жовтий через CMYK (0, 0, 100, 0) учні задаватимуть у практичній."}, {"sec": 90, "title": "Лабораторія HEX", "q": "Учні змінюють числа в будь-якій моделі. Завдання: «Отримайте помаранчевий у чотирьох записах».", "a": "RGB (255, 165, 0); HSL ≈ (39°, 100%, 50%); CMYK (0, 35, 100, 0); HEX #FFA500.", "x": "Коли змінюється одна модель, решта перераховуються. Помаранчевий має FF = 255, A5 = 165, 00 = 0."}, {"sec": 120, "title": "Практична картка · хвилинка для очей", "q": "Покажіть QR і кнопку: кожен відкриває картку на своєму комп’ютері; кроки: ім’я, клас, «Колірна лабораторія». Потім кнопка «Хвилинка для очей»: ▶ запускає 30 с — кулька по колу, «близько — далеко», вісімка очима. Очі відкриті. Закрити можна кнопкою ✕ або Esc.", "a": "Помаранчевий: HEX #FFA500, H ≈ 39°, CMYK ≈ 0, 35, 100, 0.", "x": "ПЕРЕВІРИТИ ПЕРЕД УРОКОМ: адреса картки (⚙). Кнопка й QR оновлюються разом."}, {"sec": 30, "title": "Практична робота", "q": "Прочитайте кроки. Кожен працює на своєму комп’ютері й заповнює свою картку; партнер за сусіднім комп’ютером допомагає. QR ведуть на векторний редактор і картку.", "a": "—", "x": "Команди редактора: «Додати трикутник», «Контур», «Дублювати», «Заливка», «Підпис», «Завантажити SVG». ПЕРЕВІРИТИ ПЕРЕД УРОКОМ: адреси редактора й картки (⚙)."}, {"sec": 690, "title": "Практика в парах", "q": "Запустіть таймер ▶ (11 хв 30 с): етапи показуються на таймері. Ходіть по класу, питайте: «Який H у жовтого? Чому C, M, Y добираємо в CMYK?»", "a": "Типові помилки: не вимкнули контур; C, M, Y задали не в CMYK; ряд не за веселкою; помаранчевий не на місці.", "x": "Слайд «Що має вийти» (клік чи → показує правильний ряд для перевірки: R, помаранчевий, Y, G, C, B, M) показує місця для шести трикутників і порожнє місце для помаранчевого: порядок учні знаходять самі. Разом із попереднім слайдом — 12 хв (14:00–26:00)."}, {"sec": 120, "title": "Самоперевірка", "q": "Спочатку учні дивляться свою таблицю, потім клацайте «?» по рядках. Запитання: «Який порядок за зростанням H?»", "a": "R (255, 0, 0) 0°; G (0, 255, 0) 120°; B (0, 0, 255) 240°; C (0, 255, 255) 180°; M (255, 0, 255) 300°; Y (255, 255, 0) 60°. Ряд: R → Y → G → C → B → M.", "x": "Помаранчевий (255, 165, 0): H ≈ 39°, між R і Y."}, {"sec": 300, "title": "Колір мого знака", "q": "Учні обирають шаблон або «Власний знак» (матриця з уроку 2), далі колір знака й тла, перевіряють читабельність на зображенні 8×8, записують два HEX у картку й зберігають TXT. Покажіть приклад із двома зразками й кодами.", "a": "Знак добре видно на тлі; в картці записано два коди HEX у форматі #RRGGBB.", "x": "Різниця світлості L — лише орієнтир: жовтий на білому може мати добру різницю, але все одно читається погано. Остаточно оцінюємо оком на зображенні 8×8. Картка: адреса потребує перевірки."}, {"sec": 240, "title": "Питання до класу й підсумок: один колір — чотири моделі", "q": "Спочатку питання до класу: «Колір той самий, а числа різні — чому?» — хвилина на обговорення, 2–3 відповіді своїми словами. Потім відкривайте картки по одній: RGB, CMYK, HSL, HEX; учні називають код, призначення й пояснюють, чим моделі відрізняються. Одна пара показує свою роботу (ряд кольорів, колір знака). Запитання: «Що спільного між RGB (255, 165, 0) і #FFA500?»", "a": "HEX — шістнадцятковий запис RGB: 255 → FF, 165 → A5, 0 → 00.", "x": "CMYK (0, 35, 100, 0) для помаранчевого — демонстраційне наближення."}, {"sec": 150, "title": "Повторення: інтерактивна вправа", "q": "Шість запитань по черзі; учні відповідають у себе на комп’ютері, після відповіді з’являється пояснення. Наприкінці — результат і кнопка «Спробувати ще раз».", "a": "—", "x": "Можна пройти вправу фронтально: клас голосує, а вчитель клікає."}, {"sec": 330, "title": "Паспорт — вдома · рефлексія", "q": "Наприкінці — кнопка «Рефлексія: колір мого настрою»: учень обирає колір, що символізує його настрій після уроку; відкривається випадкове запитання для усної відповіді (колір і запитання не пов’язані). «Інше запитання» дає наступне без повторів, «Обрати інший колір» повертає до вибору. Покажіть 5 кроків: конструктор → «Імпорт з карток» → три TXT → перевірити розділи → зберегти PNG → викласти Паспорт на стіну цифрових знаків. На уроці Паспорт не збираємо — це домашня робота; за наявності часу продемонструйте імпорт.", "a": "Файли: TXT з розділами 1, 2, 3; результат — PNG; Паспорт виставляють на стіну знаків.", "x": "УТОЧНИТИ ПЕРЕД УРОКОМ: адреси конструктора і стіни (⚙). Потрібен інтернет."}]};</script>
+<script>
+(function(){
+var DATA=window.__DATA;
+var STAGES=DATA.stages,SLIDE_STAGE=DATA.slideStage,TITLES=DATA.titles,NOTES=DATA.notes;
+var slides=[].slice.call(document.querySelectorAll('.slide')),cur=0,step=0;
+var stage=document.getElementById('stage'),vp=document.getElementById('viewport');
+var HOOKS={};
+function $id(x){return document.getElementById(x);}
+function maxStep(i){return +slides[i].dataset.steps||0;}
+function setFlip(el,on){if(on){el.textContent=el.dataset.a;el.classList.add('open');}else{el.textContent='?';el.classList.remove('open');}}
+function fmt(s){s=Math.max(0,Math.round(s));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0');}
+var CUM=[0];NOTES.forEach(function(n,i){CUM.push(CUM[i]+n.sec);});
+function stageStart(st){var s=0;for(var i=0;i<st;i++)s+=STAGES[i][0];return s;}
+function esc(t){return String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;');}
+function render(){
+ slides.forEach(function(s,i){s.classList.toggle('on',i===cur);s.classList.toggle('past',i<cur);});
+ var s=slides[cur];
+ [].forEach.call(s.querySelectorAll('[data-s]'),function(el){var on=step>=+el.dataset.s;el.classList.toggle('in',on);if(el.classList.contains('flip'))setFlip(el,on);});
+ [].forEach.call(s.querySelectorAll('.view'),function(v){v.classList.toggle('on',+v.dataset.v===step);});
+ if(HOOKS[cur])HOOKS[cur](step);
+ $id('cnt').textContent=(cur+1)+' / '+slides.length+(maxStep(cur)?'  ·  крок '+step+'/'+maxStep(cur):'');
+ try{history.replaceState(null,'','#'+(cur+1));}catch(e){}
+ var st=SLIDE_STAGE[cur];
+ [].forEach.call(document.querySelectorAll('#tl .seg'),function(sg,i){sg.classList.toggle('on',i===st);sg.classList.toggle('done',i<st);});
+ var a=stageStart(st);
+ $id('n-time').textContent='Етап '+(st+1)+' · '+STAGES[st][1]+' · '+a+':00–'+(a+STAGES[st][0])+':00 ('+STAGES[st][0]+' хв)';
+ var n=NOTES[cur];
+ $id('n-body').innerHTML='<div class="nt"><p><b>'+esc(n.title)+'</b><br><span class="muted">слайд '+fmt(CUM[cur])+'–'+fmt(CUM[cur+1])+' · '+fmt(n.sec)+'</span></p><p><span class="k">Сказати / запитати</span>'+esc(n.q)+'</p><p class="ok"><span class="k">Очікувана відповідь</span>'+esc(n.a)+'</p>'+(n.x?'<p class="x"><span class="k">Примітка</span>'+esc(n.x)+'</p>':'')+'</div>';
+ sched();
+}
+function next(){if(step<maxStep(cur)){step++;render();}else if(cur<slides.length-1){cur++;step=0;render();}}
+function prev(){if(step>0){step--;render();}else if(cur>0){cur--;step=maxStep(cur);render();}}
+function go(i,st){cur=Math.max(0,Math.min(slides.length-1,i));step=Math.max(0,Math.min(maxStep(cur),st||0));render();}
+function setStep(n){step=Math.max(0,Math.min(maxStep(cur),n));render();}
+window.__nav={next:next,prev:prev,go:go,setStep:setStep,state:function(){return{cur:cur,step:step};}};
+function fit(){var k=Math.min(vp.clientWidth/1280,vp.clientHeight/720);stage.style.transform='translate(-50%,-50%) scale('+k+')';}
+window.addEventListener('resize',fit);
+
+/* нижня панель і таймер уроку */
+var tl=$id('tl');
+STAGES.forEach(function(s,i){var d=document.createElement('div');d.className='seg';d.style.flex=s[0]+' 1 0';d.textContent=s[0]>=12?(i+1)+' · '+s[1]+' · '+s[0]+'′':String(i+1);d.title=(i+1)+'. '+s[1]+' · '+s[0]+' хв';tl.insertBefore(d,$id('clock'));});
+var elapsed=0,running=false,iv=null;
+function sched(){
+ var el=$id('sched'),start=CUM[cur];
+ $id('elapsed').textContent=fmt(elapsed);
+ $id('clock').style.left=Math.min(100,elapsed/2700*100)+'%';
+ if(!elapsed){el.textContent='';return;}
+ var d=elapsed-start;
+ if(Math.abs(d)<30){el.textContent='за графіком';el.style.color='var(--green)';}
+ else if(d>0){el.textContent='запізнення '+fmt(d);el.style.color='var(--red)';}
+ else{el.textContent='попереду '+fmt(-d);el.style.color='var(--teal)';}
+}
+function toggleClock(){running=!running;$id('b-timer').classList.toggle('on',running);
+ if(running){iv=setInterval(function(){elapsed++;sched();},1000);}else{clearInterval(iv);}}
+$id('b-timer').addEventListener('click',toggleClock);
+$id('b-timer').addEventListener('dblclick',function(){if(running)toggleClock();elapsed=0;sched();});
+
+/* міні-таймери */
+function beep(){try{var a=new (window.AudioContext||window.webkitAudioContext)(),o=a.createOscillator(),g=a.createGain();o.connect(g);g.connect(a.destination);o.frequency.value=880;g.gain.value=.15;o.start();o.stop(a.currentTime+.4);}catch(e){}}
+[].forEach.call(document.querySelectorAll('.mt'),function(w){
+ var total=+w.dataset.sec,left=total,t=null,disp=w.querySelector('b'),lab=w.querySelector('.l');
+ var ph=(w.dataset.phases||'').split('|').filter(Boolean).map(function(x){var i=x.indexOf(':');return[+x.slice(0,i),x.slice(i+1)];});
+ var sa=(w.dataset.stepat||'').split('|').filter(Boolean).map(function(x){var i=x.indexOf(':');return[+x.slice(0,i),+x.slice(i+1)];});
+ function draw(){disp.textContent=String(Math.floor(left/60)).padStart(2,'0')+':'+String(left%60).padStart(2,'0');var e=total-left,l='';ph.forEach(function(p){if(e>=p[0])l=p[1];});lab.textContent=l;w.classList.toggle('end',left===0);
+  if(sa.length&&t){var n=0;sa.forEach(function(p){if(e>=p[0])n=p[1];});if(slides[cur].contains(w)&&n!==step)setStep(n);}}
+ var go=w.querySelector('[data-a=go]');
+ go.addEventListener('click',function(){if(t){clearInterval(t);t=null;go.textContent='▶';return;}if(left===0)left=total;go.textContent='⏸';
+  t=setInterval(function(){left--;draw();if(left<=0){clearInterval(t);t=null;go.textContent='▶';beep();}},1000);
+  if(sa.length&&slides[cur].contains(w)){var n=0;sa.forEach(function(p){if(total-left>=p[0])n=p[1];});setStep(n);}});
+ w.querySelector('[data-a=reset]').addEventListener('click',function(){clearInterval(t);t=null;left=total;go.textContent='▶';draw();if(sa.length&&slides[cur].contains(w))setStep(0);});
+ draw();
+});
+
+/* ===== налаштування посилань: одна адреса для кнопки, тексту й QR ===== */
+var LINKS=[
+ {k:'card',n:'Практична картка (урок 3)',def:'https://tanyaol.github.io/my_teaching_materials/informatics/grade-10-profile/kod/urok/lesson3/urok3_kartka.html',warn:'⚠ Адресу картки ПЕРЕВІРИТИ перед уроком: у вихідних файлах було кілька різних адрес.'},
+ {k:'editor',n:'Векторний редактор «Лабораторія кольору»',def:'https://color-laboratory-10.lovable.app/',warn:'🌐 Зовнішній сайт, потрібен інтернет. Перевірити, що відкривається.'},
+ {k:'pp',n:'Конструктор Паспорта',def:'https://tanyaol.github.io/my_teaching_materials/informatics/grade-10-profile/kod/urok/pasport_konstruktor.html',warn:'⚠ Адресу ПЕРЕВІРИТИ перед уроком. 🌐 потрібен інтернет.'},
+ {k:'wall',n:'Стіна цифрових знаків',def:'https://tanyaol.github.io/my_teaching_materials/informatics/grade-10-profile/kod/urok/lesson3/digital-sign-wall.html',warn:'⚠ Адресу ПЕРЕВІРИТИ перед уроком. 🌐 потрібен інтернет.'}];
+function getLink(k){var d='';LINKS.forEach(function(l){if(l.k===k)d=l.def;});try{var v=localStorage.getItem('u3.link.'+k);return v===null?d:v;}catch(e){return d;}}
+function drawQR(cv,link){var x=cv.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,cv.width,cv.height);
+ if(!link){x.fillStyle='#8a99a8';x.font='bold 15px Arial';x.textAlign='center';x.fillText('не задано (⚙)',cv.width/2,cv.height/2);return;}
+ try{var q=qrcode(0,'M');q.addData(link);q.make();var n=q.getModuleCount(),m=2,cs=Math.floor(cv.width/(n+2*m)),off=Math.floor((cv.width-cs*n)/2);x.fillStyle='#000';
+  for(var r=0;r<n;r++)for(var c=0;c<n;c++)if(q.isDark(r,c))x.fillRect(off+c*cs,off+r*cs,cs,cs);}catch(e){x.fillStyle='#c0392b';x.font='14px Arial';x.fillText('Посилання задовге',8,30);}}
+function updateLinks(){
+ LINKS.forEach(function(l){var v=getLink(l.k);
+  [].forEach.call(document.querySelectorAll('a.lnk[data-k="'+l.k+'"]'),function(a){if(v){a.href=v;a.style.display='';}else{a.removeAttribute('href');a.style.display='none';}});
+  [].forEach.call(document.querySelectorAll('.lnkt[data-k="'+l.k+'"]'),function(a){a.textContent=v||'не задано';});
+  [].forEach.call(document.querySelectorAll('canvas.qr[data-k="'+l.k+'"]'),function(c){c.title=v;drawQR(c,v);});});}
+function buildLinkDialog(){var b=$id('lk-fields');b.innerHTML='';
+ LINKS.forEach(function(l){var lb=document.createElement('label');lb.innerHTML=esc(l.n)+'<br><span class="warn">'+esc(l.warn)+'</span>';var inp=document.createElement('input');inp.type='text';inp.id='lk-'+l.k;inp.value=getLink(l.k);inp.spellcheck=false;lb.appendChild(inp);b.appendChild(lb);});}
+function openLinks(){buildLinkDialog();$id('lk').classList.add('on');}
+$id('b-links').addEventListener('click',openLinks);
+$id('lk-close').addEventListener('click',function(){$id('lk').classList.remove('on');});
+$id('lk-save').addEventListener('click',function(){LINKS.forEach(function(l){var v=$id('lk-'+l.k).value.trim();try{if(v===l.def)localStorage.removeItem('u3.link.'+l.k);else localStorage.setItem('u3.link.'+l.k,v);}catch(e){}});updateLinks();$id('lk').classList.remove('on');});
+$id('lk-reset').addEventListener('click',function(){LINKS.forEach(function(l){try{localStorage.removeItem('u3.link.'+l.k);}catch(e){}});updateLinks();buildLinkDialog();});
+window.__links={get:getLink,update:updateLinks};
+
+/* ===== логіка слайдів ===== */
+function bin8(n){var s=n.toString(2);while(s.length<8)s='0'+s;return s;}
+document.addEventListener('click',function(e){var f=e.target.closest&&e.target.closest('.flip');if(f&&f.classList.contains('in')){setFlip(f,!f.classList.contains('open'));e.stopPropagation();}},true);
+/* 5: екран і друк — кола, які можна збирати */
+(function(){
+ function mk(cid,bid,capid,mode){
+  var cv=$id(cid),x=cv.getContext('2d'),W=cv.width,H=cv.height,R=70;
+  var cols=mode==='rgb'?[['R','#ff0000'],['G','#00ff00'],['B','#0000ff']]:[['C','#00ffff'],['M','#ff00ff'],['Y','#ffff00']];
+  var apart=[[62,66],[238,66],[150,190]],joined=[[112,100],[188,100],[150,165]];
+  var P=apart.map(function(p){return p.slice();}),on=[true,true,true],tg=null,t0=0,joinedState=false;
+  function names(){var k=on.map(function(v,i){return v?cols[i][0]:'';}).join('');return k;}
+  var NAME_RGB={'':'усі вимкнено = чорний',R:'червоний',G:'зелений',B:'синій',RG:'R + G = жовтий (255, 255, 0)',GB:'G + B = блакитний (0, 255, 255)',RB:'R + B = пурпуровий (255, 0, 255)',RGB:'R + G + B = білий (255, 255, 255)'};
+  var NAME_CMY={'':'без фарби = білий папір',C:'блакитна фарба',M:'пурпурова фарба',Y:'жовта фарба',CM:'C + M = синій',CY:'C + Y = зелений',MY:'M + Y = червоний',CMY:'C + M + Y ≈ брудний темний → додають K'};
+  function draw(){x.globalCompositeOperation='source-over';x.fillStyle=mode==='rgb'?'#000':'#fff';x.fillRect(0,0,W,H);
+   x.globalCompositeOperation=mode==='rgb'?'lighter':'multiply';
+   for(var i=0;i<3;i++){if(!on[i])continue;x.fillStyle=cols[i][1];x.beginPath();x.arc(P[i][0],P[i][1],R,0,7);x.fill();}
+   x.globalCompositeOperation='source-over';x.font='bold 22px Arial';x.textAlign='center';
+   for(i=0;i<3;i++){x.fillStyle=mode==='rgb'?'#fff':'#1b2a4a';x.globalAlpha=on[i]?1:.35;x.fillText(cols[i][0],P[i][0],P[i][1]-R-6<14?P[i][1]+R+18:P[i][1]-R-6);}x.globalAlpha=1;
+   $id(capid).textContent=(mode==='rgb'?NAME_RGB:NAME_CMY)[names()];}
+  var bx=$id(bid);
+  cols.forEach(function(c,i){var b=document.createElement('button');b.className='btn';b.style.cssText='margin:0 4px;padding:3px 14px;font-size:20px;border-width:3px;border-color:'+(c[0]==='Y'?'#d4b800':c[1])+';color:#1b2a4a;background:#fff';b.textContent=c[0];b.onclick=function(){on[i]=!on[i];b.style.opacity=on[i]?1:.35;draw();};bx.appendChild(b);});
+  var jb=document.createElement('button');jb.className='btn';jb.style.cssText='margin:0 4px;padding:3px 14px;font-size:20px';jb.textContent='Зібрати';bx.appendChild(jb);
+  function anim(to){var from=P.map(function(p){return p.slice();}),t=0;(function step(){t+=.08;var k=t>=1?1:1-Math.pow(1-t,3);for(var i=0;i<3;i++){P[i][0]=from[i][0]+(to[i][0]-from[i][0])*k;P[i][1]=from[i][1]+(to[i][1]-from[i][1])*k;}draw();if(t<1)requestAnimationFrame(step);})();}
+  jb.onclick=function(){joinedState=!joinedState;jb.textContent=joinedState?'Розсунути':'Зібрати';anim(joinedState?joined:apart);};
+  var drag=-1,dx=0,dy=0;
+  function pos(e){var r=cv.getBoundingClientRect();return [(e.clientX-r.left)*W/r.width,(e.clientY-r.top)*H/r.height];}
+  cv.addEventListener('pointerdown',function(e){var p=pos(e);drag=-1;for(var i=2;i>=0;i--){if(on[i]&&Math.hypot(p[0]-P[i][0],p[1]-P[i][1])<=R){drag=i;dx=P[i][0]-p[0];dy=P[i][1]-p[1];break;}}
+   if(drag>=0){cv.setPointerCapture(e.pointerId);cv.style.cursor='grabbing';e.preventDefault();}});
+  cv.addEventListener('pointermove',function(e){if(drag<0)return;var p=pos(e);P[drag][0]=Math.max(R*.4,Math.min(W-R*.4,p[0]+dx));P[drag][1]=Math.max(R*.4,Math.min(H-R*.4,p[1]+dy));draw();});
+  function end(){drag=-1;cv.style.cursor='grab';}
+  cv.addEventListener('pointerup',end);cv.addEventListener('pointercancel',end);
+  draw();}
+ mk('mx-a','mb-a','mc-a','rgb');mk('mx-s','mb-s','mc-s','cmy');})();
+/* 6: RGB */
+(function(){var r=$id('rg-r'),g=$id('rg-g'),b=$id('rg-b');
+ function h2(n){var s=n.toString(16).toUpperCase();return s.length<2?'0'+s:s;}
+ function draw(){var R=+r.value,G=+g.value,B=+b.value;$id('rg-sw').style.background=Col.css(R,G,B);$id('rg-v').textContent='RGB('+R+', '+G+', '+B+')';$id('rg-hex').textContent=Col.hex(R,G,B);
+  $id('rg-nr').textContent=R;$id('rg-ng').textContent=G;$id('rg-nb').textContent=B;$id('rg-hr').textContent=h2(R);$id('rg-hg').textContent=h2(G);$id('rg-hb').textContent=h2(B);$id('rg-br').textContent=bin8(R);$id('rg-bg').textContent=bin8(G);$id('rg-bb').textContent=bin8(B);}
+ [r,g,b].forEach(function(x){x.addEventListener('input',draw);});
+ [['Червоний',255,0,0],['Зелений',0,255,0],['Синій',0,0,255],['Жовтий',255,255,0],['Білий',255,255,255],['Чорний',0,0,0],['Помаранчевий',255,165,0]].forEach(function(c){var k=document.createElement('button');k.className='btn';k.style.cssText='font-size:17px;padding:5px 10px';k.textContent=c[0];k.onclick=function(){r.value=c[1];g.value=c[2];b.value=c[3];draw();};$id('rg-pre').appendChild(k);});
+ draw();})();
+/* 7: HSL */
+(function(){var H=$id('hs-h'),S=$id('hs-s'),L=$id('hs-l');
+ function draw(){var h=+H.value,s=+S.value,l=+L.value,c=Col.hsl2rgb(h,s,l);$id('hs-hv').textContent=h+'°';$id('hs-sv').textContent=s+'%';$id('hs-lv').textContent=l+'%';
+  $id('hs-mk').style.transform='rotate('+h+'deg)';$id('hs-sw').style.background=Col.css(c[0],c[1],c[2]);$id('hs-out').textContent='HSL('+h+'°, '+s+'%, '+l+'%) → RGB('+c.join(', ')+')'+((h===39&&s===100&&l===50)?'  (тон ≈ 39°, тому G = 166, а не 165)':'');}
+ [H,S,L].forEach(function(x){x.addEventListener('input',draw);});draw();})();
+/* 8: CMYK */
+(function(){var ids=['c','m','y','k'].map(function(x){return $id('cm-'+x);});
+ function set(a){a.forEach(function(v,i){ids[i].value=v;});draw();}
+ function draw(){var a=ids.map(function(x){return +x.value;}),c=Col.cmyk2rgb(a[0],a[1],a[2],a[3]);['c','m','y','k'].forEach(function(x,i){$id('cm-'+x+'v').textContent=a[i]+'%';});
+  $id('cm-sw').style.background=Col.css(c[0],c[1],c[2]);$id('cm-v').textContent='CMYK('+a.join(', ')+')';$id('cm-rgb').textContent='на екрані: RGB('+c.join(', ')+')';}
+ ids.forEach(function(x){x.addEventListener('input',draw);});
+ [['Помаранчевий (наближення)',[0,35,100,0]],['Жовтий',[0,0,100,0]],['Блакитний',[100,0,0,0]],['Пурпуровий',[0,100,0,0]],['C+M+Y',[100,100,100,0]],['Чорний K',[0,0,0,100]]].forEach(function(p){var k=document.createElement('button');k.className='btn';k.style.cssText='font-size:17px;padding:5px 10px';k.textContent=p[0];k.onclick=function(){set(p[1]);};$id('cm-pre').appendChild(k);});
+ draw();})();
+/* 9: лабораторія */
+Col.Lab($id('lab3'),{fs:22});
+/* 14: що має вийти (макет без відповідей) */
+(function(){var svg=$id('tgt'),h='',NS='';
+ for(var i=0;i<6;i++){var x=10+i*148;h+='<polygon points="'+(x+65)+',20 '+(x+130)+',160 '+x+',160" fill="#eef4f6" stroke="#8aa0ab" stroke-width="4" stroke-dasharray="10 7"/><text x="'+(x+65)+'" y="138" text-anchor="middle" font-size="40" font-weight="bold" fill="#8aa0ab" font-family="Arial">'+(i+1)+'</text>';}
+ h+='<text x="450" y="212" text-anchor="middle" font-size="22" fill="#5b6b7d" font-family="Arial">ряд за веселкою · підписи R, G, B, C, M, Y →</text>';
+ h+='<polygon points="'+(910+65)+',20 '+(910+130)+',160 910,160" fill="#FFA500" stroke="none" opacity=".9"/><text x="975" y="138" text-anchor="middle" font-size="40" font-weight="bold" fill="#fff" font-family="Arial">?</text><text x="975" y="212" text-anchor="middle" font-size="22" fill="#b36b00" font-family="Arial">помаранчевий: де місце?</text>';
+ svg.innerHTML=h;})();
+/* 16: критерії */
+(function(){var btns=[].slice.call(document.querySelectorAll('.ck'));function upd(){var n=btns.filter(function(b){return b.classList.contains('on');}).length;$id('ck-msg').textContent=n===4?'Усі 4 критерії виконано. Чудова робота!':'Відмічено: '+n+' з 4. Помилку знайшли — виправте разом.';$id('ck-msg').style.background=n===4?'#eaf7f0':'';}
+ btns.forEach(function(b){b.addEventListener('click',function(){b.classList.toggle('on');b.querySelector('.bx').textContent=b.classList.contains('on')?'☑':'☐';upd();});});})();
+/* 18: колір знака */
+(function(){var M='00111100 01000010 10100101 10000001 10100101 10011001 01000010 00111100'.split(' ');
+ function draw(){var f=Col.parseHex($id('sg-fg').value),b=Col.parseHex($id('sg-bg').value),x=$id('sg-cv').getContext('2d'),m=$id('sg-msg');
+  $id('sg-fg').style.borderColor=f?'#2e9e6b':'#e5575b';$id('sg-bg').style.borderColor=b?'#2e9e6b':'#e5575b';
+  x.clearRect(0,0,320,320);if(!f||!b){m.textContent='HEX у форматі #RRGGBB';m.style.color='#e5575b';return;}
+  for(var y=0;y<8;y++)for(var i=0;i<8;i++){var c=M[y][i]==='1'?f:b;x.fillStyle=Col.css(c[0],c[1],c[2]);x.fillRect(i*40,y*40,40,40);}
+  var d=Math.abs(Col.rgb2hsl(f[0],f[1],f[2])[2]-Col.rgb2hsl(b[0],b[1],b[2])[2]);
+  m.textContent=d>=40?'Орієнтир за світлістю: різниця L = '+d+'%. Подивися на зображення — читається?':'Різниця L лише '+d+'%: спробуй світліше тло або темніший знак.';m.style.color=d>=40?'#2e9e6b':'#c0392b';}
+ $id('sg-fg').addEventListener('input',draw);$id('sg-bg').addEventListener('input',draw);draw();})();
+
+/* огляд, нотатки, повний екран, клавіші */
+var og=$id('over-g');
+TITLES.forEach(function(t,i){var d=document.createElement('div');d.innerHTML='<b>'+(i+1)+'.</b> '+t;d.addEventListener('click',function(){$id('over').classList.remove('on');go(i);});og.appendChild(d);});
+function toggleNotes(){$id('notes').classList.toggle('open');setTimeout(fit,320);}
+function full(){var d=document.documentElement;if(!document.fullscreenElement){(d.requestFullscreen||d.webkitRequestFullscreen||function(){}).call(d);}else{(document.exitFullscreen||function(){}).call(document);}}
+$id('b-next').addEventListener('click',next);$id('b-prev').addEventListener('click',prev);
+$id('b-notes').addEventListener('click',toggleNotes);$id('b-full').addEventListener('click',full);
+$id('b-over').addEventListener('click',function(){$id('over').classList.add('on');});
+$id('b-help').addEventListener('click',function(){$id('help').classList.add('on');});
+$id('over').addEventListener('click',function(e){if(e.target===this)this.classList.remove('on');});
+document.addEventListener('keydown',function(e){
+ var tg=e.target.tagName;if(tg==='INPUT'||tg==='SELECT'||tg==='TEXTAREA')return;
+ if($id('eye-ov')&&$id('eye-ov').classList.contains('on')){if(e.key==='Escape')$id('eye-close').click();return;}
+ if($id('mood-ov')&&$id('mood-ov').classList.contains('on')){if(e.key==='Escape')$id('mood-close').click();return;}
+ if($id('lk').classList.contains('on')){if(e.key==='Escape')$id('lk').classList.remove('on');return;}
+ var k=e.key;
+ if(k==='ArrowRight'||k===' '||k==='PageDown'||k==='Enter'){if((k===' '||k==='Enter')&&(tg==='BUTTON'||tg==='A'))return;e.preventDefault();next();}
+ else if(k==='ArrowLeft'||k==='PageUp'||k==='Backspace'){e.preventDefault();prev();}
+ else if(k==='Home')go(0);else if(k==='End')go(slides.length-1);
+ else if(k==='n'||k==='N'||k==='т'||k==='Т')toggleNotes();
+ else if(k==='t'||k==='T'||k==='е'||k==='Е')toggleClock();
+ else if(k==='o'||k==='O'||k==='щ'||k==='Щ')$id('over').classList.toggle('on');
+ else if(k==='f'||k==='F'||k==='а'||k==='А')full();
+ else if(k==='l'||k==='L'||k==='д'||k==='Д')openLinks();
+ else if(k==='?')$id('help').classList.toggle('on');
+ else if(k==='Escape'){$id('over').classList.remove('on');$id('help').classList.remove('on');}
+});
+stage.addEventListener('click',function(e){if(e.target.closest('input,select,button,a,canvas,.flip,.mt,.ck,#key-tbl,#lab3,.cl,.qr,#eye-ov,#mood-ov,#mood,#qz'))return;next();});
+updateLinks();
+var h=parseInt((location.hash||'').slice(1),10);if(h>=1&&h<=slides.length)cur=h-1;
+/* хвилинка для очей (кнопка на слайді з карткою) */
+(function(){var ov=$id('eye-ov'),T=null,t=0,D=30;
+ function show(n){for(var i=0;i<=3;i++)$id('ev'+i).style.display=i===n?'block':'none';for(i=1;i<=3;i++)$id('es'+i).style.opacity=(n===0||i===n)?1:.35;}
+ function fmt(x){x=Math.max(0,Math.ceil(x));return '00:'+(x<10?'0':'')+x;}
+ function stop(){if(T){clearInterval(T);T=null;}}
+ function reset(){stop();t=0;show(0);$id('eye-t').textContent=fmt(D);$id('eye-l').textContent='';$id('eye-go').textContent='▶';}
+ $id('eye-open').onclick=function(){reset();ov.classList.add('on');};
+ $id('eye-close').onclick=function(){reset();ov.classList.remove('on');};
+ $id('eye-go').onclick=function(){if(T){reset();return;}t=0;$id('eye-go').textContent='↺';
+  T=setInterval(function(){t+=.25;var ph=t<10?1:t<20?2:3;show(ph);$id('eye-l').textContent=['','Стеж за кулькою','Близько — далеко','Вісімка очима'][ph];$id('eye-t').textContent=fmt(D-t);
+   if(t>=D){stop();show(0);$id('ev0').textContent='Готово! Можна працювати.';$id('eye-l').textContent='';$id('eye-go').textContent='▶';}},250);};
+ reset();})();
+/* рефлексія: колір настрою → випадкове запитання */
+(function(){var C=[['Червоний',[255,0,0],'Енергія й азарт','Це колір руху та активності, коли хочеться діяти далі.'],['Помаранчевий',[255,165,0],'Тепло й творчість','Це колір затишку, цікавості й творчого настрою.'],['Жовтий',[255,255,0],'Радість і легкість','Це світлий, життєрадісний колір — настрій, як сонячний день.'],['Зелений',[0,200,0],'Спокій, гармонія та впевненість','Це колір рівноваги й відпочинку для очей.'],['Блакитний',[0,230,255],'Ясна голова','Це колір свіжості, ясних думок і спокійного неба.'],['Синій',[0,0,255],'Зосередженість і задумливість','Це колір глибини: можна бути і зібраним(ою), і трохи задуманим(ою).'],['Пурпуровий',[255,0,255],'Натхнення й фантазія','Це колір уяви та креативних ідей.'],['Сірий',[128,128,128],'Втома й спокій','Це колір паузи: можливо, хочеться відпочити після насиченого уроку.']];
+ var Q=['Яке нове відкриття ти сьогодні зробив(ла)?','Що з вивченого сьогодні тобі найбільше запам’яталося?','Що було найцікавішим у лабораторії кольору?','Що сьогодні виявилося для тебе найскладнішим?','Яке практичне вміння ти сьогодні вдосконалив(ла)?','Де в реальному житті тобі можуть знадобитися знання про колірні моделі?','Що ти тепер можеш пояснити іншій людині?','Що сьогодні тебе здивувало?','Наскільки впевнено ти почуваєшся у роботі з RGB, HSL, CMYK і HEX?','Який момент уроку ти хотів(ла) б повторити?'];
+ var deck=[],last=-1,cur=null;
+ function draw(){if(!deck.length){deck=Q.map(function(_,n){return n;});for(var k=deck.length-1;k>0;k--){var j=Math.floor(Math.random()*(k+1)),t=deck[k];deck[k]=deck[j];deck[j]=t;}
+   if(deck[deck.length-1]===last&&deck.length>1){var t2=deck[0];deck[0]=deck[deck.length-1];deck[deck.length-1]=t2;}}
+  last=deck.pop();return Q[last];}
+ var box=$id('mood-tiles'),mq=$id('mq'),card=$id('mq-card'),qq=$id('mq-q');
+ function show(){qq.classList.remove('in');void qq.offsetWidth;qq.textContent=draw();qq.classList.add('in');}
+ function openQ(m,b){cur=b;[].forEach.call(box.children,function(x){x.classList.remove('sel');});b.classList.add('sel');
+  var c=m[1],css=Col.css(c[0],c[1],c[2]);$id('mq-sw').style.background=css;card.style.borderTopColor=css;$id('mq-m').textContent=m[0]+' — '+m[2].charAt(0).toLowerCase()+m[2].slice(1);$id('mq-d').textContent=m[3]+' Можливо, сьогодні ти почуваєшся саме так.';mq.style.display='flex';card.classList.remove('in');void card.offsetWidth;card.classList.add('in');show();}
+ function closeQ(){mq.style.display='none';if(cur)cur.classList.remove('sel');}
+ C.forEach(function(m){var b=document.createElement('button');b.className='btn mt-tile';var c=m[1];
+  b.style.cssText='height:200px;border-radius:24px;border:5px solid #fff;box-shadow:0 0 0 2px #cfdde3;background:'+Col.css(c[0],c[1],c[2])+';color:'+((c[0]+c[1]+c[2])>380?'#1b2a4a':'#fff')+';font-size:26px;font-weight:bold';b.textContent=m[0];
+  b.onclick=function(){openQ(m,b);};box.appendChild(b);});
+ $id('mq-next').onclick=show;$id('mq-back').onclick=closeQ;
+ mq.onclick=function(e){if(e.target===mq)closeQ();};
+ window.__moodClose=function(){if(mq.style.display!=='none'){closeQ();return true;}return false;};
+})();
+
+$id('mood-open').onclick=function(){$id('mood-ov').classList.add('on');};
+$id('mood-close').onclick=function(){if(window.__moodClose&&window.__moodClose())return;$id('mood-ov').classList.remove('on');};
+/* повторення: вправа-тест */
+(function(){var Q=[
+ ['Скільки різних значень має один канал RGB (8 біт)?',['256 (від 0 до 255)','255 (від 1 до 255)','16 (від 0 до F)','100 (відсотків)'],0,'8 біт дають 2⁸ = 256 значень: від 0 до 255.'],
+ ['Який колір має запис RGB(255, 255, 0)?',['Блакитний','Жовтий','Пурпуровий','Білий'],1,'Червоний + зелений на максимумі, синього немає — жовтий.'],
+ {m:1},
+ ['Яка модель призначена для друку на папері?',['RGB','HSL','CMYK','HEX'],2,'CMYK — фарбова модель: фарби поглинають світло.'],
+ ['Що задає параметр H у моделі HSL?',['Яскравість екрана','Тон — кут на колірному колі','Кількість чорної фарби','Довжину HEX-коду'],1,'H (hue) — тон: 0° червоний, 120° зелений, 240° синій.'],
+ ['Який колір записано як #000000?',['Білий','Червоний','Сірий','Чорний'],3,'Усі три канали по 00 — світла немає, тобто чорний.']];
+ var box=$id('qz'),i=0,sc=0;
+ function shuf(a){for(var k=a.length-1;k>0;k--){var j=Math.floor(Math.random()*(k+1)),t=a[k];a[k]=a[j];a[j]=t;}return a;}
+ function askM(){var R=[['#2457A6','HEX'],['255, 0, 0','RGB'],['C=100, M=0, Y=0, K=0','CMYK'],['H=120°, S=100%, L=50%','HSL']],ms=['RGB','HSL','CMYK','HEX'],left=R.length,bad=0;
+  box.innerHTML='<div class="muted" style="font-size:20px">Питання '+(i+1)+' з '+Q.length+' · Правильно: '+sc+'</div><div style="font-size:30px;font-weight:bold;margin:6px 0 2px">До якої моделі належить запис?</div><div class="muted" style="font-size:20px;margin-bottom:8px">Для кожного запису вибери колірну модель.</div><div id="qz-o"></div><div id="qz-f" style="margin-top:8px;font-size:22px;min-height:50px"></div>';
+  var g=$id('qz-o');
+  R.forEach(function(r){var row=document.createElement('div');row.style.cssText='display:flex;align-items:center;justify-content:space-between;gap:16px;border:2px solid #d3e2e8;border-radius:14px;padding:6px 16px;margin-bottom:8px';
+   row.innerHTML='<div class="mono" style="font-size:24px;font-weight:bold;flex:1">'+r[0]+'</div>';
+   var bs=document.createElement('div');bs.style.cssText='display:flex;gap:8px';
+   ms.forEach(function(m){var b=document.createElement('button');b.className='btn';b.style.cssText='font-size:21px;padding:8px 16px;min-width:92px';b.textContent=m;
+    b.onclick=function(){if(row.dataset.d)return;row.dataset.d=1;var ok=m===r[1];
+     if(ok){b.style.background='#d9f2e3';b.style.borderColor='#2e9e6b';}else{bad++;b.style.background='#fbe0e0';b.style.borderColor='#d62828';[].forEach.call(bs.children,function(c){if(c.textContent===r[1]){c.style.background='#d9f2e3';c.style.borderColor='#2e9e6b';}});}
+     [].forEach.call(bs.children,function(c){c.style.color='#1b2a4a';});
+     if(--left===0){if(!bad)sc++;$id('qz-f').innerHTML=(bad?'<b style="color:#d62828">Є помилки.</b> Зелений — правильна модель. ':'<b style="color:#2e9e6b">Усе правильно!</b> ')+'HEX — запис RGB; HSL — тон, насиченість, світлість. <button class="btn" id="qz-n" style="font-size:20px;padding:8px 18px;margin-left:10px">'+(i<Q.length-1?'Далі ›':'Результат')+'</button>';$id('qz-n').onclick=function(){i++;if(i<Q.length)ask();else end();};}};
+    bs.appendChild(b);});
+   row.appendChild(bs);g.appendChild(row);});}
+ function ask(){var q=Q[i];if(q.m)return askM();var o=shuf(q[1].map(function(t,n){return{t:t,ok:n===q[2]};}));
+  box.innerHTML='<div class="muted" style="font-size:20px">Питання '+(i+1)+' з '+Q.length+' · Правильно: '+sc+'</div><div style="font-size:32px;font-weight:bold;margin:8px 0 16px">'+q[0]+'</div><div id="qz-o" style="display:grid;grid-template-columns:1fr 1fr;gap:12px"></div><div id="qz-f" style="margin-top:16px;font-size:24px;min-height:70px"></div>';
+  var g=$id('qz-o'),done=false;
+  o.forEach(function(x){var b=document.createElement('button');b.className='btn';b.style.cssText='font-size:24px;padding:14px 16px;text-align:left';b.textContent=x.t;
+   b.onclick=function(){if(done)return;done=true;if(x.ok){sc++;b.style.background='#d9f2e3';b.style.borderColor='#2e9e6b';b.style.color='#1b2a4a';}else{b.style.background='#fbe0e0';b.style.borderColor='#d62828';b.style.color='#1b2a4a';[].forEach.call(g.children,function(c,n){if(o[n].ok){c.style.background='#d9f2e3';c.style.borderColor='#2e9e6b';c.style.color='#1b2a4a';}});}
+    var f=$id('qz-f');f.innerHTML=(x.ok?'<b style="color:#2e9e6b">Правильно!</b> ':'<b style="color:#d62828">Не зовсім.</b> ')+q[3]+' <button class="btn" id="qz-n" style="font-size:20px;padding:8px 18px;margin-left:10px">'+(i<Q.length-1?'Далі ›':'Результат')+'</button>';
+    $id('qz-n').onclick=function(){i++;if(i<Q.length)ask();else end();};};
+   g.appendChild(b);});}
+ function end(){var m=sc===Q.length?'Відмінно! Ти добре розумієш колірні моделі.':sc>=4?'Добре! Повтори те, де були помилки.':'Варто ще раз переглянути слайди про RGB, HEX, HSL і CMYK.';
+  box.innerHTML='<div style="text-align:center;padding-top:50px"><div class="muted" style="font-size:26px">Твій результат</div><div style="font-size:72px;font-weight:bold;color:var(--teal)">'+sc+' / '+Q.length+'</div><div style="font-size:28px;margin:10px 0 22px">'+m+'</div><button class="btn" id="qz-r" style="font-size:22px;padding:10px 24px">↺ Спробувати ще раз</button></div>';
+  $id('qz-r').onclick=function(){i=0;sc=0;ask();};}
+ ask();})();
+
+fit();render();
+})();
+
+
+</script>
+</body>
+</html>
