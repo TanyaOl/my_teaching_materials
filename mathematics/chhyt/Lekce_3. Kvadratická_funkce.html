@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="uk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Урок 3. Квадратична функція</title><style>:root{--bg:#f6f7fb;--card:#fff;--ink:#17202e;--mut:#5b6678;--line:#dde2ec;--acc:#2456d6;--accs:#e8eefc;--ok:#127a46;--oks:#e3f5ea;--bad:#b3261e;--bads:#fdeceb;--tea:#7a4d00;--teas:#fff4dc;--c2:#d1495b;--grid:#e6e9f1}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#10141c;--card:#19202b;--ink:#e8ecf4;--mut:#a2adc0;--line:#2e3849;--acc:#7da2ff;--accs:#202c4a;--ok:#63d297;--oks:#15321f;--bad:#ff9189;--bads:#3b1c1b;--tea:#ffd27a;--teas:#35290f;--c2:#ff8695;--grid:#273042}}
+:root[data-theme=dark]{--bg:#10141c;--card:#19202b;--ink:#e8ecf4;--mut:#a2adc0;--line:#2e3849;--acc:#7da2ff;--accs:#202c4a;--ok:#63d297;--oks:#15321f;--bad:#ff9189;--bads:#3b1c1b;--tea:#ffd27a;--teas:#35290f;--c2:#ff8695;--grid:#273042}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header,main{max-width:860px;margin:0 auto;padding:0 14px}header{padding-top:18px}
+h1{font-size:1.55rem;margin:.2em 0}h2{font-size:1.25rem;margin:0 0 .5em}h3{font-size:1.05rem;margin:1.1em 0 .4em}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav div{max-width:860px;margin:0 auto;display:flex;gap:6px;overflow-x:auto;padding:8px 14px}
+nav a,nav button{white-space:nowrap;font-size:.85rem;padding:5px 10px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--ink);text-decoration:none;cursor:pointer}
+nav button[aria-pressed=true]{background:var(--teas);color:var(--tea);border-color:var(--tea)}
+section{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin:16px 0}
+.time{float:right;font-size:.8rem;color:var(--mut);border:1px solid var(--line);border-radius:99px;padding:1px 9px}
+.bi{margin:.45em 0}
+details.tr{margin:.15em 0 .5em}details.tr>summary{cursor:pointer;color:var(--acc);font-size:.82rem;width:max-content;max-width:100%}
+details.tr>div{border-left:3px solid var(--acc);background:var(--accs);padding:7px 11px;border-radius:0 8px 8px 0;margin-top:4px;font-size:.95rem}
+.def{border:1px solid var(--acc);border-radius:10px;padding:6px 13px;margin:10px 0}
+.m{font-family:"Cambria Math",Cambria,"Times New Roman",serif;font-size:1.08em}
+.fr{display:inline-block;vertical-align:middle;text-align:center;line-height:1.25;margin:0 2px}.fr>span{display:block;padding:0 4px}.fr>span+span{border-top:1px solid currentColor}
+.rt{border-top:1px solid currentColor;padding:0 2px}
+button.b{font:inherit;font-size:.92rem;padding:6px 13px;border-radius:8px;border:1px solid var(--acc);background:var(--card);color:var(--acc);cursor:pointer;margin:3px 4px 3px 0}
+.opts button{font:inherit;padding:6px 12px;margin:3px 6px 3px 0;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.opts button.ok{background:var(--oks);border-color:var(--ok);color:var(--ok)}.opts button.bad{background:var(--bads);border-color:var(--bad);color:var(--bad)}
+.task{border:1px solid var(--line);border-radius:10px;padding:10px 13px;margin:12px 0}
+.task>.hd{font-weight:600}.src{font-size:.72rem;border-radius:99px;padding:1px 8px;background:var(--accs);color:var(--acc);margin-left:6px;font-weight:500}
+.fb{font-size:.93rem;margin:4px 0;color:var(--mut)}.fb.ok{color:var(--ok)}.fb.bad{color:var(--bad)}
+.step{display:none;border-left:3px solid var(--line);padding-left:11px;margin:8px 0}.step.on{display:block}
+.teacher{display:none;background:var(--teas);border:1px dashed var(--tea);border-radius:9px;padding:8px 12px;margin:9px 0;font-size:.92rem}
+body.tm .teacher{display:block}
+input.n{font:inherit;width:84px;padding:4px 7px;border-radius:6px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+input.n.ok{border-color:var(--ok);background:var(--oks)}input.n.bad{border-color:var(--bad);background:var(--bads)}
+textarea{font:inherit;width:100%;min-height:70px;padding:8px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.tw{overflow-x:auto}table{border-collapse:collapse;margin:8px 0;min-width:340px}td,th{border:1px solid var(--line);padding:5px 10px;text-align:left;vertical-align:top}
+svg.g{display:block;width:100%;max-width:440px;height:auto;margin:8px auto;background:var(--card);touch-action:manipulation}
+svg .gr{stroke:var(--grid);stroke-width:1}svg .ax{stroke:var(--mut);stroke-width:1.3}svg text{fill:var(--mut);font-size:11px}
+svg .c1{stroke:var(--acc);stroke-width:2.6;fill:none}svg .c2{stroke:var(--c2);stroke-width:2.6;fill:none}svg .c0{stroke:var(--mut);stroke-width:1.5;fill:none;stroke-dasharray:6 4}
+svg .p1{fill:var(--acc)}svg .p2{fill:var(--c2)}svg .hole{fill:var(--card);stroke:var(--acc);stroke-width:2}
+.ctl{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;margin:6px 0}.ctl input[type=range]{width:180px;vertical-align:middle}
+.ctl select{font:inherit;padding:4px;border-radius:6px;background:var(--bg);color:var(--ink);border:1px solid var(--line)}
+.out{background:var(--bg);border-radius:8px;padding:8px 12px;font-size:.95rem;min-height:2.4em}
+.timer{font-variant-numeric:tabular-nums;font-weight:600}
+footer{max-width:860px;margin:0 auto;padding:10px 14px 30px;color:var(--mut);font-size:.85rem}
+@media print{nav,.b{display:none}}
+.fr{margin:0 3px;white-space:nowrap}.fr>span+span{border-top-width:1.5px}
+.par{font-size:2.1em;font-weight:200;vertical-align:middle;line-height:1}
+.seg{display:flex;flex-wrap:wrap;gap:5px;align-items:center}.seg button{font:inherit;padding:4px 11px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}.seg button[aria-pressed=true]{border-color:var(--acc);background:var(--accs)}
+.pv{margin-left:6px}
+[hidden]{display:none!important}
+.tob{display:block;margin:8px 0 0 auto;font:inherit;font-size:.8rem;padding:4px 10px;border-radius:8px;border:1px dashed var(--acc);background:transparent;color:var(--acc);cursor:pointer}
+body{padding-bottom:70px}
+.fab{position:fixed;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:25;display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;max-width:calc(100vw - 24px)}
+.fab button{font:inherit;font-weight:600;font-size:.9rem;padding:10px 15px;border-radius:99px;border:0;background:var(--acc);color:var(--card);box-shadow:0 3px 12px #0005;cursor:pointer}
+.screenink{position:fixed;inset:0;width:100vw;height:100%;z-index:20;pointer-events:none}
+.screenink.on{pointer-events:auto;touch-action:none;cursor:crosshair}
+.board{position:fixed;inset:0;z-index:30;background:var(--card);overflow:hidden}
+.stage{position:absolute;left:0;right:0;top:0;bottom:var(--barh,124px);overflow:hidden;background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px}
+.stage .pages,.stage .page{position:absolute;inset:0}
+.stage canvas.ink{position:absolute;inset:0;width:100%;height:100%;z-index:3;pointer-events:none}
+.stage canvas.ink.on{pointer-events:auto;touch-action:none;cursor:crosshair}
+.obj{position:absolute;background:var(--card);border:1px solid var(--line);border-radius:10px;box-shadow:0 3px 14px #0003}
+/* title bars sit above the ink so objects can be dragged and closed with any tool */
+.oh{display:flex;align-items:center;gap:4px;padding:3px 6px;border-bottom:1px solid var(--line);background:var(--accs);border-radius:10px 10px 0 0;position:relative;z-index:4}
+.oh .grip{flex:1;cursor:move;touch-action:none;font-size:.8rem;color:var(--mut);padding:4px 0;user-select:none;white-space:nowrap;overflow:hidden}.oh{touch-action:none;cursor:move}
+.oh button{font:inherit;min-width:30px;height:28px;border-radius:6px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.card .ob{padding:8px 12px;max-height:60vh;overflow:auto}.plane .ob svg.g{margin:0;max-width:none;width:100%}
+.chip{display:inline-block;border:1px solid var(--line);border-radius:8px;padding:3px 10px;margin:3px 6px 3px 0}
+.blank{display:inline-block;width:64px;border-bottom:1.5px solid var(--mut);margin-left:4px}
+.tools{position:fixed;left:0;right:0;bottom:0;z-index:40;display:flex;flex-wrap:wrap;justify-content:center;gap:4px 12px;padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px));background:var(--card);border-top:1px solid var(--line);box-shadow:0 -3px 12px #0002}
+.tools .grp{display:flex;align-items:center;gap:3px}
+.tools button{font:inherit;display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:40px;height:44px;padding:2px 5px;border-radius:8px;border:1px solid transparent;background:transparent;color:var(--ink);cursor:pointer;line-height:1.15}
+.tools small{font-size:.62rem;color:var(--mut)}
+.tools button[aria-pressed=true]{border-color:var(--acc);background:var(--accs)}
+.tools button.col{min-width:28px;padding:0}.col i{display:block;width:18px;height:18px;border-radius:50%}
+body.boardopen{overflow:hidden}body.drawing{padding-bottom:190px}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:190px;z-index:50;background:var(--ink);color:var(--card);border-radius:99px;padding:7px 15px;font-size:.85rem;opacity:0;pointer-events:none;transition:opacity .2s;max-width:92vw;text-align:center}.toast.on{opacity:1}
+@media print{.fab,.tools,.tob,.board,.screenink{display:none!important}}
+</style></head><body>
+<header>
+<h1>Lekce 3: Kvadratická funkce</h1>
+<div class="bi"><div lang="cs">Přijímací zkouška z matematiky, FIT ČVUT · Kapitola 2, část 2.2</div><details class="tr"><summary>Переклад українською</summary><div lang="uk">Вступний іспит з математики, ФІТ ЧВУТ · Урок 3: квадратична функція, парабола, вершина, доповнення до повного квадрата (90 хв)</div></details></div>
+</header>
+<nav><div><a href="#s0">0 Kontrola DÚ</a><a href="#s1">1 Definice</a><a href="#s2">2 y = ax²</a><a href="#s3">3 Čtverec</a><a href="#s4">4 Ze tří bodů</a><a href="#s5">5 Spolu</a><a href="#s6">6 Sám</a><a href="#s7">7 Shrnutí</a><a href="#hw">DÚ</a><button type="button" id="alltr">Відкрити всі переклади</button><button type="button" id="tm" aria-pressed="false">👩‍🏫 Режим вчителя</button></div></nav>
+<main>
+<div class="teacher"><h3>План заняття (90 хв)</h3>
+<div class="tw"><table><tr><th>Етап</th><th>хв</th><th>Матеріал</th></tr>
+<tr><td>0. Перевірка ДЗ уроку 2, повторення перетворень</td><td>10</td><td>урок 2</td></tr>
+<tr><td>1. Означення, вершина, напрям віток, H(f), монотонність</td><td>14</td><td>с. 30</td></tr>
+<tr><td>2. Приклад 1: y = ax²</td><td>8</td><td>с. 30–31</td></tr>
+<tr><td>3. Приклад 2: доповнення до повного квадрата</td><td>14</td><td>с. 31–32</td></tr>
+<tr><td>4. Функція за трьома точками</td><td>12</td><td>с. 33, завд. 1–2</td></tr>
+<tr><td>5. Спільна практика: графіки</td><td>18</td><td>завд. 3, 4, 6</td></tr>
+<tr><td>6. Самостійна робота</td><td>11</td><td>завд. 5, 1b, 2a</td></tr>
+<tr><td>7. Підсумок</td><td>3</td><td></td></tr>
+<tr><td>Домашнє</td><td>—</td><td>завд. 1c, 2b, 2c + власні</td></tr></table></div>
+<p>Далі, в уроці 4: графіки з модулем (приклад 3, завд. 7–12) і повторення перетворень на параболах.</p></div>
+
+<section id="s0"><span class="time">10 min</span><h2>0. Kontrola domácího úkolu a opakování</h2>
+<div class="bi"><div lang="cs">Ukaž domácí úkol z lekce 2 (úlohy 10, 12, 13) a vysvětli jednu úlohu. Potom odpověz na rychlé otázky.</div><details class="tr"><summary>Переклад українською</summary><div lang="uk">Покажи домашнє з уроку 2 (завд. 10, 12, 13) і поясни одне з них. Потім дай відповідь на швидкі питання.</div></details></div>
+<div class="teacher">Відповіді: №10 — точки зламу (−2; 2) і (0; 2); №12 — одна пряма y = x − 3; №13 — зліва y = x + 2, справа y = −x + 8, нулі −2 та 8.</div>
+<div id="q0"></div></section>
+
+<section id="s1"><span class="time">14 min</span><h2>1. Definice kvadratické funkce</h2>
+<div class="def"><div class="bi"><div lang="cs"><b>Kvadratická funkce</b> je každá funkce <span class="m">f: y = ax² + bx + c</span>, kde <span class="m">a, b, c ∈ ℝ</span> a <span class="m">a ≠ 0</span>. Definiční obor je <span class="m">D(f) = ℝ</span>.</div><details class="tr"><summary>Переклад українською</summary><div lang="uk"><b>Квадратична функція</b> — це y = ax² + bx + c, де a ≠ 0. Область визначення D(f) = ℝ. Якщо a = 0, функція стає лінійною.</div></details></div></div>
+<div class="def"><div class="bi"><div lang="cs">Grafem je <b>parabola</b> s osou rovnoběžnou s osou <i>y</i> a vrcholem <span class="m">V [ <span class="fr"><span>−b</span><span>2a</span></span> , c − <span class="fr"><span>b²</span><span>4a</span></span> ]</span>.</div><details class="tr"><summary>Переклад українською</summary><div lang="uk">Графік — <b>парабола</b>, вісь якої паралельна осі y, з вершиною V за наведеною формулою. Вершина — найвища або найнижча точка графіка.</div></details></div></div>
+<h3>Pokus: měníme <i>a</i>, <i>b</i>, <i>c</i></h3>
+<div class="bi"><div lang="cs">Měň jeden koeficient a sleduj parabolu a vrchol. Co dělá <i>a</i>? Co dělá <i>c</i>? Co dělá <i>b</i>?</div><details class="tr"><summary>Переклад українською</summary><div lang="uk">Змінюй по одному коефіцієнту та дивись на параболу й вершину. Що робить a? Що робить c? Що робить b?</div></details></div>
+<div id="w1"></div>
+<div class="steps"><div class="step"><div class="bi"><div lang="cs"><span class="m">a &gt; 0</span>: větve nahoru, funkce má nejmenší hodnotu ve vrcholu. <span class="m">a &lt; 0</span>: větve dolů, ve vrcholu je největší hodnota.</div><details class="tr"><summary>Переклад українською</summary><div lang="uk">a > 0: вітки вгору, у вершині найменше значення. a &lt; 0: вітки вниз, у вершині найбільше значення.</div></details></div></div>
+<div class="step"><div class="bi"><div lang="cs">Číslo <i>c</i> je průsečík s osou <i>y</i>: <span class="m">f(0) = c</span>. Průsečíky s osou <i>x</i> jsou kořeny rovnice <span class="m">ax² + bx + c = 0</span>.</div><details class="tr"><summary>Переклад українською</summary><div lang="uk">c — це точка перетину з віссю y. Перетини з віссю x — корені рівняння ax² + bx + c = 0 (їх може бути 2, 1 або жодного).</div></details></div></div>
+<div class="step"><div class="bi"><div lang="cs">Obor hodnot: pro <span class="m">a &gt; 0</span> je <span class="m">H(f) = ⟨y<sub>V</sub>, ∞)</span>, pro <span class="m">a &lt; 0</span> je <span class="m">H(f) = (−∞, y<sub>V</sub>⟩</span>. Funkce je na jedné straně od vrcholu klesající a na druhé rostoucí. Není prostá.</div><details class="tr"><summary>Переклад українською</summary><div lang="uk">Область значень: для a > 0 — від ординати вершини до +∞; для a &lt; 0 — від −∞ до ординати вершини. З одного боку від вершини функція спадає, з іншого зростає. Функція не взаємно однозначна.</div></details></div></div></div>
+<h3>Rychlá kontrola</h3><div id="q1"></div></section>
+
+<section id="s2"><span class="time">8 min</span><h2>2. Příklad 1 <span class="src">sbírka 2.2, s. 30–31</span></h2>
+<div class="bi"><div lang="cs">Sestrojte grafy funkcí <span class="m">f: y = x²</span>, <span class="m">g: y = 2x²</span>, <span class="m">h: y = −x²</span>, <span class="m">k: y = −<span class="fr"><span>1</span><span>3</span></span>x²</span>.</div><details class="tr"><summary>Переклад українською</summary><div lang="uk">Побудуйте графіки чотирьох функцій. Всі вони мають вершину в початку координат і вісь x = 0. Графіки g, h, k отримуємо з графіка f (перетворення з розділу 2).</div></details></div>
+<div id="w2"></div>
+<div id="n2"></div></section>
+
+<section id="s3"><span class="time">14 min</span><h2>3. Příklad 2: doplnění na úplný čtverec <span class="src">sbírka 2.2, s. 31–32</span></h2>
+<div class="bi"><div lang="cs">Sestrojte graf funkce <span class="m">f: y = x² − 6x + 11</span>.</div><details class="tr"><summary>Переклад українською</summary><div lang="uk">Побудуйте графік. Щоб визначити зсув відносно y = x², виділяємо повний квадрат.</div></details></div>
+<div class="steps">
+<div class="step"><div class="bi"><div lang="cs">Polovina čísla u <i>x</i> je <span class="m">−3</span>. Přičteme a odečteme <span class="m">9</span>: <span class="m">x² − 6x + 9 + 11 − 9</span>.</div><details class="tr"><summary>Переклад українською</summary><div lang="uk">Половина коефіцієнта при x дорівнює −3; додаємо й віднімаємо її квадрат (9).</div></details></div></div>
+<div class="step"><div class="bi"><div lang="cs"><span class="m">x² − 6x + 11 = (x − 3)² + 2</span>. Vrchol je <span class="m">V[3, 2]</span>.</div><details class="tr"><summary>Переклад українською</summary><div lang="uk">Отримали (x − 3)² + 2, вершина V[3, 2].</div></details></div></div>
+<div class="step"><div class="bi"><div lang="cs">Se <span class="m">g: y = x²</span> je <span class="m">f(x) = g(x − 3) + 2</span>. Graf <i>g</i> posuneme o 3 doprava a o 2 nahoru.</div><details class="tr"><summary>Переклад українською</summary><div lang="uk">Графік y = x² зсуваємо на 3 праворуч і на 2 вгору.</div></details></div></div></div>
+<h3>Zkus si sám: posuny paraboly</h3>
+<div class="bi"><div lang="cs">Měň <i>m</i> a <i>n</i> ve tvaru <span class="m">y = (x + m)² + n</span>. Kam se posunul vrchol? Jak vypadá rozepsaný tvar?</div><details class="tr"><summary>Переклад українською</summary><div lang="uk">Змінюй m та n у формі y = (x + m)² + n. Куди зсунулась вершина? Який вигляд має розкритий запис?</div></details></div>
+<div id="w3"></div>
+<div id="n3"></div>
+<div class="teacher">Типова помилка — знак: x² − 6x + 11 = (x − 3)² + 2, тобто m = −3 у формі (x + m)². Вершина має абсцису −m = 3.</div></section>
+
+<section id="s4"><span class="time">12 min</span><h2>4. Kvadratická funkce ze tří bodů <span class="src">sbírka 2.2, úlohy 1–2</span></h2>
+<div class="bi"><div lang="cs">Určete kvadratickou funkci, jejíž graf prochází body <span class="m">A[1, 4]</span>, <span class="m">B[2, 10]</span>, <span class="m">C[−1, −2]</span>.</div><details class="tr"><summary>Переклад українською</summary><div lang="uk">Знайдіть квадратичну функцію, графік якої проходить через три точки. Підставляємо координати в y = ax² + bx + c й отримуємо систему з трьох рівнянь.</div></details></div>
+<div class="steps">
+<div class="step"><div class="m">a + b + c = 4<br>4a + 2b + c = 10<br>a − b + c = −2</div></div>
+<div class="step"><div class="bi"><div lang="cs">Odečteme třetí rovnici od první: <span class="m">2b = 6</span>, tedy <span class="m">b = 3</span>.</div><details class="tr"><summary>Переклад українською</summary><div lang="uk">Віднімаємо третє рівняння від першого: виходить рівняння лише з b.</div></details></div></div>
+<div class="step"><div class="bi"><div lang="cs">Odečteme první od druhé: <span class="m">3a + b = 6</span>, tedy <span class="m">a = 1</span>. Pak <span class="m">c = 4 − 1 − 3 = 0</span>.</div><details class="tr"><summary>Переклад українською</summary><div lang="uk">Віднімаємо перше від другого, знаходимо a, потім c.</div></details></div></div>
+<div class="step"><div class="bi"><div lang="cs">Výsledek: <span class="m">y = x² + 3x</span>. Zkouška: <span class="m">f(2) = 4 + 6 = 10</span>.</div><details class="tr"><summary>Переклад українською</summary><div lang="uk">Відповідь і перевірка.</div></details></div></div></div>
+<div class="def"><div class="bi"><div lang="cs"><b>Tip:</b> je-li dáno <span class="m">f(0)</span>, hned znáš <span class="m">c</span>. Tak je to v úloze 2a.</div><details class="tr"><summary>Переклад українською</summary><div lang="uk">Підказка: якщо відоме f(0), то c відомо одразу (як у завданні 2a). Тоді лишається система з двох рівнянь.</div></details></div></div>
+<div id="n4"></div></section>
+
+<section id="s5"><span class="time">18 min</span><h2>5. Řešíme spolu: grafy <span class="src">sbírka 2.2, úlohy 3, 4, 6</span></h2>
+<div class="bi"><div lang="cs"><b>Sestrojte grafy daných funkcí.</b> Označ vrchol a aspoň dva body po každé straně vrcholu. Pak klikni na „Zkontrolovat“.</div><details class="tr"><summary>Переклад українською</summary><div lang="uk"><b>Побудуйте графіки.</b> Познач вершину та щонайменше по дві точки з кожного боку від вершини. Потім натисни «Перевірити».</div></details></div>
+<div class="def"><div class="bi"><div lang="cs"><b>Postup:</b> 1) vrchol, 2) osa souměrnosti, 3) tabulka <span class="m">x = V<sub>x</sub> ± 1, ± 2</span>, 4) graf.</div><details class="tr"><summary>Переклад українською</summary><div lang="uk">Алгоритм: 1) вершина; 2) вісь симетрії; 3) таблиця значень x = x_V ± 1, ± 2 (симетричні точки мають однакові y); 4) графік.</div></details></div></div>
+<div id="p5"></div></section>
+
+<section id="s6"><span class="time">11 min</span><h2>6. Samostatná práce</h2><div data-timer="11"></div>
+<div class="bi"><div lang="cs">Pracuj sám, bez nápovědy. Úlohy 1b a 2a vyřeš v sešitě a zadej výsledek.</div><details class="tr"><summary>Переклад українською</summary><div lang="uk">Працюй самостійно, без підказок. Завдання 1b та 2a розв’яжи в зошиті й введи відповідь.</div></details></div>
+<div id="p6"></div><div id="n6"></div></section>
+
+<section id="s7"><span class="time">3 min</span><h2>7. Shrnutí</h2>
+<div class="bi"><div lang="cs">Řekni vlastními slovy: Jak poznáš, kam míří větve? Jak najdeš vrchol? K čemu je doplnění na čtverec? Kolik bodů potřebuješ k určení kvadratické funkce?</div><details class="tr"><summary>Переклад українською</summary><div lang="uk">Скажи своїми словами: як визначити напрям віток? Як знайти вершину? Для чого доповнення до повного квадрата? Скільки точок потрібно для визначення квадратичної функції? (Відповідати можна українською.)</div></details></div>
+<div id="q7"></div></section>
+
+<section id="hw"><h2>Domácí úkol · Домашнє завдання</h2>
+<div class="bi"><div lang="cs">Nejdřív vše vyřeš v sešitě, potom zkontroluj tady.</div><details class="tr"><summary>Переклад українською</summary><div lang="uk">Спочатку розв’яжи все в зошиті, потім перевір тут.</div></details></div>
+<div id="nh"></div><div id="ph"></div><div id="qh"></div></section>
+</main>
+<footer>Teorie, příklady 1–2 a úlohy 1–6: sbírka úloh z matematiky, kapitola 2, s. 30–34. Ostatní úlohy jsou doplňkové.</footer>
+
+<script>
+const $=(s,r=document)=>r.querySelector(s);
+const fmt=v=>String(Math.round(v*100)/100).replace('.',',').replace('-','−');
+/* a number as a notebook fraction when it has no short decimal form */
+const frac=(a,b)=>`<span class="fr"><span>${a}</span><span>${b}</span></span>`;
+const fmtF=v=>{if(Math.abs(v*100-Math.round(v*100))<1e-9)return fmt(v);for(let d=2;d<=12;d++)if(Math.abs(v*d-Math.round(v*d))<1e-9){const n=Math.round(v*d);return (n<0?'−':'')+frac(Math.abs(n),d)}return fmt(v)};
+const BI=(cz,uk)=>`<div class="bi"><div lang="cs">${cz}</div>${uk?`<details class="tr"><summary>Переклад українською</summary><div lang="uk">${uk}</div></details>`:''}</div>`;
+const NS='http://www.w3.org/2000/svg';
+/* graph with equal unit scale on both axes */
+function Graph(el,o){
+  const [x0,x1,y0,y1]=o.view,u=Math.min(40,420/(x1-x0)),W=(x1-x0)*u,H=(y1-y0)*u;
+  const s=document.createElementNS(NS,'svg');s.setAttribute('viewBox',`-8 -8 ${W+16} ${H+16}`);s.classList.add('g');s.style.maxWidth=(W+16)*1.05+'px';s.setAttribute('role','img');s.setAttribute('aria-label','graf');el.appendChild(s);
+  const X=x=>(x-x0)*u,Y=y=>(y1-y)*u;
+  const add=(t,a,p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);(p||s).appendChild(e);return e};
+  const id='cl'+Math.random().toString(36).slice(2);
+  add('rect',{x:0,y:0,width:W,height:H},add('clipPath',{id}));
+  for(let i=Math.ceil(x0);i<=x1;i++){add('line',{x1:X(i),x2:X(i),y1:0,y2:H,class:'gr'});if(i&&(x1-x0<=14||i%2==0))add('text',{x:X(i),y:Y(0)+13,'text-anchor':'middle'}).textContent=fmt(i)}
+  for(let j=Math.ceil(y0);j<=y1;j++){add('line',{y1:Y(j),y2:Y(j),x1:0,x2:W,class:'gr'});if(j&&(y1-y0<=14||j%2==0))add('text',{x:X(0)-4,y:Y(j)+4,'text-anchor':'end'}).textContent=fmt(j)}
+  add('line',{x1:0,x2:W,y1:Y(0),y2:Y(0),class:'ax'});add('line',{y1:0,y2:H,x1:X(0),x2:X(0),class:'ax'});
+  add('text',{x:W-6,y:Y(0)-6}).textContent='x';add('text',{x:X(0)+6,y:9}).textContent='y';
+  const layer=add('g',{'clip-path':`url(#${id})`}),top=add('g',{});
+  const api={svg:s,X,Y,u,x0,y1,
+    clear(){layer.innerHTML='';top.innerHTML=''},
+    curve(f,c='c1',d){const [a,b]=d||[x0,x1];let p='',pen=false,N=800;for(let i=0;i<=N;i++){const x=a+(b-a)*i/N,y=f(x);if(!isFinite(y)||y>y1+20||y<y0-20){pen=false;continue}p+=(pen?'L':'M')+X(x).toFixed(1)+' '+Y(y).toFixed(1);pen=true}add('path',{d:p,class:c},layer)},
+    seg(ax,ay,bx,by,c='c0'){add('line',{x1:X(ax),y1:Y(ay),x2:X(bx),y2:Y(by),class:c},layer)},
+    dot(x,y,c='p1'){if(x<x0||x>x1||y<y0||y>y1)return;add('circle',{cx:X(x),cy:Y(y),r:4.5,class:c},top)}};
+  return api;
+}
+/* quiz: [{cz,uk,o:[],a:index,why,whyuk}] */
+function Quiz(id,list){
+  const root=document.getElementById(id);
+  list.forEach((q,i)=>{
+    const d=document.createElement('div');d.className='task';
+    d.innerHTML=`<div class="hd">${i+1}.</div>${BI(q.cz,q.uk)}<div class="opts"></div><div class="fb" aria-live="polite"></div><div class="why"></div><div class="teacher">Відповідь: <span class="m">${q.o[q.a]}</span></div>`;
+    q.o.forEach((t,k)=>{const b=document.createElement('button');b.type='button';b.className='m';b.innerHTML=t;b.onclick=()=>{
+      d.querySelectorAll('.opts button').forEach(x=>x.classList.remove('ok','bad'));b.classList.add(k===q.a?'ok':'bad');
+      const f=$('.fb',d);f.className='fb '+(k===q.a?'ok':'bad');f.textContent=k===q.a?'✓ Správně! (Правильно)':'✗ Zkus to znovu. (Спробуй ще)';
+      $('.why',d).innerHTML=(k===q.a&&q.why)?BI(q.why,q.whyuk):''};$('.opts',d).appendChild(b)});
+    root.appendChild(d)});
+}
+/* numeric inputs: {cz,uk,f:[[label,answer]]} */
+function Nums(id,list){
+  const root=document.getElementById(id);
+  list.forEach(q=>{
+    const d=document.createElement('div');d.className='task';
+    d.innerHTML=BI(q.cz,q.uk)+'<div class="ctl">'+q.f.map(([l])=>`<label class="m">${l} <input class="n" inputmode="text" autocomplete="off"></label>`).join('')+'</div><button type="button" class="b">Zkontrolovat · Перевірити</button><div class="teacher">Відповіді: <span class="m">'+q.f.map(([l,a])=>l+' '+fmtF(a)).join('; ')+'</span></div>';
+    d.querySelectorAll('input.n').forEach(inp=>{const pv=document.createElement('span');pv.className='pv m';inp.after(pv);inp.addEventListener('input',()=>{const m=inp.value.trim().match(/^([-−]?)(\d+(?:[.,]\d+)?)\/(\d+)$/);pv.innerHTML=m?'= '+(m[1]?'−':'')+frac(m[2],m[3]):''})});
+    $('button',d).onclick=()=>d.querySelectorAll('input').forEach((inp,i)=>{const v=inp.value.trim().replace(/−/g,'-').replace(',','.');const m=v.match(/^(-?\d+(?:\.\d+)?)(?:\/(\d+))?$/);const num=m?+m[1]/(m[2]?+m[2]:1):NaN;inp.classList.remove('ok','bad');inp.classList.add(Math.abs(num-q.f[i][1])<1e-6?'ok':'bad')});
+    root.appendChild(d)});
+}
+/* two-part textbook task: domain + curve, graph shown after both are right */
+function DomTask(id,t){
+  const root=document.getElementById(id),d=document.createElement('div');d.className='task';
+  d.innerHTML=`<div class="hd">${t.no} <span class="src">${t.src}</span></div><p class="m">${t.expr}</p><div class="parts"></div><button type="button" class="b hb">Nápověda · Підказка</button><div class="hint"></div><div class="gbox"></div><div class="teacher">${t.teacher}</div>`;
+  const done=[false,false];
+  [['Urči D(f):','Визнач область визначення:',t.D,t.Da],['Jaká křivka tvoří graf?','Яка лінія утворює графік?',t.C,t.Ca]].forEach(([cz,uk,opts,a],p)=>{
+    const w=document.createElement('div');w.innerHTML=BI(cz,uk)+'<div class="opts"></div>';
+    opts.forEach((o,k)=>{const b=document.createElement('button');b.type='button';b.innerHTML=o;b.onclick=()=>{w.querySelectorAll('.opts button').forEach(x=>x.classList.remove('ok','bad'));b.classList.add(k===a?'ok':'bad');done[p]=k===a;
+      if(done[0]&&done[1]&&!$('.gbox',d).innerHTML){const box=$('.gbox',d);box.innerHTML=BI('Výborně! Tady je graf:','Чудово! Ось графік:')+(t.after?BI(t.after[0],t.after[1]):'');t.draw(Graph(box,{view:t.view}))}};$('.opts',w).appendChild(b)});
+    $('.parts',d).appendChild(w)});
+  let h=0;$('.hb',d).onclick=()=>{if(h<t.hints.length){$('.hint',d).insertAdjacentHTML('beforeend',BI(...t.hints[h]));h++}if(h>=t.hints.length)$('.hb',d).disabled=true};
+  root.appendChild(d);
+}
+const CURVES=['dvě různoběžné polopřímky se společným počátečním bodem','přímka','přímka bez jednoho bodu','polopřímka bez jednoho vnitřního bodu','polopřímka bez počátečního a jednoho vnitřního bodu'];
+/* student plots the broken line by clicking the grid */
+function Plot(id,t){
+  const root=document.getElementById(id),d=document.createElement('div');d.className='task';
+  d.innerHTML=`<div class="hd">${t.no} <span class="src">${t.src}</span></div><p class="m">${t.expr}</p><div class="gbox"></div><div class="pts fb"></div><button type="button" class="b chk">Zkontrolovat · Перевірити</button><button type="button" class="b clr">Smazat · Стерти</button><button type="button" class="b hb">Nápověda · Підказка</button><div class="fb res" aria-live="polite"></div><div class="hint"></div><div class="teacher">${t.teacher}</div>`;
+  root.appendChild(d);if(!t.hints.length)$('.hb',d).remove();
+  const g=Graph($('.gbox',d),{view:t.view});g.svg.style.cursor='crosshair';let pts=[],show=false;
+  const draw=()=>{g.clear();if(show)g.curve(t.f,'c1',t.dom);const s=[...pts].sort((a,b)=>a[0]-b[0]);if(!t.curve)for(let i=1;i<s.length;i++)g.seg(...s[i-1],...s[i],'c2');pts.forEach(p=>g.dot(...p,'p2'));$('.pts',d).textContent=pts.length?'Body (точки): '+s.map(p=>`[${fmt(p[0])}; ${fmt(p[1])}]`).join(', '):'Klikni do mřížky. · Клікай по сітці (крок 0,5). Повторний клік прибирає точку.'};
+  g.svg.addEventListener('click',e=>{const q=g.svg.createSVGPoint();q.x=e.clientX;q.y=e.clientY;const r=q.matrixTransform(g.svg.getScreenCTM().inverse());
+    const x=Math.round((r.x/g.u+g.x0)*2)/2,y=Math.round((g.y1-r.y/g.u)*2)/2,i=pts.findIndex(p=>p[0]===x&&p[1]===y);i<0?pts.push([x,y]):pts.splice(i,1);show=false;$('.res',d).textContent='';draw()});
+  $('.clr',d).onclick=()=>{pts=[];show=false;$('.res',d).textContent='';draw()};
+  $('.chk',d).onclick=()=>{const r=$('.res',d);r.className='fb res bad';const v=plotVerdict(t,pts);
+    if(v===0){r.className='fb res ok';r.textContent='✓ Správně! Modře je celý graf. (Правильно! Синім показано весь графік.)';show=true;draw()}
+    else r.textContent=[null,'✗ Některý bod neleží na grafu. (Якась точка не лежить на графіку.)','✗ Chybí zlomový nebo krajní bod. (Бракує точки зламу або крайньої точки.)',(t.curve?'✗ Přidej další body na obou stranách. (Додай точки з обох боків від вершини.)':'✗ Přidej bod na každé krajní polopřímce. (Додай по точці ліворуч і праворуч від крайніх точок зламу.)')][v]};
+  let h=0;if(t.hints.length)$('.hb',d).onclick=()=>{if(h<t.hints.length){$('.hint',d).insertAdjacentHTML('beforeend',BI(...t.hints[h]));h++}if(h>=t.hints.length)$('.hb',d).disabled=true};
+  draw();
+}
+function plotVerdict(t,pts){
+  const inD=x=>!t.dom||(x>=t.dom[0]&&x<=t.dom[1]);
+  if(!pts.length||pts.some(([x,y])=>!inD(x)||Math.abs(t.f(x)-y)>1e-9))return 1;
+  const need=t.dom?[...t.bp,...t.dom]:t.bp;
+  if(need.some(b=>!pts.some(p=>p[0]===b)))return 2;
+  const sd=t.side||1;if(!t.dom&&(pts.filter(p=>p[0]<Math.min(...t.bp)).length<sd||pts.filter(p=>p[0]>Math.max(...t.bp)).length<sd))return 3;
+  return 0;
+}
+/* generic interactive widget: controls + graph + text output */
+function Widget(id,o){
+  const root=document.getElementById(id),c=document.createElement('div');c.className='ctl';root.appendChild(c);
+  const v={};
+  o.ctl.forEach(k=>{const l=document.createElement('label');
+    if(k.opts){const w=document.createElement('div');w.className='seg';w.innerHTML=`<span>${k.label}</span>`+k.opts.map((t,i)=>`<button type="button" class="m" aria-pressed="${!i}">${t}</button>`).join('');v[k.k]=0;const bs=[...w.querySelectorAll('button')];bs.forEach((b,i)=>b.onclick=()=>{v[k.k]=i;bs.forEach(x=>x.setAttribute('aria-pressed',x===b));run()});c.appendChild(w);return}
+    else{l.innerHTML=`${k.label} <input type="range" min="${k.min}" max="${k.max}" step="${k.step}" value="${k.val}"> <b></b>`;const i=$('input',l),b=$('b',l);v[k.k]=k.val;b.innerHTML=(k.show||fmt)(k.val);i.oninput=()=>{v[k.k]=+i.value;b.innerHTML=(k.show||fmt)(v[k.k]);run()}}
+    c.appendChild(l)});
+  const g=Graph(root,{view:o.view}),out=document.createElement('div');out.className='out';root.appendChild(out);
+  const run=()=>{g.clear();out.innerHTML=o.draw(g,v)};run();
+}
+
+/* arrow translations for headings and answer options */
+const OPT={'jen x = 2':'лише x = 2','sudá':'парна','lichá':'непарна','ani sudá, ani lichá':'ні парна, ні непарна','rostoucí':'зростаюча','klesající':'спадна','doleva':'ліворуч','doprava':'праворуч','nahoru':'вгору','dolů':'вниз','osy x':'осі x','osy y':'осі y','přímky y = x':'прямої y = x','najdeme nulové body':'знайдемо нульові точки','umocníme na druhou':'піднесемо до квадрата','nakreslíme tabulku hodnot pro x = 0':'складемо таблицю значень для x = 0','parabola':'парабола','hyperbola':'гіпербола',
+'dvě různoběžné polopřímky se společným počátečním bodem':'два непаралельні промені зі спільним початком','přímka':'пряма','přímka bez jednoho bodu':'пряма без однієї точки','polopřímka bez jednoho vnitřního bodu':'промінь без однієї внутрішньої точки','polopřímka bez počátečního a jednoho vnitřního bodu':'промінь без початкової та однієї внутрішньої точки'};
+function optTr(){document.querySelectorAll('.opts').forEach(box=>{const l=[...box.querySelectorAll('button')].map(b=>b.textContent).filter(t=>OPT[t]);if(l.length)box.insertAdjacentHTML('afterend',`<details class="tr"><summary>Переклад варіантів</summary><div>${l.map(t=>`<span lang="cs">${t}</span> — ${OPT[t]}`).join('<br>')}</div></details>`)})}
+function headTr(map){document.querySelectorAll('main h2,main h3,header h1,th').forEach(h=>{const c=h.cloneNode(true);c.querySelectorAll('.src').forEach(x=>x.remove());const k=c.textContent.trim();if(map[k])h.insertAdjacentHTML(h.tagName==='TH'?'beforeend':'afterend',`<details class="tr"><summary>Переклад</summary><div>${map[k]}</div></details>`)})}
+document.querySelectorAll('.steps').forEach(box=>{const st=[...box.querySelectorAll(':scope>.step')],b=document.createElement('button');b.type='button';b.className='b';b.textContent='Další krok · Наступний крок ▸';let i=0;b.onclick=()=>{st[i++].classList.add('on');if(i>=st.length)b.remove()};box.appendChild(b)});
+$('#tm').onclick=e=>{const on=document.body.classList.toggle('tm');e.target.setAttribute('aria-pressed',on)};
+$('#alltr').onclick=e=>{const on=e.target.dataset.on!=='1';e.target.dataset.on=on?'1':'0';document.querySelectorAll('details.tr').forEach(d=>d.open=on);e.target.textContent=on?'Сховати переклади':'Відкрити всі переклади'};
+document.querySelectorAll('[data-timer]').forEach(el=>{const total=el.dataset.timer*60;let left=total,h=null;el.innerHTML='<span class="timer"></span> <button type="button" class="b">Start / Stop</button><button type="button" class="b">Reset</button>';const s=$('span',el),[a,r]=el.querySelectorAll('button');const p=()=>s.textContent='⏱ '+Math.floor(left/60)+':'+String(left%60).padStart(2,'0');a.onclick=()=>{if(h){clearInterval(h);h=null}else h=setInterval(()=>{if(left>0)left--;p()},1000)};r.onclick=()=>{clearInterval(h);h=null;left=total;p()};p()});
+
+const S='збірник 2.2, № ',W='власне';
+const sgn=v=>v<0?'−':'+';
+const poly=(a,b,c)=>{let s='';if(a)s+=(a===1?'':a===-1?'−':fmtF(a))+'x²';if(b)s+=(s?' '+sgn(b)+' ':b<0?'−':'')+(Math.abs(b)===1?'':fmtF(Math.abs(b)))+'x';if(c||!s)s+=(s?' '+sgn(c)+' ':c<0?'−':'')+fmtF(Math.abs(c));return s};
+Quiz('q0',[
+{cz:'Graf <span class="m">y = f(x + 3)</span> je graf <i>f</i> posunutý o 3',uk:'Куди зсунуто?',o:['doleva','doprava','nahoru'],a:0},
+{cz:'Graf <span class="m">y = −f(x)</span> je s grafem <i>f</i> souměrný podle',uk:'Симетричний відносно…',o:['osy x','osy y','přímky y = x'],a:0},
+{cz:'Graf <span class="m">y = |x − 2| + 1</span> má zlomový bod',uk:'Точка зламу:',o:['[2, 1]','[−2, 1]','[2, −1]'],a:0},
+{cz:'Řešení rovnice <span class="m">x² − 2x − 3 = 0</span> jsou',uk:'Корені рівняння:',o:['x = 3, x = −1','x = −3, x = 1','x = 2, x = −3'],a:0,why:'<span class="m">(x − 3)(x + 1) = 0</span>'}]);
+Widget('w1',{view:[-6,6,-6,8],ctl:[{k:'a',label:'a =',min:-3,max:3,step:.5,val:1,show:fmtF},{k:'b',label:'b =',min:-6,max:6,step:1,val:0},{k:'c',label:'c =',min:-5,max:5,step:1,val:0}],draw(g,v){const {a,b,c}=v;
+if(a===0)return BI('<span class="m">a = 0</span>: to už není kvadratická funkce, ale lineární.','a = 0: це вже не квадратична, а лінійна функція.');
+g.curve(x=>a*x*x+b*x+c);const vx=-b/(2*a),vy=c-b*b/(4*a);g.seg(vx,-6,vx,8,'c0');g.dot(vx,vy,'p2');g.dot(0,c,'p1');
+const D=b*b-4*a*c;const z=D>0?[(-b-Math.sqrt(D))/(2*a),(-b+Math.sqrt(D))/(2*a)].sort((p,q)=>p-q):D===0?[vx]:[];z.forEach(x=>g.dot(x,0));
+return `<span class="m">y = ${poly(a,b,c)}</span><br><span class="m">V [ ${fmtF(vx)} ; ${fmtF(vy)} ]</span> `+BI(`Větve míří ${a>0?'<b>nahoru</b>':'<b>dolů</b>'}. Průsečíků s osou x: <b>${z.length}</b>${z.length?' ('+z.map(x=>fmt(x)).join('; ')+')':''}. <span class="m">H(f) = ${a>0?'⟨':'(−∞, '}${a>0?fmtF(vy)+', ∞)':fmtF(vy)+'⟩'}</span>`,`Вітки ${a>0?'вгору':'вниз'}. Перетинів з віссю x: ${z.length}. Червона точка — вершина, синя — перетин з віссю y, чорні — нулі.`)}});
+Quiz('q1',[
+{cz:'Vrchol paraboly <span class="m">y = x² − 4x + 1</span> je',uk:'Вершина параболи:',o:['[2, −3]','[−2, −3]','[2, 1]','[4, 1]'],a:0,why:'<span class="m">x<sub>V</sub> = <span class="fr"><span>4</span><span>2</span></span> = 2</span>, <span class="m">y<sub>V</sub> = 4 − 8 + 1 = −3</span>',whyuk:'x_V = −b/(2a) = 2; потім підставляємо x = 2.'},
+{cz:'Obor hodnot funkce <span class="m">y = −x² + 6x</span> je',uk:'Область значень:',o:['(−∞, 9⟩','⟨9, ∞)','(−∞, 3⟩','ℝ'],a:0,why:'Vrchol je <span class="m">[3, 9]</span> a větve míří dolů.',whyuk:'Вершина [3; 9], вітки вниз, тому найбільше значення 9.'},
+{cz:'Průsečík grafu <span class="m">y = 2x² + 5x − 7</span> s osou <i>y</i> je',uk:'Перетин з віссю y:',o:['[0, −7]','[−7, 0]','[0, 5]'],a:0},
+{cz:'Je funkce <span class="m">y = x² + 1</span> prostá?',uk:'Чи є вона взаємно однозначною?',o:['ano','ne'],a:1,why:'<span class="m">f(−1) = f(1) = 2</span>',whyuk:'Різним x відповідає однакове значення.'}]);
+Widget('w2',{view:[-4,4,-4,6],ctl:[{k:'s',label:'Funkce (функція):',opts:['f: y = x²','g: y = 2x²','h: y = −x²','k: y = −<span class="fr"><span>1</span><span>3</span></span>x²']}],draw(g,v){const A=[1,2,-1,-1/3][v.s];g.curve(x=>x*x,'c0');g.curve(x=>A*x*x);g.dot(0,0,'p2');g.dot(1,A);
+return BI(['Základní parabola.','Parabola je „užší“: každá hodnota <span class="m">y</span> je 2krát větší.','Parabola je překlopená podle osy x.','Parabola je překlopená a „širší“: hodnoty se násobí číslem −<span class="fr"><span>1</span><span>3</span></span>.'][v.s],['Основна парабола.','Парабола вужча: кожне y удвічі більше.','Парабола перевернута відносно осі x.','Парабола перевернута і ширша: значення множаться на −<span class="fr"><span>1</span><span>3</span></span>.'][v.s])+'<br><span class="m">V[0, 0]</span>, <span class="m">x = 0</span>. '+BI('Pro <span class="m">|a| &gt; 1</span> se parabola zužuje, pro <span class="m">|a| &lt; 1</span> rozšiřuje.','Якщо |a| > 1, парабола вужча; якщо |a| < 1, ширша.')}});
+Nums('n2',[{cz:'Doplň hodnoty (dosaď <span class="m">x = 1</span> a <span class="m">x = 3</span>).',uk:'Доповни значення (підстав x = 1 і x = 3).',f:[['g(1) =',2],['h(3) =',-9],['k(3) =',-3]]}]);
+Widget('w3',{view:[-6,8,-4,8],ctl:[{k:'m',label:'m =',min:-5,max:4,step:1,val:-3},{k:'n',label:'n =',min:-3,max:5,step:1,val:2}],draw(g,v){const {m,n}=v,vx=-m;g.curve(x=>x*x,'c0');g.curve(x=>(x+m)**2+n);g.dot(0,0);g.dot(vx,n,'p2');g.seg(vx,-4,vx,8,'c0');
+return `<span class="m">y = (x ${m>=0?'+':'−'} ${Math.abs(m)})² ${n>=0?'+':'−'} ${Math.abs(n)} = ${poly(1,2*m,m*m+n)}</span><br><span class="m">V [${fmt(vx)}; ${fmt(n)}]</span> `+BI(`Posun o ${Math.abs(vx)} ${vx>=0?'doprava':'doleva'} a o ${Math.abs(n)} ${n>=0?'nahoru':'dolů'}. Pozor: <span class="m">x + m</span> posouvá doleva, vrchol má <span class="m">x = −m</span>.`,`Зсув на ${Math.abs(vx)} ${vx>=0?'праворуч':'ліворуч'} та на ${Math.abs(n)} ${n>=0?'вгору':'вниз'}. Увага: (x + m) зсуває ліворуч, вершина має абсцису −m.`)}});
+Nums('n3',[{cz:'Doplň na čtverec: <span class="m">x² − 6x + 11 = (x + m)² + n</span>',uk:'Виділи повний квадрат (контроль до прикладу 2). Увага на знак m.',f:[['m =',-3],['n =',2]]},
+{cz:'Doplň na čtverec: <span class="m">x² + 4x + 1 = (x + m)² + n</span>',uk:'Виділи повний квадрат.',f:[['m =',2],['n =',-3]]},
+{cz:'Doplň na čtverec: <span class="m">x² + 3x = (x + m)² + n</span>. Zlomky piš takto: 3/2.',uk:'Виділи повний квадрат. Дроби вводь через риску: 3/2.',f:[['m =',1.5],['n =',-2.25]]}]);
+Nums('n4',[{cz:'Úloha 1a: <span class="m">A[1, 4], B[2, 10], C[−1, −2]</span>. Najdi <span class="m">y = ax² + bx + c</span>.',uk:'Завдання 1а. Знайди a, b, c (перевір себе за ходом розв’язання вище).',f:[['a =',1],['b =',3],['c =',0]]},
+{cz:'Úloha 2a: <span class="m">f(0) = −3, f(1) = 0, f(−1) = −4</span>. Najdi <i>a</i>, <i>b</i>, <i>c</i>.',uk:'Завдання 2а. Спочатку c = f(0), потім система з двох рівнянь.',f:[['a =',1],['b =',2],['c =',-3]]}]);
+const Q=(box,no,src,expr,f,bp,view,teacher,hints,side)=>Plot(box,{no,src,expr,f,bp,view,teacher,hints,curve:true,side:side||2});
+const HV=['Najdi vrchol.','Знайди вершину.'],HT=['Využij osu souměrnosti: body <span class="m">V<sub>x</sub> ± 1</span> mají stejné <i>y</i>.','Скористайся віссю симетрії: точки V_x ± 1 мають однакове y.'];
+Q('p5','3.',S+3,'f: y = (x − 2)² + 3',x=>(x-2)**2+3,[2],[-2,6,-1,9],'Вершина [2;3]; точки [1;4], [3;4], [0;7], [4;7]. Парабола y = x² зсунута на 2 праворуч і 3 вгору.',[HV,HT]);
+Q('p5','4.',S+4,'f: y = x² + 2x',x=>x*x+2*x,[-1],[-4,3,-3,5],'x² + 2x = (x + 1)² − 1; вершина [−1;−1]; нулі 0 і −2; точки [1;3], [−3;3].',[['Doplň na čtverec.','Виділи повний квадрат.'],HT]);
+Q('p5','6.',S+6,'f: y = −(x + 2)² + 3',x=>-((x+2)**2)+3,[-2],[-6,2,-3,5],'Вершина [−2;3], вітки вниз; точки [−3;2], [−1;2], [−4;−1], [0;−1].',[HV,HT]);
+Q('p6','5.',S+5,'f: y = −(x − 1)²',x=>-((x-1)**2),[1],[-3,5,-6,2],'Вершина [1;0], вітки вниз; точки [0;−1], [2;−1], [−1;−4], [3;−4].',[]);
+Nums('n6',[{cz:'Úloha 1b: <span class="m">A[1, 3], B[2, 0], C[0, 4]</span>. Najdi <i>a</i>, <i>b</i>, <i>c</i>.',uk:'Завдання 1b.',f:[['a =',-1],['b =',0],['c =',4]]},
+{cz:'Úloha 2a (podobná úloha): <span class="m">f(0) = 5, f(1) = 4, f(−1) = 10</span>. Najdi <i>a</i>, <i>b</i>, <i>c</i>.',uk:'Подібне завдання: c = 5, потім система з двох рівнянь.',f:[['a =',2],['b =',-3],['c =',5]]}]);
+Quiz('q7',[
+{cz:'Jaký je vrchol paraboly <span class="m">y = (x + 1)² − 4</span>?',uk:'Вершина:',o:['[−1, −4]','[1, −4]','[−1, 4]'],a:0},
+{cz:'Kolik bodů grafu stačí k určení kvadratické funkce?',uk:'Скільки точок потрібно?',o:['2','3','4'],a:1},
+{cz:'Parabola <span class="m">y = −3x² + 1</span> má větve',uk:'Вітки спрямовані…',o:['nahoru','dolů'],a:1}]);
+Nums('nh',[{cz:'Úloha 1c: <span class="m">A[3, −1], B[4, 2], C[2, −2]</span>. Najdi <i>a</i>, <i>b</i>, <i>c</i>.',uk:'Завдання 1c.',f:[['a =',1],['b =',-4],['c =',2]]},
+{cz:'Úloha 2b: <span class="m">f(2) = 5, f(−1) = −4, f(−2) = 1</span>. Najdi <i>a</i>, <i>b</i>, <i>c</i>.',uk:'Завдання 2b.',f:[['a =',2],['b =',1],['c =',-5]]},
+{cz:'Úloha 2c: <span class="m">f(1) = 0, f(2) = −7, f(−1) = 2</span>. Najdi <i>a</i>, <i>b</i>, <i>c</i>.',uk:'Завдання 2c.',f:[['a =',-2],['b =',-1],['c =',3]]},
+{cz:'Doplň na čtverec: <span class="m">x² − 8x + 10 = (x + m)² + n</span>.',uk:'Виділи повний квадрат (додаткове).',f:[['m =',-4],['n =',-6]]},
+{cz:'Vrchol paraboly <span class="m">y = 2x² − 8x + 3</span>.',uk:'Знайди координати вершини (додаткове). Підказка: x_V = −b/(2a).',f:[['x<sub>V</sub> =',2],['y<sub>V</sub> =',-5]]}]);
+Q('ph','A.',W,'f: y = x² − 4x + 3',x=>x*x-4*x+3,[2],[-2,6,-2,6],'Вершина [2;−1], нулі 1 і 3; точки [0;3], [4;3].',[['Doplň na čtverec.','Виділи повний квадрат.']]);
+Q('ph','B.',W,'f: y = −2(x + 1)² + 4',x=>-2*(x+1)**2+4,[-1],[-4,2,-6,5],'Вершина [−1;4], вітки вниз, вужча за y = −x²; точки [0;2], [−2;2], [1;−4], [−3;−4].',[['Parabola je zúžená 2krát a překlopená.','Парабола вужча в 2 рази й перевернута.']]);
+Quiz('qh',[
+{cz:'Obor hodnot funkce <span class="m">y = (x − 3)² + 2</span> je',uk:'Область значень:',o:['⟨2, ∞)','⟨3, ∞)','(−∞, 2⟩'],a:0},
+{cz:'Pro které <i>x</i> nabývá funkce <span class="m">y = x² − 6x + 11</span> nejmenší hodnoty?',uk:'При якому x найменше значення?',o:['x = 3','x = 2','x = −3'],a:0}]);
+optTr();headTr({'Lekce 3: Kvadratická funkce':'Урок 3: квадратична функція','0. Kontrola domácího úkolu a opakování':'Перевірка домашнього та повторення','1. Definice kvadratické funkce':'Означення квадратичної функції','Pokus: měníme a, b, c':'Експеримент: змінюємо a, b, c','Rychlá kontrola':'Швидка перевірка','2. Příklad 1':'Приклад 1','3. Příklad 2: doplnění na úplný čtverec':'Приклад 2: доповнення до повного квадрата','Zkus si sám: posuny paraboly':'Спробуй сам: зсуви параболи','4. Kvadratická funkce ze tří bodů':'Квадратична функція за трьома точками','5. Řešíme spolu: grafy':'Розв’язуємо разом: графіки','6. Samostatná práce':'Самостійна робота','7. Shrnutí':'Підсумок'});
+
+/* ===== whiteboard + drawing over the lesson ===== */
+(()=>{
+const el=(tag,cls,html)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(html!=null)e.innerHTML=html;return e};
+const board=el('div','board',`<div class="stage"><div class="pages"></div><canvas class="ink"></canvas></div>`);board.hidden=true;
+const screenCv=el('canvas','screenink');screenCv.hidden=true;
+const fab=el('div','fab',`<button type="button" data-open="board">🧑‍🏫 Дошка</button><button type="button" data-open="screen">✏️ Писати на екрані</button>`);
+const bar=el('div','tools',`
+<div class="grp">${[['move','✋','Рука'],['pen','✏️','Ручка'],['hl','🖍️','Маркер'],['line','📏','Лінія'],['erase','🧽','Гумка']].map(([k,i,t])=>`<button type="button" data-tool="${k}" title="${t}">${i}<small>${t}</small></button>`).join('')}</div>
+<div class="grp">${[['ink','Основний'],['#e5383b','Червоний'],['#2f6fed','Синій'],['#1a9c5b','Зелений']].map(([c,t])=>`<button type="button" class="col" data-color="${c}" title="${t}" aria-label="${t}"><i style="background:${c==='ink'?'var(--ink)':c}"></i></button>`).join('')}
+${[2,4,7].map((w,i)=>`<button type="button" class="col" data-w="${w}" title="Товщина ${i+1}" aria-label="Товщина ${i+1}"><i style="background:var(--mut);width:${w+3}px;height:${w+3}px"></i></button>`).join('')}</div>
+<div class="grp"><button type="button" data-act="undo" title="Скасувати">↶<small>Назад</small></button><button type="button" data-act="clear" title="Очистити">🗑️<small>Очистити</small></button></div>
+<div class="grp bonly"><button type="button" data-act="plane">📐<small>Площина</small></button><button type="button" data-act="prev" aria-label="Попередній аркуш">‹</button><span class="pn"></span><button type="button" data-act="next" aria-label="Наступний аркуш">›</button><button type="button" data-act="newpage">＋<small>Аркуш</small></button></div>
+<div class="grp"><button type="button" data-act="close">✖<small>Закрити</small></button></div>`);bar.hidden=true;
+const toast=el('div','toast');toast.setAttribute('aria-live','polite');
+document.body.append(screenCv,board,fab,bar,toast);
+const stage=$('.stage',board),pagesBox=$('.pages',board),boardCv=$('canvas.ink',board);
+let mode=null,tool='pen',color='ink',width=4,cur=0;
+const pages=[],screenLayer={strokes:[],hist:[]};
+const addPage=()=>{const box=el('div','page');pagesBox.appendChild(box);pages.push({box,strokes:[],hist:[]})};addPage();
+const layer=()=>mode==='board'?pages[cur]:screenLayer;
+const canvas=()=>mode==='board'?boardCv:screenCv;
+const say=t=>{toast.textContent=t;toast.classList.add('on');clearTimeout(say.h);say.h=setTimeout(()=>toast.classList.remove('on'),2200)};
+/* strokes are stored relative to the block they start on, so they move (and scale) with it */
+const frame=s=>{if(!s.a)return {x:0,y:0,k:1};const r=s.a.getBoundingClientRect(),c=canvas().getBoundingClientRect();return {x:r.left-c.left,y:r.top-c.top,k:s.sc?r.width:1}};
+const abs=s=>{const f=frame(s);return s.pts.map(([x,y])=>[f.x+x*f.k,f.y+y*f.k])};
+function draw(){
+  if(!mode)return;const cv=canvas(),r=cv.getBoundingClientRect(),d=window.devicePixelRatio||1;
+  if(cv.width!==Math.round(r.width*d)||cv.height!==Math.round(r.height*d)){cv.width=Math.round(r.width*d);cv.height=Math.round(r.height*d)}
+  const g=cv.getContext('2d');g.setTransform(d,0,0,d,0,0);g.clearRect(0,0,r.width,r.height);g.lineCap=g.lineJoin='round';
+  const ink=getComputedStyle(document.body).color;
+  for(const s of layer().strokes){const p=abs(s);g.globalAlpha=s.t==='hl'?.32:1;g.strokeStyle=s.c==='ink'?ink:s.c;g.lineWidth=s.t==='hl'?s.w*4:s.w;g.beginPath();g.moveTo(...p[0]);if(p.length===1)g.lineTo(p[0][0]+.1,p[0][1]);for(let i=1;i<p.length;i++)g.lineTo(...p[i]);g.stroke()}
+  g.globalAlpha=1;
+}
+let raf=0;const redraw=()=>{if(!raf)raf=requestAnimationFrame(()=>{raf=0;draw()})};
+addEventListener('scroll',redraw,{passive:true});addEventListener('resize',()=>{if(mode)board.style.setProperty('--barh',bar.offsetHeight+'px');redraw()});
+document.addEventListener('toggle',redraw,true);document.addEventListener('click',()=>setTimeout(redraw,30));
+new ResizeObserver(redraw).observe($('main'));
+function ui(){
+  board.hidden=mode!=='board';screenCv.hidden=!screenLayer.strokes.length&&mode!=='screen';
+  bar.hidden=!mode;fab.hidden=!!mode;bar.querySelectorAll('.bonly').forEach(e=>e.hidden=mode!=='board');
+  document.body.classList.toggle('boardopen',mode==='board');document.body.classList.toggle('drawing',mode==='screen');
+  const on=tool!=='move';screenCv.classList.toggle('on',mode==='screen'&&on);boardCv.classList.toggle('on',on);
+  bar.querySelectorAll('[data-tool]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.tool===tool));
+  bar.querySelectorAll('[data-color]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.color===color));
+  bar.querySelectorAll('[data-w]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.w===width));
+  if(mode)board.style.setProperty('--barh',bar.offsetHeight+'px');pages.forEach((p,i)=>p.box.hidden=i!==cur);$('.pn',bar).textContent=`${cur+1}/${pages.length}`;redraw();
+}
+function open(m){mode=m;ui()}
+function close(){mode=null;
+  /* ink written on the lesson stays visible until cleared */
+  if(screenLayer.strokes.length){mode='screen';draw();mode=null}
+  ui();if(screenLayer.strokes.length){screenCv.hidden=false}}
+const passive=()=>{if(!mode&&screenLayer.strokes.length){mode='screen';draw();mode=null}};
+addEventListener('scroll',passive,{passive:true});addEventListener('resize',passive);document.addEventListener('click',()=>setTimeout(passive,30));
+/* ---- pointer drawing ---- */
+function snapToPlane(obj,x,y){const svg=obj.querySelector('svg'),c=canvas().getBoundingClientRect(),m=svg.getScreenCTM(),q=new DOMPoint(x+c.left,y+c.top).matrixTransform(m.inverse()),G=obj.graph;
+  const ux=Math.round((q.x/G.u+G.x0)*2)/2,uy=Math.round((G.y1-q.y/G.u)*2)/2,s=new DOMPoint(G.X(ux),G.Y(uy)).matrixTransform(m);return [s.x-c.left,s.y-c.top]}
+function anchorAt(cx,cy){
+  const cv=canvas();cv.style.pointerEvents='none';const t=document.elementFromPoint(cx,cy);cv.style.pointerEvents='';
+  if(mode==='board'){const o=t&&t.closest('.obj');if(!o)return {a:null};return o.classList.contains('plane')?{a:o.querySelector('svg'),sc:true,obj:o}:{a:o,obj:o}}
+  return {a:(t&&t.closest('.task,.def,section,header,footer'))||$('main')};
+}
+function distSeg(p,a,b){const dx=b[0]-a[0],dy=b[1]-a[1],l=dx*dx+dy*dy,t=l?Math.max(0,Math.min(1,((p[0]-a[0])*dx+(p[1]-a[1])*dy)/l)):0;return Math.hypot(p[0]-a[0]-t*dx,p[1]-a[1]-t*dy)}
+[boardCv,screenCv].forEach(cv=>{
+  let act=null;const touches=new Map();let panning=false;
+  const pos=e=>{const r=cv.getBoundingClientRect();return [e.clientX-r.left,e.clientY-r.top]};
+  const rel=(s,p)=>{const f=frame(s);return [(p[0]-f.x)/f.k,(p[1]-f.y)/f.k]};
+  const erase=p=>{const L=layer();for(let i=L.strokes.length-1;i>=0;i--){const q=abs(L.strokes[i]);if(q.some((a,j)=>distSeg(p,a,q[j+1]||a)<12))act.gone.push([i,L.strokes.splice(i,1)[0]])}};
+  cv.addEventListener('pointerdown',e=>{
+    if(e.pointerType==='touch'){touches.set(e.pointerId,e.clientY);if(touches.size>1){/* two fingers scroll the lesson */if(act&&act.s){const L=layer();L.strokes.splice(L.strokes.indexOf(act.s),1)}act=null;panning=true;redraw();return}}
+    if(e.button>0||tool==='move')return;e.preventDefault();try{cv.setPointerCapture(e.pointerId)}catch(_){}
+    const p=pos(e);
+    if(tool==='erase'){act={id:e.pointerId,gone:[]};erase(p);redraw();return}
+    const an=anchorAt(e.clientX,e.clientY),s={t:tool,c:color,w:width,a:an.a,sc:an.sc,pts:[]};
+    const snap=tool==='line'&&an.sc?an.obj:null,start=snap?snapToPlane(snap,...p):p;
+    s.pts.push(rel(s,start));layer().strokes.push(s);act={id:e.pointerId,s,snap};redraw()});
+  cv.addEventListener('pointermove',e=>{
+    if(panning&&touches.has(e.pointerId)){const dy=e.clientY-touches.get(e.pointerId);touches.set(e.pointerId,e.clientY);if(mode==='screen')scrollBy({top:-dy/touches.size,behavior:'instant'});return}
+    if(!act||act.id!==e.pointerId)return;let p=pos(e);
+    if(act.gone){erase(p)}else if(act.s.t==='line'){if(act.snap)p=snapToPlane(act.snap,...p);act.s.pts[1]=rel(act.s,p)}else act.s.pts.push(rel(act.s,p));redraw()});
+  const end=e=>{touches.delete(e.pointerId);if(!touches.size)panning=false;if(!act||act.id!==e.pointerId)return;const L=layer(),a=act;act=null;
+    if(a.s)L.hist.push(()=>{const i=L.strokes.indexOf(a.s);if(i>=0)L.strokes.splice(i,1)});
+    else if(a.gone.length)L.hist.push(()=>{for(let i=a.gone.length-1;i>=0;i--)L.strokes.splice(a.gone[i][0],0,a.gone[i][1])})};
+  cv.addEventListener('pointerup',end);cv.addEventListener('pointercancel',end);
+});
+/* ---- objects on the board ---- */
+function removeObj(o,P){const gone=P.strokes.filter(s=>s.a&&(s.a===o||o.contains(s.a)));P.strokes=P.strokes.filter(s=>!gone.includes(s));o.remove();P.hist.push(()=>{P.box.appendChild(o);P.strokes.push(...gone)})}
+function makeObj(kind,title,body,w){
+  const P=pages[cur],o=el('div','obj '+kind),h=el('div','oh',`<span class="grip">⠿ ${title}</span><button type="button" aria-label="Зменшити">−</button><button type="button" aria-label="Збільшити">＋</button><button type="button" aria-label="Прибрати">✕</button>`);
+  o.append(h,body);o.style.width=w+'px';P.box.appendChild(o);
+  const [minus,plus,del]=h.querySelectorAll('button');let zoom=1;
+  const size=d=>{if(kind==='plane')o.style.width=Math.max(220,Math.min(1000,o.offsetWidth+d*60))+'px';else{zoom=Math.max(.7,Math.min(1.8,zoom+d*.15));body.style.fontSize=zoom+'em';o.style.width=Math.min(stage.clientWidth-8,w*Math.max(1,zoom))+'px'}redraw()};
+  minus.onclick=()=>size(-1);plus.onclick=()=>size(1);del.onclick=()=>{removeObj(o,P);redraw()};
+  /* the title bar drags the object with any tool */
+  h.addEventListener('pointerdown',e=>{if(e.target.closest('button'))return;e.preventDefault();const sx=e.clientX-o.offsetLeft,sy=e.clientY-o.offsetTop;try{h.setPointerCapture(e.pointerId)}catch(_){}
+    const mv=ev=>{o.style.left=Math.max(60-o.offsetWidth,Math.min(stage.clientWidth-60,ev.clientX-sx))+'px';o.style.top=Math.max(0,Math.min(stage.clientHeight-40,ev.clientY-sy))+'px';redraw()};
+    const up=()=>{h.removeEventListener('pointermove',mv);h.removeEventListener('pointerup',up);h.removeEventListener('pointercancel',up)};
+    h.addEventListener('pointermove',mv);h.addEventListener('pointerup',up);h.addEventListener('pointercancel',up)});
+  P.hist.push(()=>{P.strokes=P.strokes.filter(s=>!(s.a&&(s.a===o||o.contains(s.a))));o.remove()});
+  return o;
+}
+function addPlane(){
+  const body=el('div','ob'),G=Graph(body,{view:[-7,7,-6,6]});G.svg.style.maxWidth='none';
+  const sw=stage.clientWidth,sh=stage.clientHeight,w=Math.max(220,Math.min(520,sw-16,(sh-60)*1.12));
+  const n=pages[cur].box.querySelectorAll('.plane').length,o=makeObj('plane','Координатна площина',body,w);o.graph=G;
+  o.style.left=Math.max(8,sw-w-16-n*30)+'px';o.style.top=Math.max(8,Math.min(sw>760?12:200,sh-o.offsetHeight-8)+n*30)+'px';redraw();
+}
+function taskCopy(src){
+  const c=src.cloneNode(true);
+  c.querySelectorAll('.fb,.why,.teacher,.hint,.gbox,button.b,.pts,textarea,.pv,.tob').forEach(e=>e.remove());
+  c.querySelectorAll('.opts button').forEach(b=>{const s=el('span','chip m',b.innerHTML);b.replaceWith(s)});
+  c.querySelectorAll('input').forEach(i=>i.replaceWith(el('span','blank')));
+  c.querySelectorAll('[id]').forEach(e=>{if(!e.closest('svg'))e.removeAttribute('id')});
+  c.querySelectorAll('details').forEach(d=>d.open=false);
+  const body=el('div','ob');body.append(...c.childNodes);return body;
+}
+function toBoard(src){
+  open('board');const sw=stage.clientWidth,P=pages[cur];
+  const cards=[...P.box.querySelectorAll('.card')];const w=Math.min(430,sw-16);
+  const o=makeObj('card','Завдання',taskCopy(src),w);
+  const last=cards[cards.length-1];let top=last?last.offsetTop+last.offsetHeight+10:10,left=10;
+  if(top+o.offsetHeight>stage.clientHeight){top=10+(cards.length%5)*34;left=10+(cards.length%5)*34}
+  o.style.left=Math.max(0,Math.min(left,sw-w))+'px';o.style.top=top+'px';redraw();
+  say('Завдання скопійовано. Перетягуй за верхню смужку.');
+}
+document.querySelectorAll('main .task').forEach(t=>{if(t.parentElement.closest('.task'))return;const b=el('button','tob','📋 На дошку');b.type='button';b.onclick=()=>toBoard(t);t.appendChild(b)});
+fab.onclick=e=>{const b=e.target.closest('button');if(!b)return;if(tool==='move'&&b.dataset.open==='screen')tool='pen';open(b.dataset.open)};
+bar.onclick=e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+  if(d.tool)tool=d.tool;if(d.color){color=d.color;if(tool==='move'||tool==='erase')tool='pen'}if(d.w)width=+d.w;
+  const L=mode&&layer();
+  if(d.act==='undo'){const u=L.hist.pop();if(u)u()}
+  if(d.act==='clear'){const strokes=L.strokes,objs=mode==='board'?[...L.box.children]:[];if(strokes.length||objs.length){L.strokes=[];objs.forEach(o=>o.remove());L.hist.push(()=>{L.strokes=strokes;objs.forEach(o=>L.box.appendChild(o))});say('Очищено. «Назад» поверне все.')}}
+  if(d.act==='plane')addPlane();
+  if(d.act==='prev'&&cur>0)cur--;if(d.act==='next'&&cur<pages.length-1)cur++;if(d.act==='newpage'){addPage();cur=pages.length-1}
+  if(d.act==='close'){close();return}
+  ui()};
+addEventListener('keydown',e=>{if(!mode||e.target.matches('input,textarea'))return;if(e.key==='Escape')close();if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='z'){e.preventDefault();const u=layer().hist.pop();if(u)u();redraw()}});
+window.__board={pages,screenLayer};
+})();
+
+</script></body></html>

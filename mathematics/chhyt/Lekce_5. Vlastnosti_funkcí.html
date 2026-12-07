@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="uk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Урок 5. Властивості функцій</title><style>:root{--bg:#f6f7fb;--card:#fff;--ink:#17202e;--mut:#5b6678;--line:#dde2ec;--acc:#2456d6;--accs:#e8eefc;--ok:#127a46;--oks:#e3f5ea;--bad:#b3261e;--bads:#fdeceb;--tea:#7a4d00;--teas:#fff4dc;--c2:#d1495b;--grid:#e6e9f1}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#10141c;--card:#19202b;--ink:#e8ecf4;--mut:#a2adc0;--line:#2e3849;--acc:#7da2ff;--accs:#202c4a;--ok:#63d297;--oks:#15321f;--bad:#ff9189;--bads:#3b1c1b;--tea:#ffd27a;--teas:#35290f;--c2:#ff8695;--grid:#273042}}
+:root[data-theme=dark]{--bg:#10141c;--card:#19202b;--ink:#e8ecf4;--mut:#a2adc0;--line:#2e3849;--acc:#7da2ff;--accs:#202c4a;--ok:#63d297;--oks:#15321f;--bad:#ff9189;--bads:#3b1c1b;--tea:#ffd27a;--teas:#35290f;--c2:#ff8695;--grid:#273042}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header,main{max-width:860px;margin:0 auto;padding:0 14px}header{padding-top:18px}
+h1{font-size:1.55rem;margin:.2em 0}h2{font-size:1.25rem;margin:0 0 .5em}h3{font-size:1.05rem;margin:1.1em 0 .4em}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav div{max-width:860px;margin:0 auto;display:flex;gap:6px;overflow-x:auto;padding:8px 14px}
+nav a,nav button{white-space:nowrap;font-size:.85rem;padding:5px 10px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--ink);text-decoration:none;cursor:pointer}
+nav button[aria-pressed=true]{background:var(--teas);color:var(--tea);border-color:var(--tea)}
+section{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin:16px 0}
+.time{float:right;font-size:.8rem;color:var(--mut);border:1px solid var(--line);border-radius:99px;padding:1px 9px}
+.bi{margin:.45em 0}
+details.tr{margin:.15em 0 .5em}details.tr>summary{cursor:pointer;color:var(--acc);font-size:.82rem;width:max-content;max-width:100%}
+details.tr>div{border-left:3px solid var(--acc);background:var(--accs);padding:7px 11px;border-radius:0 8px 8px 0;margin-top:4px;font-size:.95rem}
+.def{border:1px solid var(--acc);border-radius:10px;padding:6px 13px;margin:10px 0}
+.m{font-family:"Cambria Math",Cambria,"Times New Roman",serif;font-size:1.08em}
+.fr{display:inline-block;vertical-align:middle;text-align:center;line-height:1.25;margin:0 2px}.fr>span{display:block;padding:0 4px}.fr>span+span{border-top:1px solid currentColor}
+.rt{border-top:1px solid currentColor;padding:0 2px}
+button.b{font:inherit;font-size:.92rem;padding:6px 13px;border-radius:8px;border:1px solid var(--acc);background:var(--card);color:var(--acc);cursor:pointer;margin:3px 4px 3px 0}
+.opts button{font:inherit;padding:6px 12px;margin:3px 6px 3px 0;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.opts button.ok{background:var(--oks);border-color:var(--ok);color:var(--ok)}.opts button.bad{background:var(--bads);border-color:var(--bad);color:var(--bad)}
+.task{border:1px solid var(--line);border-radius:10px;padding:10px 13px;margin:12px 0}
+.task>.hd{font-weight:600}.src{font-size:.72rem;border-radius:99px;padding:1px 8px;background:var(--accs);color:var(--acc);margin-left:6px;font-weight:500}
+.fb{font-size:.93rem;margin:4px 0;color:var(--mut)}.fb.ok{color:var(--ok)}.fb.bad{color:var(--bad)}
+.step{display:none;border-left:3px solid var(--line);padding-left:11px;margin:8px 0}.step.on{display:block}
+.teacher{display:none;background:var(--teas);border:1px dashed var(--tea);border-radius:9px;padding:8px 12px;margin:9px 0;font-size:.92rem}
+body.tm .teacher{display:block}
+input.n{font:inherit;width:84px;padding:4px 7px;border-radius:6px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+input.n.ok{border-color:var(--ok);background:var(--oks)}input.n.bad{border-color:var(--bad);background:var(--bads)}
+textarea{font:inherit;width:100%;min-height:70px;padding:8px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.tw{overflow-x:auto}table{border-collapse:collapse;margin:8px 0;min-width:340px}td,th{border:1px solid var(--line);padding:5px 10px;text-align:left;vertical-align:top}
+svg.g{display:block;width:100%;max-width:440px;height:auto;margin:8px auto;background:var(--card);touch-action:manipulation}
+svg .gr{stroke:var(--grid);stroke-width:1}svg .ax{stroke:var(--mut);stroke-width:1.3}svg text{fill:var(--mut);font-size:11px}
+svg .c1{stroke:var(--acc);stroke-width:2.6;fill:none}svg .c2{stroke:var(--c2);stroke-width:2.6;fill:none}svg .c0{stroke:var(--mut);stroke-width:1.5;fill:none;stroke-dasharray:6 4}
+svg .p1{fill:var(--acc)}svg .p2{fill:var(--c2)}svg .hole{fill:var(--card);stroke:var(--acc);stroke-width:2}
+.ctl{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;margin:6px 0}.ctl input[type=range]{width:180px;vertical-align:middle}
+.ctl select{font:inherit;padding:4px;border-radius:6px;background:var(--bg);color:var(--ink);border:1px solid var(--line)}
+.out{background:var(--bg);border-radius:8px;padding:8px 12px;font-size:.95rem;min-height:2.4em}
+.timer{font-variant-numeric:tabular-nums;font-weight:600}
+footer{max-width:860px;margin:0 auto;padding:10px 14px 30px;color:var(--mut);font-size:.85rem}
+@media print{nav,.b{display:none}}
+.fr{margin:0 3px;white-space:nowrap}.fr>span+span{border-top-width:1.5px}
+.par{font-size:2.1em;font-weight:200;vertical-align:middle;line-height:1}
+.seg{display:flex;flex-wrap:wrap;gap:5px;align-items:center}.seg button{font:inherit;padding:4px 11px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}.seg button[aria-pressed=true]{border-color:var(--acc);background:var(--accs)}
+.pv{margin-left:6px}
+[hidden]{display:none!important}
+.tob{display:block;margin:8px 0 0 auto;font:inherit;font-size:.8rem;padding:4px 10px;border-radius:8px;border:1px dashed var(--acc);background:transparent;color:var(--acc);cursor:pointer}
+body{padding-bottom:70px}
+.fab{position:fixed;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:25;display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;max-width:calc(100vw - 24px)}
+.fab button{font:inherit;font-weight:600;font-size:.9rem;padding:10px 15px;border-radius:99px;border:0;background:var(--acc);color:var(--card);box-shadow:0 3px 12px #0005;cursor:pointer}
+.screenink{position:fixed;inset:0;width:100vw;height:100%;z-index:20;pointer-events:none}
+.screenink.on{pointer-events:auto;touch-action:none;cursor:crosshair}
+.board{position:fixed;inset:0;z-index:30;background:var(--card);overflow:hidden}
+.stage{position:absolute;left:0;right:0;top:0;bottom:var(--barh,124px);overflow:hidden;background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px}
+.stage .pages,.stage .page{position:absolute;inset:0}
+.stage canvas.ink{position:absolute;inset:0;width:100%;height:100%;z-index:3;pointer-events:none}
+.stage canvas.ink.on{pointer-events:auto;touch-action:none;cursor:crosshair}
+.obj{position:absolute;background:var(--card);border:1px solid var(--line);border-radius:10px;box-shadow:0 3px 14px #0003}
+/* title bars sit above the ink so objects can be dragged and closed with any tool */
+.oh{display:flex;align-items:center;gap:4px;padding:3px 6px;border-bottom:1px solid var(--line);background:var(--accs);border-radius:10px 10px 0 0;position:relative;z-index:4}
+.oh .grip{flex:1;cursor:move;touch-action:none;font-size:.8rem;color:var(--mut);padding:4px 0;user-select:none;white-space:nowrap;overflow:hidden}.oh{touch-action:none;cursor:move}
+.oh button{font:inherit;min-width:30px;height:28px;border-radius:6px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.card .ob{padding:8px 12px;max-height:60vh;overflow:auto}.plane .ob svg.g{margin:0;max-width:none;width:100%}
+.chip{display:inline-block;border:1px solid var(--line);border-radius:8px;padding:3px 10px;margin:3px 6px 3px 0}
+.blank{display:inline-block;width:64px;border-bottom:1.5px solid var(--mut);margin-left:4px}
+.tools{position:fixed;left:0;right:0;bottom:0;z-index:40;display:flex;flex-wrap:wrap;justify-content:center;gap:4px 12px;padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px));background:var(--card);border-top:1px solid var(--line);box-shadow:0 -3px 12px #0002}
+.tools .grp{display:flex;align-items:center;gap:3px}
+.tools button{font:inherit;display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:40px;height:44px;padding:2px 5px;border-radius:8px;border:1px solid transparent;background:transparent;color:var(--ink);cursor:pointer;line-height:1.15}
+.tools small{font-size:.62rem;color:var(--mut)}
+.tools button[aria-pressed=true]{border-color:var(--acc);background:var(--accs)}
+.tools button.col{min-width:28px;padding:0}.col i{display:block;width:18px;height:18px;border-radius:50%}
+body.boardopen{overflow:hidden}body.drawing{padding-bottom:190px}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:190px;z-index:50;background:var(--ink);color:var(--card);border-radius:99px;padding:7px 15px;font-size:.85rem;opacity:0;pointer-events:none;transition:opacity .2s;max-width:92vw;text-align:center}.toast.on{opacity:1}
+@media print{.fab,.tools,.tob,.board,.screenink{display:none!important}}
+
+svg .bar{stroke:var(--ok);stroke-width:6;opacity:.8;fill:none}
+svg .bar2{stroke:var(--tea);stroke-width:6;opacity:.8;fill:none}
+.lab .seg{margin:6px 0}.sum td:first-child{font-weight:600;white-space:nowrap}.sum tr.hot td{background:var(--teas)}
+</style></head><body>
+<header>
+<h1>Lekce 5: Vlastnosti funkcí</h1>
+<div class="bi"><div lang="cs">Přijímací zkouška z matematiky, FIT ČVUT · Kapitola 2: definice a vlastnosti, části 2.1–2.7</div><details class="tr"><summary>Переклад українською</summary><div lang="uk">Вступний іспит з математики, ФІТ ЧВУТ · Урок 5: властивості функцій і їх демонстрація на кожному типі функцій (90 хв)</div></details></div>
+</header>
+<nav><div><a href="#s0">0 Opakování</a><a href="#s1">1 Algebraické</a><a href="#s2">2 Mocninné</a><a href="#s3">3 Goniometrické</a><a href="#s4">4 Exp. a log.</a><a href="#s5">5 Tabulka</a><a href="#s6">6 Spolu</a><a href="#s7">7 Sám</a><a href="#hw">DÚ</a><button type="button" id="alltr">Відкрити всі переклади</button><button type="button" id="tm" aria-pressed="false">👩‍🏫 Режим вчителя</button></div></nav>
+<main>
+<div class="teacher"><h3>План заняття (90 хв)</h3>
+<div class="tw"><table><tr><th>Етап</th><th>хв</th><th>Матеріал</th></tr>
+<tr><td>0. Означення властивостей (повторення)</td><td>7</td><td>с. 19–20</td></tr>
+<tr><td>1. Лінійна, квадратична, модуль, дробово-лінійна</td><td>17</td><td>2.1–2.3</td></tr>
+<tr><td>2. Степеневі функції</td><td>13</td><td>2.4</td></tr>
+<tr><td>3. Тригонометричні функції</td><td>13</td><td>2.5</td></tr>
+<tr><td>4. Показникова та логарифмічна, обернені</td><td>13</td><td>2.6–2.7</td></tr>
+<tr><td>5. Зведена таблиця, впізнавання функції</td><td>8</td><td></td></tr>
+<tr><td>6. Спільна практика (параметри, D(f))</td><td>10</td><td>2.6 приклад 3, №3–5, №8; 2.5 №11, 13</td></tr>
+<tr><td>7. Самостійна робота</td><td>6</td><td></td></tr>
+<tr><td>Підсумок</td><td>3</td><td></td></tr></table></div>
+<p><b>Як працювати з лабораторією:</b> учень сам вибирає функцію й вкладку властивості, рухає повзунки й формулює висновок словами, і лише потім ви відкриваєте «Shrnutí vlastností». Порядок вкладок: D(f) і H(f), зростання, парність, взаємна однозначність, періодичність, обернена.</p>
+<p>Нюанс: стала функція формально задовольняє означення періодичності з будь-яким p. Для вступного іспиту це можна просто згадати. Обернена функція в збірнику вводиться для взаємно однозначної функції; для неї ми «зрізаємо» область визначення (приклади x², |x|, квадратична).</p></div>
+
+<section id="s0"><span class="time">7 min</span><h2>0. Opakování: co znamenají vlastnosti</h2>
+<div class="def"><div class="bi"><div lang="cs"><b>Prostá:</b> <span class="m">x₁ ≠ x₂ ⇒ f(x₁) ≠ f(x₂)</span>.<br><b>Rostoucí na J:</b> <span class="m">x₁ &lt; x₂ ⇒ f(x₁) &lt; f(x₂)</span>. <b>Klesající:</b> <span class="m">x₁ &lt; x₂ ⇒ f(x₁) &gt; f(x₂)</span>.<br><b>Sudá:</b> <span class="m">f(−x) = f(x)</span>, <b>lichá:</b> <span class="m">f(−x) = −f(x)</span> (a <span class="m">D(f)</span> je souměrný podle nuly).<br><b>Periodická:</b> <span class="m">f(x ± p) = f(x)</span>.<br><b>Inverzní</b> existuje k prosté funkci, <span class="m">D(f⁻¹) = H(f)</span>, grafy jsou souměrné podle <span class="m">y = x</span>.</div><details class="tr"><summary>Переклад українською</summary><div lang="uk">Взаємно однозначна: різним x — різні значення. Зростає / спадає на проміжку J. Парна: f(−x) = f(x), графік симетричний відносно осі y. Непарна: f(−x) = −f(x), симетрія відносно початку. Періодична: f(x ± p) = f(x). Обернена існує для взаємно однозначної функції; D(f⁻¹) = H(f); графіки симетричні відносно y = x.</div></details></div></div>
+<div id="q0"></div></section>
+
+<section id="s1"><span class="time">17 min</span><h2>1. Laboratoř: lineární, kvadratická, absolutní hodnota, lineární lomená</h2>
+<div class="bi"><div lang="cs">Vyber funkci, nastav parametry a otevírej vlastnosti jednu po druhé. U každé si <b>nejdřív odpověz sám</b> a pak čti text pod grafem.</div><details class="tr"><summary>Переклад українською</summary><div lang="uk">Вибери функцію, встанови параметри й відкривай властивості по черзі. Для кожної спочатку дай відповідь сам, а потім читай текст під графіком.</div></details></div>
+<div id="lab1" class="lab"></div>
+<div class="teacher">Запитання для кожної функції: 1) що буде з D(f), якщо змінити параметр? 2) коли функція парна? 3) на яких проміжках зростає? Для дробово-лінійної особливо наголосіть: «спадає на кожному проміжку окремо, але не на всій D(f)» (приклад: f(−1) &lt; f(1) при k &gt; 0).</div></section>
+
+<section id="s2"><span class="time">13 min</span><h2>2. Mocninné funkce</h2>
+<div class="bi"><div lang="cs">Mocninné funkce <span class="m">y = xⁿ</span>, <span class="m">y = x⁻ⁿ</span> a odmocniny. Všimni si rozdílu mezi sudým a lichým exponentem.</div><details class="tr"><summary>Переклад українською</summary><div lang="uk">Степеневі функції y = xⁿ, y = x⁻ⁿ та корені. Зверни увагу на різницю між парним і непарним показником.</div></details></div>
+<div id="lab2" class="lab"></div></section>
+
+<section id="s3"><span class="time">13 min</span><h2>3. Goniometrické funkce</h2>
+<div class="bi"><div lang="cs">Periodické funkce. U periody měň posun po čtvrtinách <span class="m">π</span>.</div><details class="tr"><summary>Переклад українською</summary><div lang="uk">Періодичні функції. У вкладці «Periodická» змінюй зсув з кроком π/4.</div></details></div>
+<div id="lab3" class="lab"></div></section>
+
+<section id="s4"><span class="time">13 min</span><h2>4. Exponenciální a logaritmická funkce</h2>
+<div class="bi"><div lang="cs">Základ <span class="m">a ∈ (0, 1) ∪ (1, ∞)</span>. Logaritmus je inverzní k exponenciální funkci: v záložce „Inverzní“ porovnej grafy.</div><details class="tr"><summary>Переклад українською</summary><div lang="uk">Основа a ∈ (0, 1) ∪ (1, ∞). Логарифм обернений до показникової: у вкладці «Inverzní» порівняй графіки.</div></details></div>
+<div id="lab4" class="lab"></div></section>
+
+<section id="s5"><span class="time">8 min</span><h2>5. Souhrnná tabulka a poznávání funkce</h2>
+<div class="tw"><table class="sum"><tr><th>f</th><th>D(f)</th><th>H(f)</th><th>sudá / lichá</th><th>prostá</th><th>periodická</th></tr>
+<tr><td class="m">ax + b, a ≠ 0</td><td class="m">ℝ</td><td class="m">ℝ</td><td>lichá jen pro b = 0</td><td>ano</td><td>ne</td></tr>
+<tr><td class="m">ax² + bx + c</td><td class="m">ℝ</td><td class="m">⟨y<sub>V</sub>, ∞) nebo (−∞, y<sub>V</sub>⟩</td><td>sudá pro b = 0</td><td>ne</td><td>ne</td></tr>
+<tr><td class="m">|x|</td><td class="m">ℝ</td><td class="m">⟨0, ∞)</td><td>sudá</td><td>ne</td><td>ne</td></tr>
+<tr><td class="m"><span class="fr"><span>k</span><span>x</span></span></td><td class="m">ℝ − {0}</td><td class="m">ℝ − {0}</td><td>lichá</td><td>ano</td><td>ne</td></tr>
+<tr><td class="m">xⁿ, n sudé</td><td class="m">ℝ</td><td class="m">⟨0, ∞)</td><td>sudá</td><td>ne</td><td>ne</td></tr>
+<tr><td class="m">xⁿ, n liché</td><td class="m">ℝ</td><td class="m">ℝ</td><td>lichá</td><td>ano</td><td>ne</td></tr>
+<tr><td class="m">√x</td><td class="m">⟨0, ∞)</td><td class="m">⟨0, ∞)</td><td>ani, ani</td><td>ano</td><td>ne</td></tr>
+<tr><td class="m">sin x</td><td class="m">ℝ</td><td class="m">⟨−1, 1⟩</td><td>lichá</td><td>ne</td><td>2π</td></tr>
+<tr><td class="m">cos x</td><td class="m">ℝ</td><td class="m">⟨−1, 1⟩</td><td>sudá</td><td>ne</td><td>2π</td></tr>
+<tr><td class="m">tg x</td><td class="m">ℝ − {½π + kπ}</td><td class="m">ℝ</td><td>lichá</td><td>ne</td><td>π</td></tr>
+<tr><td class="m">aˣ</td><td class="m">ℝ</td><td class="m">(0, ∞)</td><td>ani, ani</td><td>ano</td><td>ne</td></tr>
+<tr><td class="m">log<sub>a</sub> x</td><td class="m">(0, ∞)</td><td class="m">ℝ</td><td>ani, ani</td><td>ano</td><td>ne</td></tr></table></div>
+<details class="tr"><summary>Переклад заголовків і слів таблиці</summary><div>sudá/lichá — парна/непарна; prostá — взаємно однозначна; periodická — періодична; ani, ani — ні парна, ні непарна; ano/ne — так/ні; „jen pro b = 0“ — лише при b = 0; „pro b = 0“ — при b = 0. Позначення ⟨ ⟩ — кінці входять, ( ) — не входять.</div></details>
+<h3>Poznej funkci</h3><div id="q5"></div></section>
+
+<section id="s6"><span class="time">10 min</span><h2>6. Řešíme spolu <span class="src">sbírka 2.6 příklad 3, úlohy 3–5, 8; 2.5 úlohy 11, 13</span></h2>
+<div class="bi"><div lang="cs"><b>Příklad 3 (2.6).</b> Určete všechny hodnoty parametru <span class="m">p ∈ ℝ</span>, pro něž je funkce <span class="m">f: y = ( <span class="fr"><span>p + 2</span><span>1 − p</span></span> )ˣ</span> klesající.</div><details class="tr"><summary>Переклад українською</summary><div lang="uk"><b>Приклад 3 (2.6).</b> Визначте всі значення параметра p, при яких показникова функція спадна. Показникова спадає, коли основа лежить в інтервалі (0, 1).</div></details></div>
+<div class="steps">
+<div class="step"><div class="bi"><div lang="cs">Základ <span class="m">a = <span class="fr"><span>p + 2</span><span>1 − p</span></span></span>. Funkce je klesající pro <span class="m">0 &lt; a &lt; 1</span>.</div><details class="tr"><summary>Переклад українською</summary><div lang="uk">Основа a = (p + 2)/(1 − p) має бути між 0 та 1.</div></details></div></div>
+<div class="step"><div class="bi"><div lang="cs"><span class="m"><span class="fr"><span>p + 2</span><span>1 − p</span></span> &gt; 0</span> ⇒ <span class="m">p ∈ (−2, 1)</span>.</div><details class="tr"><summary>Переклад українською</summary><div lang="uk">Перша нерівність (метод інтервалів).</div></details></div></div>
+<div class="step"><div class="bi"><div lang="cs"><span class="m"><span class="fr"><span>p + 2</span><span>1 − p</span></span> &lt; 1</span> ⇒ <span class="m"><span class="fr"><span>2p + 1</span><span>1 − p</span></span> &lt; 0</span> ⇒ <span class="m">p ∈ (−∞, −½) ∪ (1, ∞)</span>.</div><details class="tr"><summary>Переклад українською</summary><div lang="uk">Друга нерівність: переносимо 1 вліво й зводимо до спільного знаменника.</div></details></div></div>
+<div class="step"><div class="bi"><div lang="cs">Průnik: <span class="m">p ∈ (−2, −½)</span>.</div><details class="tr"><summary>Переклад українською</summary><div lang="uk">Перетин двох множин.</div></details></div></div></div>
+<h3>Úlohy 3 a 4 (2.6)</h3><div id="q6"></div>
+<h3>Definiční obory (2.6 úl. 5, 8; 2.5 úl. 11, 13)</h3><div id="q6b"></div></section>
+
+<section id="s7"><span class="time">6 min</span><h2>7. Samostatná práce</h2><div data-timer="6"></div><div id="q7"></div></section>
+
+<section id="hw"><h2>Domácí úkol · Домашнє завдання</h2>
+<div class="bi"><div lang="cs">Nejdřív vyplň do sešitu tabulku vlastností pro funkce <span class="m">y = x³</span>, <span class="m">y = <span class="fr"><span>1</span><span>x²</span></span></span>, <span class="m">y = log₂ x</span>, <span class="m">y = cos x</span>, <span class="m">y = |x| − 1</span> (<span class="m">D</span>, <span class="m">H</span>, parita, prostá, periodická, monotonie). Potom vyřeš úlohy níže.</div><details class="tr"><summary>Переклад українською</summary><div lang="uk">Спочатку заповни в зошиті таблицю властивостей для п’яти функцій (D, H, парність, взаємна однозначність, періодичність, монотонність). Потім розв’яжи завдання нижче.</div></details></div>
+<div id="nh"></div><div id="qh"></div></section>
+</main>
+<footer>Definice a vlastnosti: sbírka úloh z matematiky, kapitola 2, s. 19–20 a úvody částí 2.1–2.7; úlohy 2.6 (příklad 3, úl. 1, 3–8), 2.5 (úl. 11, 13). Ostatní úlohy jsou doplňkové.</footer>
+
+<script>
+const $=(s,r=document)=>r.querySelector(s);
+const fmt=v=>String(Math.round(v*100)/100).replace('.',',').replace('-','−');
+/* a number as a notebook fraction when it has no short decimal form */
+const frac=(a,b)=>`<span class="fr"><span>${a}</span><span>${b}</span></span>`;
+const fmtF=v=>{if(Math.abs(v*100-Math.round(v*100))<1e-9)return fmt(v);for(let d=2;d<=12;d++)if(Math.abs(v*d-Math.round(v*d))<1e-9){const n=Math.round(v*d);return (n<0?'−':'')+frac(Math.abs(n),d)}return fmt(v)};
+const BI=(cz,uk)=>`<div class="bi"><div lang="cs">${cz}</div>${uk?`<details class="tr"><summary>Переклад українською</summary><div lang="uk">${uk}</div></details>`:''}</div>`;
+const NS='http://www.w3.org/2000/svg';
+/* graph with equal unit scale on both axes */
+function Graph(el,o){
+  const [x0,x1,y0,y1]=o.view,u=Math.min(40,420/(x1-x0)),W=(x1-x0)*u,H=(y1-y0)*u;
+  const s=document.createElementNS(NS,'svg');s.setAttribute('viewBox',`-8 -8 ${W+16} ${H+16}`);s.classList.add('g');s.style.maxWidth=(W+16)*1.05+'px';s.setAttribute('role','img');s.setAttribute('aria-label','graf');el.appendChild(s);
+  const X=x=>(x-x0)*u,Y=y=>(y1-y)*u;
+  const add=(t,a,p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);(p||s).appendChild(e);return e};
+  const id='cl'+Math.random().toString(36).slice(2);
+  add('rect',{x:0,y:0,width:W,height:H},add('clipPath',{id}));
+  for(let i=Math.ceil(x0);i<=x1;i++){add('line',{x1:X(i),x2:X(i),y1:0,y2:H,class:'gr'});if(i&&(x1-x0<=14||i%2==0))add('text',{x:X(i),y:Y(0)+13,'text-anchor':'middle'}).textContent=fmt(i)}
+  for(let j=Math.ceil(y0);j<=y1;j++){add('line',{y1:Y(j),y2:Y(j),x1:0,x2:W,class:'gr'});if(j&&(y1-y0<=14||j%2==0))add('text',{x:X(0)-4,y:Y(j)+4,'text-anchor':'end'}).textContent=fmt(j)}
+  add('line',{x1:0,x2:W,y1:Y(0),y2:Y(0),class:'ax'});add('line',{y1:0,y2:H,x1:X(0),x2:X(0),class:'ax'});
+  add('text',{x:W-6,y:Y(0)-6}).textContent='x';add('text',{x:X(0)+6,y:9}).textContent='y';
+  const layer=add('g',{'clip-path':`url(#${id})`}),top=add('g',{});
+  const api={svg:s,X,Y,u,x0,y1,
+    clear(){layer.innerHTML='';top.innerHTML=''},
+    curve(f,c='c1',d){const [a,b]=d||[x0,x1];let p='',pen=false,N=800;for(let i=0;i<=N;i++){const x=a+(b-a)*i/N,y=f(x);if(!isFinite(y)||y>y1+20||y<y0-20){pen=false;continue}p+=(pen?'L':'M')+X(x).toFixed(1)+' '+Y(y).toFixed(1);pen=true}add('path',{d:p,class:c},layer)},
+    poly(pts,c='c2'){let d='',pen=false;for(const q of pts){if(!q||!isFinite(q[0])||!isFinite(q[1])||Math.abs(q[0])>300||Math.abs(q[1])>300){pen=false;continue}d+=(pen?'L':'M')+X(q[0]).toFixed(1)+' '+Y(q[1]).toFixed(1);pen=true}add('path',{d,class:c},layer)},
+    seg(ax,ay,bx,by,c='c0'){add('line',{x1:X(ax),y1:Y(ay),x2:X(bx),y2:Y(by),class:c},layer)},
+    dot(x,y,c='p1'){if(x<x0||x>x1||y<y0||y>y1)return;add('circle',{cx:X(x),cy:Y(y),r:4.5,class:c},top)}};
+  return api;
+}
+/* quiz: [{cz,uk,o:[],a:index,why,whyuk}] */
+function Quiz(id,list){
+  const root=document.getElementById(id);
+  list.forEach((q,i)=>{
+    const d=document.createElement('div');d.className='task';
+    d.innerHTML=`<div class="hd">${i+1}.</div>${BI(q.cz,q.uk)}<div class="opts"></div><div class="fb" aria-live="polite"></div><div class="why"></div><div class="teacher">Відповідь: <span class="m">${q.o[q.a]}</span></div>`;
+    q.o.forEach((t,k)=>{const b=document.createElement('button');b.type='button';b.className='m';b.innerHTML=t;b.onclick=()=>{
+      d.querySelectorAll('.opts button').forEach(x=>x.classList.remove('ok','bad'));b.classList.add(k===q.a?'ok':'bad');
+      const f=$('.fb',d);f.className='fb '+(k===q.a?'ok':'bad');f.textContent=k===q.a?'✓ Správně! (Правильно)':'✗ Zkus to znovu. (Спробуй ще)';
+      $('.why',d).innerHTML=(k===q.a&&q.why)?BI(q.why,q.whyuk):''};$('.opts',d).appendChild(b)});
+    root.appendChild(d)});
+}
+/* numeric inputs: {cz,uk,f:[[label,answer]]} */
+function Nums(id,list){
+  const root=document.getElementById(id);
+  list.forEach(q=>{
+    const d=document.createElement('div');d.className='task';
+    d.innerHTML=BI(q.cz,q.uk)+'<div class="ctl">'+q.f.map(([l])=>`<label class="m">${l} <input class="n" inputmode="text" autocomplete="off"></label>`).join('')+'</div><button type="button" class="b">Zkontrolovat · Перевірити</button><div class="teacher">Відповіді: <span class="m">'+q.f.map(([l,a])=>l+' '+fmtF(a)).join('; ')+'</span></div>';
+    d.querySelectorAll('input.n').forEach(inp=>{const pv=document.createElement('span');pv.className='pv m';inp.after(pv);inp.addEventListener('input',()=>{const m=inp.value.trim().match(/^([-−]?)(\d+(?:[.,]\d+)?)\/(\d+)$/);pv.innerHTML=m?'= '+(m[1]?'−':'')+frac(m[2],m[3]):''})});
+    $('button',d).onclick=()=>d.querySelectorAll('input').forEach((inp,i)=>{const v=inp.value.trim().replace(/−/g,'-').replace(',','.');const m=v.match(/^(-?\d+(?:\.\d+)?)(?:\/(\d+))?$/);const num=m?+m[1]/(m[2]?+m[2]:1):NaN;inp.classList.remove('ok','bad');inp.classList.add(Math.abs(num-q.f[i][1])<1e-6?'ok':'bad')});
+    root.appendChild(d)});
+}
+/* two-part textbook task: domain + curve, graph shown after both are right */
+function DomTask(id,t){
+  const root=document.getElementById(id),d=document.createElement('div');d.className='task';
+  d.innerHTML=`<div class="hd">${t.no} <span class="src">${t.src}</span></div><p class="m">${t.expr}</p><div class="parts"></div><button type="button" class="b hb">Nápověda · Підказка</button><div class="hint"></div><div class="gbox"></div><div class="teacher">${t.teacher}</div>`;
+  const done=[false,false];
+  [['Urči D(f):','Визнач область визначення:',t.D,t.Da],['Jaká křivka tvoří graf?','Яка лінія утворює графік?',t.C,t.Ca]].forEach(([cz,uk,opts,a],p)=>{
+    const w=document.createElement('div');w.innerHTML=BI(cz,uk)+'<div class="opts"></div>';
+    opts.forEach((o,k)=>{const b=document.createElement('button');b.type='button';b.innerHTML=o;b.onclick=()=>{w.querySelectorAll('.opts button').forEach(x=>x.classList.remove('ok','bad'));b.classList.add(k===a?'ok':'bad');done[p]=k===a;
+      if(done[0]&&done[1]&&!$('.gbox',d).innerHTML){const box=$('.gbox',d);box.innerHTML=BI('Výborně! Tady je graf:','Чудово! Ось графік:')+(t.after?BI(t.after[0],t.after[1]):'');t.draw(Graph(box,{view:t.view}))}};$('.opts',w).appendChild(b)});
+    $('.parts',d).appendChild(w)});
+  let h=0;$('.hb',d).onclick=()=>{if(h<t.hints.length){$('.hint',d).insertAdjacentHTML('beforeend',BI(...t.hints[h]));h++}if(h>=t.hints.length)$('.hb',d).disabled=true};
+  root.appendChild(d);
+}
+const CURVES=['dvě různoběžné polopřímky se společným počátečním bodem','přímka','přímka bez jednoho bodu','polopřímka bez jednoho vnitřního bodu','polopřímka bez počátečního a jednoho vnitřního bodu'];
+/* student plots the broken line by clicking the grid */
+function Plot(id,t){
+  const root=document.getElementById(id),d=document.createElement('div');d.className='task';
+  d.innerHTML=`<div class="hd">${t.no} <span class="src">${t.src}</span></div><p class="m">${t.expr}</p><div class="gbox"></div><div class="pts fb"></div><button type="button" class="b chk">Zkontrolovat · Перевірити</button><button type="button" class="b clr">Smazat · Стерти</button><button type="button" class="b hb">Nápověda · Підказка</button><div class="fb res" aria-live="polite"></div><div class="hint"></div><div class="teacher">${t.teacher}</div>`;
+  root.appendChild(d);if(!t.hints.length)$('.hb',d).remove();
+  const g=Graph($('.gbox',d),{view:t.view});g.svg.style.cursor='crosshair';let pts=[],show=false;
+  const draw=()=>{g.clear();if(show)g.curve(t.f,'c1',t.dom);const s=[...pts].sort((a,b)=>a[0]-b[0]);if(!t.curve)for(let i=1;i<s.length;i++)g.seg(...s[i-1],...s[i],'c2');pts.forEach(p=>g.dot(...p,'p2'));$('.pts',d).textContent=pts.length?'Body (точки): '+s.map(p=>`[${fmt(p[0])}; ${fmt(p[1])}]`).join(', '):'Klikni do mřížky. · Клікай по сітці (крок 0,5). Повторний клік прибирає точку.'};
+  g.svg.addEventListener('click',e=>{const q=g.svg.createSVGPoint();q.x=e.clientX;q.y=e.clientY;const r=q.matrixTransform(g.svg.getScreenCTM().inverse());
+    const x=Math.round((r.x/g.u+g.x0)*2)/2,y=Math.round((g.y1-r.y/g.u)*2)/2,i=pts.findIndex(p=>p[0]===x&&p[1]===y);i<0?pts.push([x,y]):pts.splice(i,1);show=false;$('.res',d).textContent='';draw()});
+  $('.clr',d).onclick=()=>{pts=[];show=false;$('.res',d).textContent='';draw()};
+  $('.chk',d).onclick=()=>{const r=$('.res',d);r.className='fb res bad';const v=plotVerdict(t,pts);
+    if(v===0){r.className='fb res ok';r.textContent='✓ Správně! Modře je celý graf. (Правильно! Синім показано весь графік.)';show=true;draw()}
+    else r.textContent=[null,'✗ Některý bod neleží na grafu. (Якась точка не лежить на графіку.)','✗ Chybí zlomový nebo krajní bod. (Бракує точки зламу або крайньої точки.)',(t.curve?'✗ Přidej další body na obou stranách. (Додай точки з обох боків від вершини.)':'✗ Přidej bod na každé krajní polopřímce. (Додай по точці ліворуч і праворуч від крайніх точок зламу.)')][v]};
+  let h=0;if(t.hints.length)$('.hb',d).onclick=()=>{if(h<t.hints.length){$('.hint',d).insertAdjacentHTML('beforeend',BI(...t.hints[h]));h++}if(h>=t.hints.length)$('.hb',d).disabled=true};
+  draw();
+}
+function plotVerdict(t,pts){
+  const inD=x=>!t.dom||(x>=t.dom[0]&&x<=t.dom[1]);
+  if(!pts.length||pts.some(([x,y])=>!inD(x)||Math.abs(t.f(x)-y)>1e-9))return 1;
+  const need=t.dom?[...t.bp,...t.dom]:t.bp;
+  if(need.some(b=>!pts.some(p=>p[0]===b)))return 2;
+  const sd=t.side||1;if(!t.dom&&(pts.filter(p=>p[0]<Math.min(...t.bp)).length<sd||pts.filter(p=>p[0]>Math.max(...t.bp)).length<sd))return 3;
+  return 0;
+}
+/* generic interactive widget: controls + graph + text output */
+function Widget(id,o){
+  const root=document.getElementById(id),c=document.createElement('div');c.className='ctl';root.appendChild(c);
+  const v={};
+  o.ctl.forEach(k=>{const l=document.createElement('label');
+    if(k.opts){const w=document.createElement('div');w.className='seg';w.innerHTML=`<span>${k.label}</span>`+k.opts.map((t,i)=>`<button type="button" class="m" aria-pressed="${!i}">${t}</button>`).join('');v[k.k]=0;const bs=[...w.querySelectorAll('button')];bs.forEach((b,i)=>b.onclick=()=>{v[k.k]=i;bs.forEach(x=>x.setAttribute('aria-pressed',x===b));run()});c.appendChild(w);return}
+    else{l.innerHTML=`${k.label} <input type="range" min="${k.min}" max="${k.max}" step="${k.step}" value="${k.val}"> <b></b>`;const i=$('input',l),b=$('b',l);v[k.k]=k.val;b.innerHTML=(k.show||fmt)(k.val);i.oninput=()=>{v[k.k]=+i.value;b.innerHTML=(k.show||fmt)(v[k.k]);run()}}
+    c.appendChild(l)});
+  const g=Graph(root,{view:o.view}),out=document.createElement('div');out.className='out';root.appendChild(out);
+  const run=()=>{g.clear();out.innerHTML=o.draw(g,v)};run();
+}
+
+/* arrow translations for headings and answer options */
+const OPT={'jen x = 2':'лише x = 2','sudá':'парна','lichá':'непарна','ani sudá, ani lichá':'ні парна, ні непарна','rostoucí':'зростаюча','klesající':'спадна','doleva':'ліворуч','doprava':'праворуч','nahoru':'вгору','dolů':'вниз','osy x':'осі x','osy y':'осі y','přímky y = x':'прямої y = x','najdeme nulové body':'знайдемо нульові точки','umocníme na druhou':'піднесемо до квадрата','nakreslíme tabulku hodnot pro x = 0':'складемо таблицю значень для x = 0','parabola':'парабола','hyperbola':'гіпербола',
+'dvě různoběžné polopřímky se společným počátečním bodem':'два непаралельні промені зі спільним початком','přímka':'пряма','přímka bez jednoho bodu':'пряма без однієї точки','polopřímka bez jednoho vnitřního bodu':'промінь без однієї внутрішньої точки','polopřímka bez počátečního a jednoho vnitřního bodu':'промінь без початкової та однієї внутрішньої точки'};
+function optTr(){document.querySelectorAll('.opts').forEach(box=>{const l=[...box.querySelectorAll('button')].map(b=>b.textContent).filter(t=>OPT[t]);if(l.length)box.insertAdjacentHTML('afterend',`<details class="tr"><summary>Переклад варіантів</summary><div>${l.map(t=>`<span lang="cs">${t}</span> — ${OPT[t]}`).join('<br>')}</div></details>`)})}
+function headTr(map){document.querySelectorAll('main h2,main h3,header h1,th').forEach(h=>{const c=h.cloneNode(true);c.querySelectorAll('.src').forEach(x=>x.remove());const k=c.textContent.trim();if(map[k])h.insertAdjacentHTML(h.tagName==='TH'?'beforeend':'afterend',`<details class="tr"><summary>Переклад</summary><div>${map[k]}</div></details>`)})}
+document.querySelectorAll('.steps').forEach(box=>{const st=[...box.querySelectorAll(':scope>.step')],b=document.createElement('button');b.type='button';b.className='b';b.textContent='Další krok · Наступний крок ▸';let i=0;b.onclick=()=>{st[i++].classList.add('on');if(i>=st.length)b.remove()};box.appendChild(b)});
+$('#tm').onclick=e=>{const on=document.body.classList.toggle('tm');e.target.setAttribute('aria-pressed',on)};
+$('#alltr').onclick=e=>{const on=e.target.dataset.on!=='1';e.target.dataset.on=on?'1':'0';document.querySelectorAll('details.tr').forEach(d=>d.open=on);e.target.textContent=on?'Сховати переклади':'Відкрити всі переклади'};
+document.querySelectorAll('[data-timer]').forEach(el=>{const total=el.dataset.timer*60;let left=total,h=null;el.innerHTML='<span class="timer"></span> <button type="button" class="b">Start / Stop</button><button type="button" class="b">Reset</button>';const s=$('span',el),[a,r]=el.querySelectorAll('button');const p=()=>s.textContent='⏱ '+Math.floor(left/60)+':'+String(left%60).padStart(2,'0');a.onclick=()=>{if(h){clearInterval(h);h=null}else h=setInterval(()=>{if(left>0)left--;p()},1000)};r.onclick=()=>{clearInterval(h);h=null;left=total;p()};p()});
+
+const PI=Math.PI,A=Math.abs,T=(cz,uk)=>[cz,uk===undefined?cz:uk];
+const sg=v=>v<0?'+ '+fmtF(-v):'− '+fmtF(v);          /* "x − p" with the right sign */
+const sx=(p)=>p===0?'x':'x '+sg(p);
+const val=(f,x)=>{const y=f(x);return isFinite(y)&&A(y)<=200?y:NaN};
+function crossings(f,h,x0,x1){const N=3000,r=[];let px=x0,py=val(f,x0)-h;for(let i=1;i<=N;i++){const x=x0+(x1-x0)*i/N,y=val(f,x)-h;if(isFinite(py)&&isFinite(y)){if(y===0&&py!==0)r.push(x);else if(py*y<0&&A(y-py)<20)r.push(px-py*(x-px)/(y-py))}px=x;py=y}return r.filter((x,i)=>!i||x-r[i-1]>.02)}
+const ROWS=[['Definiční obor','Область визначення','D'],['Obor hodnot','Область значень','H'],['Monotonie','Монотонність','mono'],['Sudá / lichá','Парність','par'],['Prostá?','Взаємно однозначна?','inj'],['Periodická?','Періодична?','per'],['Inverzní funkce','Обернена функція','inv']];
+const TABS=[['D(f), H(f)','D'],['Rostoucí / klesající','mono'],['Sudá / lichá','par'],['Prostá','inj'],['Periodická','per'],['Inverzní','inv']];
+function Lab(id,fams){
+  const root=document.getElementById(id),st={fi:0,par:{},tab:0,x1:-2,x2:1,x:1.5,h:1,p:1};
+  root.innerHTML='<div class="seg fams"></div><div class="ctl pars"></div><div class="seg tabs"></div><div class="ctl demo"></div><div class="gb"></div><div class="out"></div><details class="tr sumd"><summary>Shrnutí vlastností (резюме властивостей)</summary><div class="sumb"></div></details>';
+  const q=s=>$(s,root);let g=null,F=null;
+  const famBox=q('.fams'),parBox=q('.pars'),tabBox=q('.tabs'),demo=q('.demo'),gb=q('.gb'),out=q('.out');
+  fams.forEach((f,i)=>{const b=document.createElement('button');b.type='button';b.className='m';b.innerHTML=f.n;b.onclick=()=>{st.fi=i;setFam()};famBox.appendChild(b)});
+  TABS.forEach(([t],i)=>{const b=document.createElement('button');b.type='button';b.textContent=t;b.onclick=()=>{st.tab=i;setTab()};tabBox.appendChild(b)});
+  function setFam(){F=fams[st.fi];[...famBox.children].forEach((b,i)=>b.setAttribute('aria-pressed',i===st.fi));
+    parBox.innerHTML='';(F.ps||[]).forEach(p=>{st.par[p.k]=p.val;const l=document.createElement('label');l.innerHTML=`${p.label} <input type="range" min="${p.min}" max="${p.max}" step="${p.step}" value="${p.val}"> <b>${fmtF(p.val)}</b>`;const i=$('input',l);i.oninput=()=>{st.par[p.k]=+i.value;$('b',l).textContent=fmtF(+i.value);draw()};parBox.appendChild(l)});
+    gb.innerHTML='';g=Graph(gb,{view:F.view});setTab()}
+  function setTab(){[...tabBox.children].forEach((b,i)=>b.setAttribute('aria-pressed',i===st.tab));demo.innerHTML='';
+    const [x0,x1,y0,y1]=F.view,sl=(k,label,min,max,step,show)=>{const l=document.createElement('label');l.innerHTML=`${label} <input type="range" min="${min}" max="${max}" step="${step}" value="${st[k]}"> <b></b>`;const i=$('input',l),b=$('b',l);b.innerHTML=(show||fmtF)(st[k]);i.oninput=()=>{st[k]=+i.value;b.innerHTML=(show||fmtF)(st[k]);draw()};demo.appendChild(l)};
+    const m=Math.floor(x1)-1;
+    if(st.tab===1){st.x1=Math.max(x0+1,-2);st.x2=Math.min(x1-1,1);sl('x1','x₁ =',x0+.5,x1-.5,.5);sl('x2','x₂ =',x0+.5,x1-.5,.5)}
+    if(st.tab===2){st.x=Math.min(1.5,m);sl('x','x =',.5,m,.5)}
+    if(st.tab===3){st.h=Math.min(1,y1-1);sl('h','přímka y = ',y0+.5,y1-.5,.5)}
+    if(st.tab===4){const ps=F.pstep||.5,pm=F.pmax||4;st.p=ps;sl('p','posun p =',0,pm,ps,F.pshow)}
+    draw()}
+  function draw(){const [x0,x1,y0,y1]=F.view,info=F.make(st.par),f=info.f;g.clear();
+    if(st.tab===5)g.curve(x=>x,'c0');
+    g.curve(f,'c1');let msg=['',''];
+    const dot=(x,c)=>{const y=val(f,x);if(isFinite(y))g.dot(x,y,c)};
+    if(st.tab===0){const N=1500,xs=[],ys=[];let run=null;
+      for(let i=0;i<=N;i++){const x=x0+(x1-x0)*i/N,y=val(f,x);if(isFinite(y)){if(run===null)run=x;ys.push(y)}else if(run!==null){g.seg(run,0,x-(x1-x0)/N,0,'bar');run=null}}
+      if(run!==null)g.seg(run,0,x1,0,'bar');
+      const bins=Math.round((y1-y0)/.1),fl=new Array(bins+1).fill(false);let py=NaN;
+      for(let i=0;i<=N;i++){const x=x0+(x1-x0)*i/N,y=val(f,x);if(isFinite(y)){const lo=py!==py||A(y-py)>4?y:Math.min(y,py),hi=py!==py||A(y-py)>4?y:Math.max(y,py);for(let b=Math.floor((lo-y0)/.1);b<=Math.floor((hi-y0)/.1);b++)if(b>=0&&b<=bins)fl[b]=true}py=y}
+      let s=null;fl.forEach((v,b)=>{if(v&&s===null)s=b;if((!v||b===bins)&&s!==null){g.seg(0,y0+s*.1,0,y0+(v?b:b-1)*.1+.1,'bar2');s=null}});
+      (info.dh||[]).forEach(x=>g.dot(x,0,'hole'));(info.rh||[]).forEach(y=>g.dot(0,y,'hole'));(info.dc||[]).forEach(x=>g.dot(x,0,'p1'));(info.rc||[]).forEach(y=>g.dot(0,y,'p1'));
+      msg=T('Zeleně: definiční obor (na ose <i>x</i>). Oranžově: obor hodnot (na ose <i>y</i>). Prázdný kroužek = bod nepatří, plný = patří. Vidíme jen okno grafu, přesný zápis je v shrnutí.','Зеленим — область визначення (на осі x), оранжевим — область значень (на осі y). Порожнє коло — точка не належить, заповнене — належить. Видно лише вікно графіка; точний запис у резюме.')}
+    if(st.tab===1){const a=Math.min(st.x1,st.x2),b=Math.max(st.x1,st.x2),ya=val(f,a),yb=val(f,b);
+      g.seg(a,0,a,isFinite(ya)?ya:0,'c0');g.seg(b,0,b,isFinite(yb)?yb:0,'c0');dot(a,'p1');dot(b,'p2');
+      if(a===b)msg=T('Zvol dvě různé hodnoty <i>x</i>.','Вибери два різні x.');
+      else if(!isFinite(ya)||!isFinite(yb))msg=T('Jedno z čísel není v definičním oboru.','Одне з чисел поза областю визначення.');
+      else{const r=yb-ya>1e-9?['f(x₁) &lt; f(x₂): zde roste.','f(x₁) < f(x₂): тут функція зростає.']:ya-yb>1e-9?['f(x₁) &gt; f(x₂): zde klesá.','f(x₁) > f(x₂): тут функція спадає.']:['f(x₁) = f(x₂): ani rostoucí, ani klesající.','f(x₁) = f(x₂): ні зростання, ні спадання.'];
+        msg=T(`<span class="m">x₁ = ${fmtF(a)}, x₂ = ${fmtF(b)}</span>, <span class="m">f(x₁) = ${fmtF(ya)}, f(x₂) = ${fmtF(yb)}</span>: ${r[0]}`+(info.dh&&info.dh.length&&info.dh.some(d=>a<d&&b>d)?' Pozor: body leží na různých větvích, na celém <span class="m">D(f)</span> monotonie neplatí.':''),`${fmtF(a)} та ${fmtF(b)}: ${r[1]}`+(info.dh&&info.dh.length&&info.dh.some(d=>a<d&&b>d)?' Увага: точки на різних гілках — на всій D(f) монотонності немає.':''))}}
+    if(st.tab===2){const x=st.x,yp=val(f,x),ym=val(f,-x);g.seg(x,0,x,isFinite(yp)?yp:0,'c0');g.seg(-x,0,-x,isFinite(ym)?ym:0,'c0');dot(x,'p1');dot(-x,'p2');
+      if(!isFinite(yp))msg=T('Číslo není v definičním oboru.','Число поза областю визначення.');
+      else if(!isFinite(ym))msg=T(`<span class="m">x = ${fmtF(x)} ∈ D(f)</span>, ale <span class="m">−x ∉ D(f)</span>: definiční obor není souměrný, funkce není ani sudá, ani lichá.`,'x належить D(f), а −x — ні: область визначення не симетрична, тому функція ні парна, ні непарна.');
+      else{const e=A(yp-ym)<1e-9,o=A(yp+ym)<1e-9;msg=T(`<span class="m">f(${fmtF(x)}) = ${fmtF(yp)}</span>, <span class="m">f(${fmtF(-x)}) = ${fmtF(ym)}</span>: ${e&&o?'obě rovnosti platí (f = 0).':e?'<span class="m">f(−x) = f(x)</span> (sudá, osa <i>y</i>).':o?'<span class="m">f(−x) = −f(x)</span> (lichá, počátek).':'žádný vztah pro toto <i>x</i>.'}`+' Jeden bod nestačí: musí platit pro všechna <i>x</i>.',`${e&&o?'Обидві рівності виконуються.':e?'f(−x) = f(x): як у парної функції.':o?'f(−x) = −f(x): як у непарної.':'Для цього x жодного зв’язку немає.'} Одна точка нічого не доводить: треба для всіх x.`)}}
+    if(st.tab===3){const h=st.h;g.seg(x0,h,x1,h,'c2');const c=crossings(f,h,x0,x1);c.forEach(x=>g.dot(x,h,'p2'));
+      msg=T(`Přímka <span class="m">y = ${fmtF(h)}</span> protíná graf v <b>${c.length}</b> bodech. ${c.length>1?'Dvě různá <i>x</i> mají stejné <i>y</i>: funkce <b>není prostá</b>.':'Zatím nic nevyvrací; zkus jinou výšku (funkce je prostá, jen když <b>každá</b> vodorovná přímka protne graf nejvýše jednou).'}`,`Перетинів: ${c.length}. ${c.length>1?'Два різні x мають однакове y: функція не взаємно однозначна.':'Поки суперечності немає; спробуй іншу висоту (взаємно однозначна — коли кожна горизонталь перетинає графік не більше одного разу).'}`)}
+    if(st.tab===4){const p=st.p;g.curve(x=>f(x+p),'c2');let n=0,ok=true;for(let i=0;i<300;i++){const x=x0+(x1-x0-p)*i/299,a=val(f,x),b=val(f,x+p);if(isFinite(a)!==isFinite(b)){ok=false;break}if(isFinite(a)){n++;if(A(a-b)>1e-6){ok=false;break}}}
+      const per=p>0&&ok&&n>30;msg=T(per?`Posunutý graf (červeně) splývá s původním: <span class="m">p = ${(F.pshow||fmtF)(p)}</span> je perioda.`:`Grafy se překrývají jen částečně nebo vůbec: <span class="m">p = ${(F.pshow||fmtF)(p)}</span> není perioda.`,per?'Зсунутий графік (червоний) збігається з початковим: p — період.':'Графіки не збігаються: p не є періодом.')}
+    if(st.tab===5){const pts=[];for(let i=0;i<=2400;i++){const x=x0+(x1-x0)*i/2400,y=val(f,x);pts.push(isFinite(y)?[y,x]:null)}g.poly(pts,'c2');
+      msg=info.injective?T('Funkce je prostá: zrcadlový obraz podle <span class="m">y = x</span> (červeně) je graf funkce <span class="m">f⁻¹</span>.','Функція взаємно однозначна: дзеркальне відображення відносно y = x (червоне) є графіком f⁻¹.'):T('Zrcadlový obraz (červeně) není graf funkce (některá svislá přímka ho protne víckrát). Inverzní funkce existuje jen po zúžení definičního oboru.','Дзеркальне відображення (червоне) не є графіком функції. Обернена існує лише після звуження області визначення.')}
+    out.innerHTML=BI(msg[0],msg[1]);
+    const key=TABS[st.tab][1];
+    q('.sumb').innerHTML='<div class="tw"><table class="sum">'+ROWS.map(([cz,,k])=>`<tr class="${(k===key||(key==='D'&&k==='H'))?'hot':''}"><td>${cz}</td><td class="m">${(info[k]||['—'])[0]}</td></tr>`).join('')+'</table></div><details class="tr"><summary>Переклад українською</summary><div><table class="sum">'+ROWS.map(([,uk,k])=>`<tr><td>${uk}</td><td class="m">${(info[k]||['—','—'])[1]}</td></tr>`).join('')+'</table></div></details>'+(info.note?'':'');
+  }
+  setFam();
+}
+/* ---------- families ---------- */
+const NA=T('Pro tuto hodnotu parametru už nejde o danou funkci.','При цьому значенні параметра це вже не така функція.');
+const LIN={n:'Lineární <span class="m">ax + b</span>',view:[-6,6,-6,6],ps:[{k:'a',label:'a =',min:-3,max:3,step:.5,val:1},{k:'b',label:'b =',min:-3,max:3,step:.5,val:1}],
+make({a,b}){const f=x=>a*x+b;return {f,injective:a!==0,
+ D:T('ℝ'),H:a?T('ℝ'):T(`{${fmtF(b)}}`),
+ mono:a>0?T('rostoucí na ℝ','зростає на ℝ'):a<0?T('klesající na ℝ','спадає на ℝ'):T('konstantní: není rostoucí ani klesající','стала: не зростає й не спадає'),
+ par:a===0?T('sudá (f(−x) = f(x) = b)','парна'):b===0?T('lichá: f(−x) = −f(x)','непарна: f(−x) = −f(x)'):T('ani sudá, ani lichá','ні парна, ні непарна'),
+ inj:a?T('prostá','взаємно однозначна'):T('není prostá (všude stejná hodnota)','не взаємно однозначна (всюди одне значення)'),
+ per:a?T('není periodická','не періодична'):T('konstanta formálně splňuje definici s libovolným p','стала формально задовольняє означення з будь-яким p'),
+ inv:a?T(`<span class="m">f⁻¹: y = <span class="fr"><span>x ${b>=0?'−':'+'} ${fmtF(A(b))}</span><span>${fmtF(a)}</span></span></span>, D(f⁻¹) = ℝ`):T('neexistuje','не існує')}}};
+const QUA={n:'Kvadratická <span class="m">a(x − p)² + q</span>',view:[-6,6,-6,8],ps:[{k:'a',label:'a =',min:-3,max:3,step:.5,val:1},{k:'p',label:'p =',min:-3,max:3,step:1,val:1},{k:'q',label:'q =',min:-3,max:3,step:1,val:-2}],
+make({a,p,q}){const f=x=>a*(x-p)**2+q;if(!a)return {f,note:1,injective:false,D:NA,H:NA};const up=a>0,fp=fmtF(p),fq=fmtF(q);
+ return {f,injective:false,rc:[q],
+ D:T('ℝ'),H:up?T(`⟨${fq}, ∞)`,`від ${fq}, вершина належить`):T(`(−∞, ${fq}⟩`,`до ${fq}, вершина належить`),
+ mono:T(`${up?'klesající':'rostoucí'} na (−∞, ${fp}⟩, ${up?'rostoucí':'klesající'} na ⟨${fp}, ∞)`,`${up?'спадає':'зростає'} на (−∞; ${fp}⟩, ${up?'зростає':'спадає'} на ⟨${fp}; ∞)`),
+ par:p===0?T('sudá, osa souměrnosti je osa <i>y</i>','парна, вісь симетрії — вісь y'):T(`ani sudá, ani lichá (osa je <span class="m">x = ${fp}</span>)`,'ні парна, ні непарна'),
+ inj:T(`není prostá: <span class="m">f(${fmtF(p-1)}) = f(${fmtF(p+1)})</span>`,'не взаємно однозначна'),
+ per:T('není periodická','не періодична'),
+ inv:T(`na ℝ neexistuje; po zúžení na <span class="m">⟨${fp}, ∞)</span>: <span class="m">y = ${fp} + √<span class="fr"><span>x ${q>=0?'−':'+'} ${fmtF(A(q))}</span><span>${fmtF(a)}</span></span></span>`,'на ℝ не існує; після звуження на ⟨p; ∞) — існує')}}};
+const ABS={n:'Absolutní hodnota <span class="m">|x − p| + q</span>',view:[-6,6,-4,8],ps:[{k:'p',label:'p =',min:-3,max:3,step:1,val:1},{k:'q',label:'q =',min:-3,max:3,step:1,val:-1}],
+make({p,q}){const f=x=>A(x-p)+q,fp=fmtF(p),fq=fmtF(q);return {f,injective:false,rc:[q],
+ D:T('ℝ'),H:T(`⟨${fq}, ∞)`),mono:T(`klesající na (−∞, ${fp}⟩, rostoucí na ⟨${fp}, ∞)`,`спадає на (−∞; ${fp}⟩, зростає на ⟨${fp}; ∞)`),
+ par:p===0?T('sudá, graf souměrný podle osy <i>y</i>','парна'):T('ani sudá, ani lichá','ні парна, ні непарна'),
+ inj:T(`není prostá: <span class="m">f(${fmtF(p-1)}) = f(${fmtF(p+1)})</span>`,'не взаємно однозначна'),per:T('není periodická','не періодична'),
+ inv:T(`po zúžení na <span class="m">⟨${fp}, ∞)</span>: <span class="m">y = x ${p-q>=0?'+':'−'} ${fmtF(A(p-q))}</span>`,'після звуження на ⟨p; ∞)')}}};
+const LOM={n:'Lineární lomená <span class="m"><span class="fr"><span>k</span><span>x − p</span></span> + q</span>',view:[-6,6,-6,6],ps:[{k:'k',label:'k =',min:-3,max:3,step:.5,val:1},{k:'p',label:'p =',min:-3,max:3,step:1,val:1},{k:'q',label:'q =',min:-3,max:3,step:1,val:1}],
+make({k,p,q}){const f=x=>A(x-p)<1e-9?NaN:k/(x-p)+q;if(!k)return {f,note:1,injective:false,D:NA,H:NA};const fp=fmtF(p),fq=fmtF(q);
+ return {f,injective:true,dh:[p],rh:[q],
+ D:T(`ℝ − {${fp}}`),H:T(`ℝ − {${fq}}`),
+ mono:k>0?T(`klesající na (−∞, ${fp}) a na (${fp}, ∞), ale ne na celém D(f)`,`спадає на кожному з двох проміжків окремо, але не на всій D(f)`):T(`rostoucí na (−∞, ${fp}) a na (${fp}, ∞), ale ne na celém D(f)`,`зростає на кожному проміжку окремо, але не на всій D(f)`),
+ par:p===0&&q===0?T('lichá: <span class="m">f(−x) = −f(x)</span>','непарна'):T(`ani sudá, ani lichá (střed <span class="m">S[${fp}, ${fq}]</span>)`,'ні парна, ні непарна (центр симетрії — S)'),
+ inj:T('prostá','взаємно однозначна'),per:T('není periodická','не періодична'),
+ inv:T(`<span class="m">f⁻¹: y = ${fp==='0'?'':fp+' + '}<span class="fr"><span>${fmtF(k)}</span><span>x ${q>=0?'−':'+'} ${fmtF(A(q))}</span></span></span> (opět hyperbola)`,'теж гіпербола, асимптоти міняються місцями')}}};
+Lab('lab1',[LIN,QUA,ABS,LOM]);
+/* power functions */
+const PW=(n,f,o)=>({n,view:o.view||[-4,4,-4,4],ps:[],make:()=>({f,...o})});
+Lab('lab2',[
+PW('x²',x=>x*x,{injective:false,rc:[0],D:T('ℝ'),H:T('⟨0, ∞)'),mono:T('klesající na (−∞, 0⟩, rostoucí na ⟨0, ∞)','спадає на (−∞; 0⟩, зростає на ⟨0; ∞)'),par:T('sudá','парна'),inj:T('není prostá: f(−2) = f(2)','не взаємно однозначна'),per:T('ne','ні'),inv:T('po zúžení na ⟨0, ∞): <span class="m">y = √x</span>','після звуження на ⟨0; ∞): √x')}),
+PW('x³',x=>x**3,{injective:true,D:T('ℝ'),H:T('ℝ'),mono:T('rostoucí na ℝ','зростає на ℝ'),par:T('lichá','непарна'),inj:T('prostá','взаємно однозначна'),per:T('ne','ні'),inv:T('<span class="m">y = ∛x</span>')}),
+PW('x⁴',x=>x**4,{view:[-3,3,-2,6],injective:false,rc:[0],D:T('ℝ'),H:T('⟨0, ∞)'),mono:T('klesající na (−∞, 0⟩, rostoucí na ⟨0, ∞)','спадає / зростає'),par:T('sudá','парна'),inj:T('není prostá','не взаємно однозначна'),per:T('ne','ні'),inv:T('po zúžení na ⟨0, ∞): <span class="m">y = x^(1/4)</span>')}),
+PW('x⁵',x=>x**5,{view:[-3,3,-6,6],injective:true,D:T('ℝ'),H:T('ℝ'),mono:T('rostoucí na ℝ','зростає на ℝ'),par:T('lichá','непарна'),inj:T('prostá','взаємно однозначна'),per:T('ne','ні'),inv:T('<span class="m">y = x^(1/5)</span>')}),
+PW('x⁻¹',x=>x?1/x:NaN,{injective:true,dh:[0],rh:[0],D:T('ℝ − {0}'),H:T('ℝ − {0}'),mono:T('klesající na (−∞, 0) a na (0, ∞), ale ne na celém D(f)','спадає на кожному проміжку окремо'),par:T('lichá','непарна'),inj:T('prostá','взаємно однозначна'),per:T('ne','ні'),inv:T('<span class="m">f⁻¹ = f</span>: graf je souměrný podle <span class="m">y = x</span>','обернена збігається з f')}),
+PW('x⁻²',x=>x?1/(x*x):NaN,{injective:false,dh:[0],rh:[0],D:T('ℝ − {0}'),H:T('(0, ∞)'),mono:T('rostoucí na (−∞, 0), klesající na (0, ∞)','зростає на (−∞; 0), спадає на (0; ∞)'),par:T('sudá','парна'),inj:T('není prostá','не взаємно однозначна'),per:T('ne','ні'),inv:T('po zúžení na (0, ∞): <span class="m">y = x^(−1/2)</span>')}),
+PW('√x',x=>x<0?NaN:Math.sqrt(x),{injective:true,dc:[0],rc:[0],D:T('⟨0, ∞)'),H:T('⟨0, ∞)'),mono:T('rostoucí na ⟨0, ∞)','зростає'),par:T('ani sudá, ani lichá (D(f) není souměrný)','ні парна, ні непарна: D(f) не симетрична'),inj:T('prostá','взаємно однозначна'),per:T('ne','ні'),inv:T('<span class="m">y = x²</span>, <span class="m">x ≥ 0</span>')}),
+PW('∛x',x=>Math.cbrt(x),{injective:true,D:T('ℝ (v této sbírce)','ℝ (за угодою збірника)'),H:T('ℝ'),mono:T('rostoucí na ℝ','зростає на ℝ'),par:T('lichá','непарна'),inj:T('prostá','взаємно однозначна'),per:T('ne','ні'),inv:T('<span class="m">y = x³</span>')})]);
+/* trig */
+const piShow=v=>v===0?'0':fmtF(v/PI*4)==='4'?'π':fmtF(v/PI)+'π';
+const TG=(n,f,o)=>({n,view:[-7,7,-4,4],pstep:PI/4,pmax:2*PI,pshow:v=>v===0?'0':v%PI<1e-9?(Math.round(v/PI)===1?'π':Math.round(v/PI)+'π'):fmtF(v/PI)+'π',ps:[],make:()=>({f,...o})});
+const asy=(s)=>{const r=[];for(let k=-3;k<=3;k++){const x=s+k*PI;if(x>-7&&x<7)r.push(x)}return r};
+Lab('lab3',[
+TG('sin x',Math.sin,{injective:false,rc:[1,-1],D:T('ℝ'),H:T('⟨−1, 1⟩'),mono:T('rostoucí na ⟨−½π + 2kπ, ½π + 2kπ⟩, klesající na ⟨½π + 2kπ, 3⁄2π + 2kπ⟩','зростає на ⟨−π/2 + 2kπ; π/2 + 2kπ⟩, спадає на ⟨π/2 + 2kπ; 3π/2 + 2kπ⟩'),par:T('lichá: <span class="m">sin(−x) = −sin x</span>','непарна'),inj:T('není prostá (periodická)','не взаємно однозначна'),per:T('perioda <span class="m">2π</span>','період 2π'),inv:T('po zúžení na ⟨−½π, ½π⟩ existuje','після звуження на ⟨−π/2; π/2⟩ існує')}),
+TG('cos x',Math.cos,{injective:false,rc:[1,-1],D:T('ℝ'),H:T('⟨−1, 1⟩'),mono:T('klesající na ⟨2kπ, (2k+1)π⟩, rostoucí na ⟨(2k−1)π, 2kπ⟩','спадає на ⟨2kπ; (2k+1)π⟩, зростає на ⟨(2k−1)π; 2kπ⟩'),par:T('sudá: <span class="m">cos(−x) = cos x</span>','парна'),inj:T('není prostá','не взаємно однозначна'),per:T('perioda <span class="m">2π</span>','період 2π'),inv:T('po zúžení na ⟨0, π⟩ existuje','після звуження на ⟨0; π⟩ існує')}),
+TG('tg x',Math.tan,{injective:false,dh:asy(PI/2),D:T('ℝ − {½π + kπ}','ℝ без точок π/2 + kπ'),H:T('ℝ'),mono:T('rostoucí na každém intervalu <span class="m">(−½π + kπ, ½π + kπ)</span>','зростає на кожному такому проміжку окремо'),par:T('lichá','непарна'),inj:T('není prostá (periodická)','не взаємно однозначна'),per:T('perioda <span class="m">π</span>','період π'),inv:T('po zúžení na <span class="m">(−½π, ½π)</span> existuje','після звуження існує')}),
+TG('cotg x',x=>Math.cos(x)/Math.sin(x),{injective:false,dh:asy(0),D:T('ℝ − {kπ}','ℝ без точок kπ'),H:T('ℝ'),mono:T('klesající na každém intervalu <span class="m">(kπ, (k+1)π)</span>','спадає на кожному проміжку окремо'),par:T('lichá','непарна'),inj:T('není prostá','не взаємно однозначна'),per:T('perioda <span class="m">π</span>','період π'),inv:T('po zúžení na <span class="m">(0, π)</span> existuje','після звуження існує')})]);
+/* exponential and logarithm */
+const EX=(a,txt)=>({n:`${txt}`,view:[-4,5,-3,6],ps:[],make:()=>({f:x=>Math.pow(a,x),injective:true,rh:[0],D:T('ℝ'),H:T('(0, ∞)'),
+ mono:a>1?T('rostoucí na ℝ (<span class="m">a &gt; 1</span>)','зростає на ℝ (a > 1)'):T('klesající na ℝ (<span class="m">0 &lt; a &lt; 1</span>)','спадає на ℝ (0 < a < 1)'),par:T('ani sudá, ani lichá','ні парна, ні непарна'),inj:T('prostá','взаємно однозначна'),per:T('ne','ні'),inv:T(`<span class="m">y = log<sub>${fmtF(a)}</sub> x</span>`)})});
+const LG=(a,txt)=>({n:txt,view:[-3,6,-4,5],ps:[],make:()=>({f:x=>x>0?Math.log(x)/Math.log(a):NaN,injective:true,dh:[0],D:T('(0, ∞)'),H:T('ℝ'),
+ mono:a>1?T('rostoucí (<span class="m">a &gt; 1</span>)','зростає (a > 1)'):T('klesající (<span class="m">0 &lt; a &lt; 1</span>)','спадає (0 < a < 1)'),par:T('ani sudá, ani lichá (D(f) není souměrný)','ні парна, ні непарна'),inj:T('prostá','взаємно однозначна'),per:T('ne','ні'),inv:T(`<span class="m">y = ${fmtF(a)}<sup>x</sup></span>`)})});
+Lab('lab4',[EX(2,'2ˣ'),EX(3,'3ˣ'),EX(.5,'(½)ˣ'),EX(1/3,'(⅓)ˣ'),LG(2,'log₂ x'),LG(3,'log₃ x'),LG(.5,'log<sub>½</sub> x'),LG(1/3,'log<sub>⅓</sub> x')]);
+Quiz('q0',[
+{cz:'Funkce <span class="m">y = x²</span> <b>není</b> prostá, protože',uk:'Чому x² не взаємно однозначна?',o:['f(−1) = f(1)','je sudá, tedy rostoucí','D(f) = ℝ'],a:0},
+{cz:'Funkce je lichá. Její graf je souměrný podle',uk:'Непарна функція має графік, симетричний відносно…',o:['počátku','osy y','osy x'],a:0},
+{cz:'Funkce je periodická s periodou <span class="m">p</span>. Platí',uk:'Що виконується?',o:['f(x + p) = f(x)','f(x + p) = f(x) + p','f(px) = f(x)'],a:0}]);
+Quiz('q5',[
+{cz:'<span class="m">D(f) = (0, ∞)</span>, <span class="m">H(f) = ℝ</span>, funkce je prostá a rostoucí (základ 3).',uk:'Яка це функція?',o:['log₃ x','3ˣ','√x','x³'],a:0},
+{cz:'<span class="m">H(f) = (0, ∞)</span>, <span class="m">D(f) = ℝ</span>, ani sudá, ani lichá.',uk:'Яка це функція?',o:['2ˣ','x²','|x|','cos x'],a:0},
+{cz:'<span class="m">D(f) = ℝ − {0}</span>, lichá, prostá.',uk:'Яка це функція?',o:['<span class="fr"><span>1</span><span>x</span></span>','<span class="fr"><span>1</span><span>x²</span></span>','|x|','√x'],a:0},
+{cz:'Sudá, periodická s periodou <span class="m">2π</span>.',uk:'Яка це функція?',o:['cos x','sin x','tg x','x⁴'],a:0},
+{cz:'Ani sudá, ani lichá, <span class="m">D(f) = ⟨0, ∞)</span>.',uk:'Яка це функція?',o:['√x','x²','|x|','x⁻¹'],a:0,why:'Pro <span class="m">x = 1</span> je <span class="m">1 ∈ D(f)</span>, ale <span class="m">−1 ∉ D(f)</span>.',whyuk:'D(f) не симетрична відносно нуля.'}]);
+Quiz('q6',[
+{cz:'Úloha 3: Pro která <span class="m">p</span> je <span class="m">f: y = ( <span class="fr"><span>1 − p²</span><span>2 + p</span></span> )ˣ</span> rostoucí?',uk:'Основа має бути більшою за 1.',o:['p &lt; −2','p ∈ (−2, 1)','p &gt; 1'],a:0,why:'<span class="m"><span class="fr"><span>1 − p²</span><span>2 + p</span></span> &gt; 1</span> ⇒ <span class="m"><span class="fr"><span>−p² − p − 1</span><span>2 + p</span></span> &gt; 0</span>. Čitatel je pro každé <span class="m">p</span> záporný, tedy <span class="m">2 + p &lt; 0</span>.',whyuk:'Чисельник −p² − p − 1 завжди від’ємний (D < 0), тому потрібно 2 + p < 0.'},
+{cz:'Úloha 4: Pro která <span class="m">p</span> je <span class="m">f: y = ( <span class="fr"><span>2p²</span><span>p² + 1</span></span> )ˣ</span> klesající?',uk:'Основа між 0 та 1.',o:['p ∈ (−1, 0) ∪ (0, 1)','p ∈ (−1, 1)','p &gt; 1'],a:0,why:'<span class="m">0 &lt; <span class="fr"><span>2p²</span><span>p² + 1</span></span> &lt; 1</span>: z levé části <span class="m">p ≠ 0</span>, z pravé <span class="m">p² &lt; 1</span>.',whyuk:'Ліва нерівність дає p ≠ 0, права — p² < 1.'}]);
+Quiz('q6b',[
+{cz:'Úloha 5: <span class="m">f: y = <span class="fr"><span>1</span><span>√(2ˣ − 1)</span></span></span>. <span class="m">D(f)</span> =',uk:'Підкореневий вираз має бути додатним (він ще й у знаменнику).',o:['(0, ∞)','⟨0, ∞)','ℝ − {0}'],a:0},
+{cz:'Úloha 8: <span class="m">f: y = <span class="fr"><span>1</span><span>4ˣ − 1</span></span></span>. <span class="m">D(f)</span> =',uk:'Знаменник ≠ 0.',o:['ℝ − {0}','ℝ','(0, ∞)'],a:0},
+{cz:'Úloha 11 (2.5): <span class="m">f: y = √(tg x)</span>. <span class="m">D(f)</span> =',uk:'tg x ≥ 0 та tg x визначений.',o:['⋃ ⟨kπ, ½π + kπ)','⋃ (kπ, ½π + kπ)','ℝ − {½π + kπ}'],a:0},
+{cz:'Úloha 13 (2.5): <span class="m">f: y = <span class="fr"><span>1</span><span>sin x</span></span></span>. <span class="m">D(f)</span> =',uk:'sin x ≠ 0.',o:['ℝ − {kπ}','ℝ − {½π + kπ}','ℝ'],a:0}]);
+Quiz('q7',[
+{cz:'Funkce <span class="m">y = x⁻²</span> je',uk:'Парність:',o:['sudá','lichá','ani sudá, ani lichá'],a:0},
+{cz:'Funkce <span class="m">y = log₂ x</span> je',uk:'Парність:',o:['ani sudá, ani lichá','sudá','lichá'],a:0},
+{cz:'Která funkce je prostá?',uk:'Яка функція взаємно однозначна?',o:['x³','x⁴','cos x','|x|'],a:0},
+{cz:'Na kterém intervalu klesá <span class="m">y = (x + 1)² − 3</span>?',uk:'Де функція спадає?',o:['(−∞, −1⟩','⟨−1, ∞)','(−∞, 3⟩'],a:0},
+{cz:'Obor hodnot <span class="m">y = (½)ˣ + 2</span>?',uk:'Область значень:',o:['(2, ∞)','(0, ∞)','⟨2, ∞)'],a:0,why:'<span class="m">(½)ˣ &gt; 0</span>, tedy <span class="m">y &gt; 2</span>.',whyuk:'(1/2)^x > 0, отже y > 2.'}]);
+Nums('nh',[{cz:'Úloha 1 (2.6): graf funkce <span class="m">y = (a + 2)·3ˣ + b</span> prochází body <span class="m">[0, −5]</span> a <span class="m">[1, 1]</span>.',uk:'Завдання 1 (2.6): знайди a, b.',f:[['a =',1],['b =',-8]]}]);
+Quiz('qh',[
+{cz:'Úloha 6 (2.6): <span class="m">f: y = √( (⅓)ˣ − 9 )</span>. <span class="m">D(f)</span> =',uk:'(1/3)^x ≥ 9 = (1/3)^(−2); основа менша за 1.',o:['(−∞, −2⟩','⟨−2, ∞)','(−∞, 2⟩'],a:0},
+{cz:'Úloha 7 (2.6): <span class="m">f: y = <span class="fr"><span>1</span><span>4ˣ + 1</span></span></span>. <span class="m">D(f)</span> =',uk:'Знаменник завжди додатний.',o:['ℝ','ℝ − {0}','(0, ∞)'],a:0},
+{cz:'Funkce <span class="m">y = <span class="fr"><span>1</span><span>x³</span></span></span> je',uk:'Парність:',o:['lichá','sudá','ani sudá, ani lichá'],a:0},
+{cz:'Funkce <span class="m">y = |x| − 1</span> je klesající na',uk:'Монотонність:',o:['(−∞, 0⟩','⟨0, ∞)','ℝ'],a:0}]);
+optTr();headTr({'Lekce 5: Vlastnosti funkcí':'Урок 5: властивості функцій','0. Opakování: co znamenají vlastnosti':'Повторення: що означають властивості','1. Laboratoř: lineární, kvadratická, absolutní hodnota, lineární lomená':'Лабораторія: лінійна, квадратична, модуль, дробово-лінійна','2. Mocninné funkce':'Степеневі функції','3. Goniometrické funkce':'Тригонометричні функції','4. Exponenciální a logaritmická funkce':'Показникова та логарифмічна функції','5. Souhrnná tabulka a poznávání funkce':'Зведена таблиця та впізнавання функції','Poznej funkci':'Впізнай функцію','6. Řešíme spolu':'Розв’язуємо разом','Úlohy 3 a 4 (2.6)':'Завдання 3 та 4 (2.6)','7. Samostatná práce':'Самостійна робота'});
+
+/* ===== whiteboard + drawing over the lesson ===== */
+(()=>{
+const el=(tag,cls,html)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(html!=null)e.innerHTML=html;return e};
+const board=el('div','board',`<div class="stage"><div class="pages"></div><canvas class="ink"></canvas></div>`);board.hidden=true;
+const screenCv=el('canvas','screenink');screenCv.hidden=true;
+const fab=el('div','fab',`<button type="button" data-open="board">🧑‍🏫 Дошка</button><button type="button" data-open="screen">✏️ Писати на екрані</button>`);
+const bar=el('div','tools',`
+<div class="grp">${[['move','✋','Рука'],['pen','✏️','Ручка'],['hl','🖍️','Маркер'],['line','📏','Лінія'],['erase','🧽','Гумка']].map(([k,i,t])=>`<button type="button" data-tool="${k}" title="${t}">${i}<small>${t}</small></button>`).join('')}</div>
+<div class="grp">${[['ink','Основний'],['#e5383b','Червоний'],['#2f6fed','Синій'],['#1a9c5b','Зелений']].map(([c,t])=>`<button type="button" class="col" data-color="${c}" title="${t}" aria-label="${t}"><i style="background:${c==='ink'?'var(--ink)':c}"></i></button>`).join('')}
+${[2,4,7].map((w,i)=>`<button type="button" class="col" data-w="${w}" title="Товщина ${i+1}" aria-label="Товщина ${i+1}"><i style="background:var(--mut);width:${w+3}px;height:${w+3}px"></i></button>`).join('')}</div>
+<div class="grp"><button type="button" data-act="undo" title="Скасувати">↶<small>Назад</small></button><button type="button" data-act="clear" title="Очистити">🗑️<small>Очистити</small></button></div>
+<div class="grp bonly"><button type="button" data-act="plane">📐<small>Площина</small></button><button type="button" data-act="prev" aria-label="Попередній аркуш">‹</button><span class="pn"></span><button type="button" data-act="next" aria-label="Наступний аркуш">›</button><button type="button" data-act="newpage">＋<small>Аркуш</small></button></div>
+<div class="grp"><button type="button" data-act="close">✖<small>Закрити</small></button></div>`);bar.hidden=true;
+const toast=el('div','toast');toast.setAttribute('aria-live','polite');
+document.body.append(screenCv,board,fab,bar,toast);
+const stage=$('.stage',board),pagesBox=$('.pages',board),boardCv=$('canvas.ink',board);
+let mode=null,tool='pen',color='ink',width=4,cur=0;
+const pages=[],screenLayer={strokes:[],hist:[]};
+const addPage=()=>{const box=el('div','page');pagesBox.appendChild(box);pages.push({box,strokes:[],hist:[]})};addPage();
+const layer=()=>mode==='board'?pages[cur]:screenLayer;
+const canvas=()=>mode==='board'?boardCv:screenCv;
+const say=t=>{toast.textContent=t;toast.classList.add('on');clearTimeout(say.h);say.h=setTimeout(()=>toast.classList.remove('on'),2200)};
+/* strokes are stored relative to the block they start on, so they move (and scale) with it */
+const frame=s=>{if(!s.a)return {x:0,y:0,k:1};const r=s.a.getBoundingClientRect(),c=canvas().getBoundingClientRect();return {x:r.left-c.left,y:r.top-c.top,k:s.sc?r.width:1}};
+const abs=s=>{const f=frame(s);return s.pts.map(([x,y])=>[f.x+x*f.k,f.y+y*f.k])};
+function draw(){
+  if(!mode)return;const cv=canvas(),r=cv.getBoundingClientRect(),d=window.devicePixelRatio||1;
+  if(cv.width!==Math.round(r.width*d)||cv.height!==Math.round(r.height*d)){cv.width=Math.round(r.width*d);cv.height=Math.round(r.height*d)}
+  const g=cv.getContext('2d');g.setTransform(d,0,0,d,0,0);g.clearRect(0,0,r.width,r.height);g.lineCap=g.lineJoin='round';
+  const ink=getComputedStyle(document.body).color;
+  for(const s of layer().strokes){const p=abs(s);g.globalAlpha=s.t==='hl'?.32:1;g.strokeStyle=s.c==='ink'?ink:s.c;g.lineWidth=s.t==='hl'?s.w*4:s.w;g.beginPath();g.moveTo(...p[0]);if(p.length===1)g.lineTo(p[0][0]+.1,p[0][1]);for(let i=1;i<p.length;i++)g.lineTo(...p[i]);g.stroke()}
+  g.globalAlpha=1;
+}
+let raf=0;const redraw=()=>{if(!raf)raf=requestAnimationFrame(()=>{raf=0;draw()})};
+addEventListener('scroll',redraw,{passive:true});addEventListener('resize',()=>{if(mode)board.style.setProperty('--barh',bar.offsetHeight+'px');redraw()});
+document.addEventListener('toggle',redraw,true);document.addEventListener('click',()=>setTimeout(redraw,30));
+new ResizeObserver(redraw).observe($('main'));
+function ui(){
+  board.hidden=mode!=='board';screenCv.hidden=!screenLayer.strokes.length&&mode!=='screen';
+  bar.hidden=!mode;fab.hidden=!!mode;bar.querySelectorAll('.bonly').forEach(e=>e.hidden=mode!=='board');
+  document.body.classList.toggle('boardopen',mode==='board');document.body.classList.toggle('drawing',mode==='screen');
+  const on=tool!=='move';screenCv.classList.toggle('on',mode==='screen'&&on);boardCv.classList.toggle('on',on);
+  bar.querySelectorAll('[data-tool]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.tool===tool));
+  bar.querySelectorAll('[data-color]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.color===color));
+  bar.querySelectorAll('[data-w]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.w===width));
+  if(mode)board.style.setProperty('--barh',bar.offsetHeight+'px');pages.forEach((p,i)=>p.box.hidden=i!==cur);$('.pn',bar).textContent=`${cur+1}/${pages.length}`;redraw();
+}
+function open(m){mode=m;ui()}
+function close(){mode=null;
+  /* ink written on the lesson stays visible until cleared */
+  if(screenLayer.strokes.length){mode='screen';draw();mode=null}
+  ui();if(screenLayer.strokes.length){screenCv.hidden=false}}
+const passive=()=>{if(!mode&&screenLayer.strokes.length){mode='screen';draw();mode=null}};
+addEventListener('scroll',passive,{passive:true});addEventListener('resize',passive);document.addEventListener('click',()=>setTimeout(passive,30));
+/* ---- pointer drawing ---- */
+function snapToPlane(obj,x,y){const svg=obj.querySelector('svg'),c=canvas().getBoundingClientRect(),m=svg.getScreenCTM(),q=new DOMPoint(x+c.left,y+c.top).matrixTransform(m.inverse()),G=obj.graph;
+  const ux=Math.round((q.x/G.u+G.x0)*2)/2,uy=Math.round((G.y1-q.y/G.u)*2)/2,s=new DOMPoint(G.X(ux),G.Y(uy)).matrixTransform(m);return [s.x-c.left,s.y-c.top]}
+function anchorAt(cx,cy){
+  const cv=canvas();cv.style.pointerEvents='none';const t=document.elementFromPoint(cx,cy);cv.style.pointerEvents='';
+  if(mode==='board'){const o=t&&t.closest('.obj');if(!o)return {a:null};return o.classList.contains('plane')?{a:o.querySelector('svg'),sc:true,obj:o}:{a:o,obj:o}}
+  return {a:(t&&t.closest('.task,.def,section,header,footer'))||$('main')};
+}
+function distSeg(p,a,b){const dx=b[0]-a[0],dy=b[1]-a[1],l=dx*dx+dy*dy,t=l?Math.max(0,Math.min(1,((p[0]-a[0])*dx+(p[1]-a[1])*dy)/l)):0;return Math.hypot(p[0]-a[0]-t*dx,p[1]-a[1]-t*dy)}
+[boardCv,screenCv].forEach(cv=>{
+  let act=null;const touches=new Map();let panning=false;
+  const pos=e=>{const r=cv.getBoundingClientRect();return [e.clientX-r.left,e.clientY-r.top]};
+  const rel=(s,p)=>{const f=frame(s);return [(p[0]-f.x)/f.k,(p[1]-f.y)/f.k]};
+  const erase=p=>{const L=layer();for(let i=L.strokes.length-1;i>=0;i--){const q=abs(L.strokes[i]);if(q.some((a,j)=>distSeg(p,a,q[j+1]||a)<12))act.gone.push([i,L.strokes.splice(i,1)[0]])}};
+  cv.addEventListener('pointerdown',e=>{
+    if(e.pointerType==='touch'){touches.set(e.pointerId,e.clientY);if(touches.size>1){/* two fingers scroll the lesson */if(act&&act.s){const L=layer();L.strokes.splice(L.strokes.indexOf(act.s),1)}act=null;panning=true;redraw();return}}
+    if(e.button>0||tool==='move')return;e.preventDefault();try{cv.setPointerCapture(e.pointerId)}catch(_){}
+    const p=pos(e);
+    if(tool==='erase'){act={id:e.pointerId,gone:[]};erase(p);redraw();return}
+    const an=anchorAt(e.clientX,e.clientY),s={t:tool,c:color,w:width,a:an.a,sc:an.sc,pts:[]};
+    const snap=tool==='line'&&an.sc?an.obj:null,start=snap?snapToPlane(snap,...p):p;
+    s.pts.push(rel(s,start));layer().strokes.push(s);act={id:e.pointerId,s,snap};redraw()});
+  cv.addEventListener('pointermove',e=>{
+    if(panning&&touches.has(e.pointerId)){const dy=e.clientY-touches.get(e.pointerId);touches.set(e.pointerId,e.clientY);if(mode==='screen')scrollBy({top:-dy/touches.size,behavior:'instant'});return}
+    if(!act||act.id!==e.pointerId)return;let p=pos(e);
+    if(act.gone){erase(p)}else if(act.s.t==='line'){if(act.snap)p=snapToPlane(act.snap,...p);act.s.pts[1]=rel(act.s,p)}else act.s.pts.push(rel(act.s,p));redraw()});
+  const end=e=>{touches.delete(e.pointerId);if(!touches.size)panning=false;if(!act||act.id!==e.pointerId)return;const L=layer(),a=act;act=null;
+    if(a.s)L.hist.push(()=>{const i=L.strokes.indexOf(a.s);if(i>=0)L.strokes.splice(i,1)});
+    else if(a.gone.length)L.hist.push(()=>{for(let i=a.gone.length-1;i>=0;i--)L.strokes.splice(a.gone[i][0],0,a.gone[i][1])})};
+  cv.addEventListener('pointerup',end);cv.addEventListener('pointercancel',end);
+});
+/* ---- objects on the board ---- */
+function removeObj(o,P){const gone=P.strokes.filter(s=>s.a&&(s.a===o||o.contains(s.a)));P.strokes=P.strokes.filter(s=>!gone.includes(s));o.remove();P.hist.push(()=>{P.box.appendChild(o);P.strokes.push(...gone)})}
+function makeObj(kind,title,body,w){
+  const P=pages[cur],o=el('div','obj '+kind),h=el('div','oh',`<span class="grip">⠿ ${title}</span><button type="button" aria-label="Зменшити">−</button><button type="button" aria-label="Збільшити">＋</button><button type="button" aria-label="Прибрати">✕</button>`);
+  o.append(h,body);o.style.width=w+'px';P.box.appendChild(o);
+  const [minus,plus,del]=h.querySelectorAll('button');let zoom=1;
+  const size=d=>{if(kind==='plane')o.style.width=Math.max(220,Math.min(1000,o.offsetWidth+d*60))+'px';else{zoom=Math.max(.7,Math.min(1.8,zoom+d*.15));body.style.fontSize=zoom+'em';o.style.width=Math.min(stage.clientWidth-8,w*Math.max(1,zoom))+'px'}redraw()};
+  minus.onclick=()=>size(-1);plus.onclick=()=>size(1);del.onclick=()=>{removeObj(o,P);redraw()};
+  /* the title bar drags the object with any tool */
+  h.addEventListener('pointerdown',e=>{if(e.target.closest('button'))return;e.preventDefault();const sx=e.clientX-o.offsetLeft,sy=e.clientY-o.offsetTop;try{h.setPointerCapture(e.pointerId)}catch(_){}
+    const mv=ev=>{o.style.left=Math.max(60-o.offsetWidth,Math.min(stage.clientWidth-60,ev.clientX-sx))+'px';o.style.top=Math.max(0,Math.min(stage.clientHeight-40,ev.clientY-sy))+'px';redraw()};
+    const up=()=>{h.removeEventListener('pointermove',mv);h.removeEventListener('pointerup',up);h.removeEventListener('pointercancel',up)};
+    h.addEventListener('pointermove',mv);h.addEventListener('pointerup',up);h.addEventListener('pointercancel',up)});
+  P.hist.push(()=>{P.strokes=P.strokes.filter(s=>!(s.a&&(s.a===o||o.contains(s.a))));o.remove()});
+  return o;
+}
+function addPlane(){
+  const body=el('div','ob'),G=Graph(body,{view:[-7,7,-6,6]});G.svg.style.maxWidth='none';
+  const sw=stage.clientWidth,sh=stage.clientHeight,w=Math.max(220,Math.min(520,sw-16,(sh-60)*1.12));
+  const n=pages[cur].box.querySelectorAll('.plane').length,o=makeObj('plane','Координатна площина',body,w);o.graph=G;
+  o.style.left=Math.max(8,sw-w-16-n*30)+'px';o.style.top=Math.max(8,Math.min(sw>760?12:200,sh-o.offsetHeight-8)+n*30)+'px';redraw();
+}
+function taskCopy(src){
+  const c=src.cloneNode(true);
+  c.querySelectorAll('.fb,.why,.teacher,.hint,.gbox,button.b,.pts,textarea,.pv,.tob').forEach(e=>e.remove());
+  c.querySelectorAll('.opts button').forEach(b=>{const s=el('span','chip m',b.innerHTML);b.replaceWith(s)});
+  c.querySelectorAll('input').forEach(i=>i.replaceWith(el('span','blank')));
+  c.querySelectorAll('[id]').forEach(e=>{if(!e.closest('svg'))e.removeAttribute('id')});
+  c.querySelectorAll('details').forEach(d=>d.open=false);
+  const body=el('div','ob');body.append(...c.childNodes);return body;
+}
+function toBoard(src){
+  open('board');const sw=stage.clientWidth,P=pages[cur];
+  const cards=[...P.box.querySelectorAll('.card')];const w=Math.min(430,sw-16);
+  const o=makeObj('card','Завдання',taskCopy(src),w);
+  const last=cards[cards.length-1];let top=last?last.offsetTop+last.offsetHeight+10:10,left=10;
+  if(top+o.offsetHeight>stage.clientHeight){top=10+(cards.length%5)*34;left=10+(cards.length%5)*34}
+  o.style.left=Math.max(0,Math.min(left,sw-w))+'px';o.style.top=top+'px';redraw();
+  say('Завдання скопійовано. Перетягуй за верхню смужку.');
+}
+document.querySelectorAll('main .task').forEach(t=>{if(t.parentElement.closest('.task'))return;const b=el('button','tob','📋 На дошку');b.type='button';b.onclick=()=>toBoard(t);t.appendChild(b)});
+fab.onclick=e=>{const b=e.target.closest('button');if(!b)return;if(tool==='move'&&b.dataset.open==='screen')tool='pen';open(b.dataset.open)};
+bar.onclick=e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+  if(d.tool)tool=d.tool;if(d.color){color=d.color;if(tool==='move'||tool==='erase')tool='pen'}if(d.w)width=+d.w;
+  const L=mode&&layer();
+  if(d.act==='undo'){const u=L.hist.pop();if(u)u()}
+  if(d.act==='clear'){const strokes=L.strokes,objs=mode==='board'?[...L.box.children]:[];if(strokes.length||objs.length){L.strokes=[];objs.forEach(o=>o.remove());L.hist.push(()=>{L.strokes=strokes;objs.forEach(o=>L.box.appendChild(o))});say('Очищено. «Назад» поверне все.')}}
+  if(d.act==='plane')addPlane();
+  if(d.act==='prev'&&cur>0)cur--;if(d.act==='next'&&cur<pages.length-1)cur++;if(d.act==='newpage'){addPage();cur=pages.length-1}
+  if(d.act==='close'){close();return}
+  ui()};
+addEventListener('keydown',e=>{if(!mode||e.target.matches('input,textarea'))return;if(e.key==='Escape')close();if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='z'){e.preventDefault();const u=layer().hist.pop();if(u)u();redraw()}});
+window.__board={pages,screenLayer};
+})();
+
+</script></body></html>
