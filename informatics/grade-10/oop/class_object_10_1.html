@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="uk"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Класи та об’єкти у Python — урок 10 клас</title>
+<meta name="claude:search" content="Інтерактивний урок інформатики для 10 класу про класи та об’єкти у Python і основи ООП. Учні проходять етапи уроку з таймінгом, розв’язують міні-тести, створюють об’єкти класу Dog у «фабриці» та розбирають код класу Hero. Стиль у клітинку: синя сітка й жовті картки об’єктів.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Manrope:wght@400;600;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef3fa;--grid:#d3deee;--ink:#14233b;--muted:#4c5d78;--blue:#1d5fd1;--paper:#fff;--obj:#ffd23f;--ok:#1a8a4a;--bad:#c62f2f;--code:#0f2547;--codeink:#e6eeff;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d1a2e;--grid:#17294a;--ink:#e8eefb;--muted:#9fb0cc;--blue:#6ea0ff;--paper:#132440;--obj:#f5c518;--ok:#4cc985;--bad:#ff7a7a;--code:#081428;--codeink:#e6eeff;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0d1a2e;--grid:#17294a;--ink:#e8eefb;--muted:#9fb0cc;--blue:#6ea0ff;--paper:#132440;--obj:#f5c518;--ok:#4cc985;--bad:#ff7a7a;--code:#081428;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:28px 28px;color:var(--ink);font:17px/1.6 Manrope,system-ui,sans-serif}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+header{max-width:900px;margin:0 auto;padding:28px 18px 8px}
+h1{font:700 clamp(26px,5vw,42px)/1.15 Unbounded,Manrope,sans-serif;margin:0 0 6px}
+h2{font:700 24px/1.25 Unbounded,Manrope,sans-serif;margin:0 0 12px;color:var(--blue)}
+.sub{color:var(--muted);margin:0}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:2px solid var(--blue)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+.tabs{max-width:900px;margin:0 auto;display:flex;gap:6px;overflow-x:auto;padding:10px 18px}
+.tabs button{flex:none;border:2px solid var(--blue);background:var(--paper);color:var(--ink);font:600 14px Manrope,sans-serif;padding:6px 12px;border-radius:20px;cursor:pointer}
+.tabs button[aria-current="true"]{background:var(--blue);color:#fff}
+main{max-width:900px;margin:0 auto;padding:18px}
+section{display:none;background:var(--paper);border:2px solid var(--blue);border-radius:6px;padding:22px}
+section.on{display:block}
+.time{display:inline-block;background:var(--obj);color:#14233b;font-weight:800;font-size:14px;padding:2px 10px;border-radius:4px;margin-bottom:10px}
+pre{background:var(--code);color:var(--codeink);font:15px/1.55 "JetBrains Mono",monospace;padding:14px;border-radius:6px;overflow-x:auto}
+code{font-family:"JetBrains Mono",monospace;background:var(--grid);padding:0 4px;border-radius:3px}
+.c{color:#8fb3ff}.k{color:#ffb86b}.s{color:#9be89b}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:12px 0}
+.card{border:2px dashed var(--blue);border-radius:6px;padding:12px;cursor:pointer;background:transparent;color:inherit;font:inherit;text-align:left}
+.card b{font-family:Unbounded,sans-serif;font-size:16px}
+.card .more{display:none;margin-top:8px}.card.open .more{display:block}
+.obj{background:var(--obj);color:#14233b;border-radius:6px;padding:12px;border:2px solid #14233b}
+.q{margin:16px 0}.q p{font-weight:800;margin:0 0 6px}
+.q button{display:block;width:100%;text-align:left;margin:5px 0;padding:9px 12px;border:2px solid var(--grid);background:var(--paper);color:var(--ink);border-radius:6px;font:inherit;cursor:pointer}
+.q button.good{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 18%,var(--paper))}
+.q button.wrong{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 15%,var(--paper))}
+details{border-left:4px solid var(--obj);padding:6px 12px;margin:10px 0;background:color-mix(in srgb,var(--obj) 10%,var(--paper))}
+summary{cursor:pointer;font-weight:800}
+label{display:block;font-weight:600;margin:6px 0 2px}
+input{width:100%;padding:8px;border:2px solid var(--blue);border-radius:6px;background:var(--paper);color:var(--ink);font:inherit}
+.go{margin-top:10px;background:var(--blue);color:#fff;border:0;padding:10px 16px;border-radius:6px;font:800 16px Manrope,sans-serif;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid var(--obj);outline-offset:2px}
+.next{margin-top:18px}
+.tip{border:2px solid var(--blue);border-radius:6px;padding:10px 14px;margin:12px 0}
+.ko button{display:inline-block;width:auto;min-width:64px;margin-right:6px;text-align:center}
+</style></head><body>
+<header><h1>Класи та об’єкти у програмуванні</h1><p class="sub">Тема 9 (1). Основи ООП у Python · 10 клас · 45 хвилин</p></header>
+<nav><div class="tabs" id="tabs"></div></nav>
+<main>
+
+<section data-t="Розминка"><span class="time">1 + 4 хв</span><h2>Згадаймо змінні</h2>
+<p>Відкрийте IDLE: File → New File. Мета на сьогодні: навчитися створювати в програмі своїх героїв, тварин і речі, як у грі.</p>
+<p>Гра «Так / Ні»: піднімайте зелену або червону картку, потім натисніть відповідь.</p>
+<div class="q ko"><p>Змінна — це «шухляда з назвою», у якій лежить значення.</p><button data-ok>Так</button><button>Ні</button></div>
+<div class="q ko"><p><code>"5" + "5"</code> дасть число 10.</p><button>Так</button><button data-ok>Ні, буде рядок "55"</button></div>
+<div class="q ko"><p>Число <code>3.14</code> має тип float, а <code>"Оля"</code> — тип str.</p><button data-ok>Так</button><button>Ні</button></div>
+<div class="q"><p>1. Що зберігає змінна <code>age = 15</code>?</p><button>Текст «15»</button><button data-ok>Ціле число 15 (тип int)</button><button>Нічого</button></div>
+<div class="q"><p>2. Який тип має значення <code>"Рекс"</code>?</p><button>int</button><button>float</button><button data-ok>str (рядок)</button></div>
+<div class="q"><p>3. Що буде після <code>x = 5</code> і <code>x += 1</code>?</p><button>5</button><button data-ok>6</button><button>51</button></div>
+<div class="q"><p>4. Що виведе <code>name = "Оля"</code>, потім <code>print(f"Привіт, {name}")</code>?</p><button>Привіт, {name}</button><button data-ok>Привіт, Оля</button><button>Помилку</button></div>
+<h2>А як зберегти цілу собаку?</h2>
+<p>Змінна зберігає одне значення. А якщо треба ім’я, породу і вік? А якщо собак десять?</p>
+<pre>dog1_name = <span class="s">"Рекс"</span>
+dog1_age = 5
+dog2_name = <span class="s">"Буся"</span>
+dog2_age = 2
+<span class="c"># ... і так для кожної собаки. Дуже довго!</span></pre>
+</section>
+
+<section data-t="Мотивація"><span class="time">3 хв</span><h2>Що спільного між Instagram, грою і піцою?</h2>
+<p>Натисніть на картку, щоб побачити, як її бачить програміст.</p>
+<div class="row">
+<button class="card"><b>📱 Профіль в Instagram</b><div class="more"><b>Має:</b> нікнейм, підписників, аватарку.<br><b>Уміє:</b> підписатися, заблокувати, написати.</div></button>
+<button class="card"><b>🚗 Авто у грі</b><div class="more"><b>Має:</b> колір, максимальну швидкість, бензин.<br><b>Уміє:</b> їхати, гальмувати, врізатися.</div></button>
+<button class="card"><b>🍕 Піца в кошику</b><div class="more"><b>Має:</b> діаметр 30/40 см, тісто, інгредієнти.<br><b>Уміє:</b> додатися в кошик, видалитися.</div></button>
+</div>
+<div class="tip">Висновок: кожна така річ — <b>об’єкт</b>. У неї є <b>характеристики</b> (що має) і <b>дії</b> (що вміє).</div>
+</section>
+
+<section data-t="Що таке ООП"><span class="time">3 хв</span><h2>Об’єктно-орієнтоване програмування</h2>
+<p><b>ООП</b> — це спосіб писати програми, де ми описуємо світ як набір <b>об’єктів</b>: героїв, машин, профілів, піц.</p>
+<p>Програма стає схожою на конструктор LEGO: її збирають з окремих кубиків. Зламався один кубик — замінюємо лише його, а весь замок цілий.</p>
+<div class="tip">Без ООП: 100 героїв у грі — це 300 окремих змінних (<code>name1</code>, <code>health1</code>, <code>name2</code>…). З ООП — один опис героя і 100 об’єктів за ним.</div>
+<p>Три головні слова сьогодні: <b>клас</b> (шаблон), <b>об’єкт</b> (конкретний представник), <b>атрибут</b> (характеристика).</p>
+<h2>Гра «Клас чи об’єкт?»</h2>
+<p>Піднімайте картку К або О, потім натисніть.</p>
+<div class="q ko"><p>Автомобіль (взагалі)</p><button data-ok>К</button><button>О</button></div>
+<div class="q ko"><p>Червона Tesla мого сусіда</p><button>К</button><button data-ok>О</button></div>
+<div class="q ko"><p>Смартфон (як тип пристрою)</p><button data-ok>К</button><button>О</button></div>
+<div class="q ko"><p>Твій смартфон</p><button>К</button><button data-ok>О</button></div>
+<div class="q ko"><p>Піца</p><button data-ok>К</button><button>О</button></div>
+<div class="q ko"><p>Піца «Маргарита» 30 см у кошику</p><button>К</button><button data-ok>О</button></div>
+</section>
+
+<section data-t="Клас і об’єкт"><span class="time">10 хв</span><h2>Шаблон і готова річ</h2>
+<div class="row"><div class="tip"><b>Клас</b> — це шаблон (як форма для печива). Він описує, які властивості матимуть об’єкти.</div><div class="obj"><b>Об’єкт</b> (екземпляр) — конкретна річ, зроблена за шаблоном. У кожного свої значення.</div></div>
+<pre><span class="k">class</span> Dog:                         <span class="c"># шаблон «Собака»</span>
+    <span class="k">def</span> __init__(self, name, breed, age):  <span class="c"># конструктор</span>
+        self.name = name             <span class="c"># ім’я</span>
+        self.breed = breed           <span class="c"># порода</span>
+        self.age = age               <span class="c"># вік</span>
+
+my_dog = Dog(<span class="s">'Рекс'</span>, <span class="s">'пудель'</span>, 5)        <span class="c"># об’єкт 1</span>
+friend_dog = Dog(<span class="s">'Буся'</span>, <span class="s">'лабрадор'</span>, 2)  <span class="c"># об’єкт 2</span></pre>
+<div class="tip">🍪 Одна форма для печива — скільки завгодно печива. Шаблон один, собак дві.</div>
+<details><summary>Що таке __init__?</summary>Це <b>конструктор</b> — інструкція, яка спрацьовує сама в момент створення об’єкта і «заповнює анкету»: записує ім’я, породу, вік. Слово <code>def</code> просто позначає, що це інструкція.</details>
+<details><summary>Що таке self?</summary><code>self</code> означає «цей самий об’єкт, який зараз створюється». <code>self.name = name</code> читаємо так: «моє ім’я = ім’я, яке мені дали». Python передає self сам, тому ми його не пишемо в дужках при створенні.</details>
+<details><summary>Два правила, які легко запам’ятати</summary>1. У <code>__init__</code> першим завжди стоїть <code>self</code>.<br>2. Кожна характеристика пишеться як <code>self.ім’я = ім’я</code>.</details>
+<details><summary>Головне правило</summary>У <code>Dog('Рекс', 'пудель', 5)</code> значення йдуть у тому ж порядку, що й у <code>__init__</code>: name, breed, age.</details>
+<h2>🏭 Фабрика собак</h2>
+<p>Заповніть анкету і створіть об’єкт.</p>
+<div class="row"><div><label for="n">name</label><input id="n" value="Рекс"></div><div><label for="b">breed</label><input id="b" value="пудель"></div><div><label for="a">age</label><input id="a" type="number" value="5"></div></div>
+<button class="go" id="mk">Створити об’єкт</button>
+<div class="row" id="dogs"></div>
+</section>
+
+<section data-t="Атрибути"><span class="time">4 + 2 хв</span><h2>Робота з атрибутами через крапку</h2>
+<p>Формула: <code>об’єкт.атрибут</code>. Крапку читаємо як «у»: <code>my_dog.name</code> — «ім’я у my_dog».</p>
+<pre>print(my_dog.name)      <span class="c"># виведе: Рекс</span>
+my_dog.age = 6          <span class="c"># змінили вік</span>
+my_dog.age += 1         <span class="c"># тепер 7</span>
+dog_age = my_dog.age    <span class="c"># скопіювали у змінну</span>
+print(friend_dog.age)   <span class="c"># 2 — інший об’єкт не змінився!</span></pre>
+<p><b>Атрибут класу</b> — спільний для всіх (пишемо в класі поза __init__). <b>Атрибут об’єкта</b> — свій у кожного (через self).</p>
+<pre><span class="k">class</span> Animal:
+    legs = 4                     <span class="c"># спільне для всіх</span>
+    <span class="k">def</span> __init__(self, name):
+        self.name = name         <span class="c"># своє у кожного</span>
+
+cat = Animal(<span class="s">"Мурчик"</span>)
+print(cat.legs)                  <span class="c"># 4</span></pre>
+<div class="q"><p>Як вивести породу собаки my_dog?</p><button>print(breed)</button><button data-ok>print(my_dog.breed)</button><button>print(Dog.breed.my_dog)</button></div>
+<h2>🏃 Руханка «Живий клас»</h2>
+<div class="tip">На дошці шаблон <code>Student</code> з полями <code>name</code>, <code>grade</code>, <code>hobby</code>. Троє учнів виходять і «стають об’єктами»: «Олена, 10, малювання». Решта пише в зошит: <code>s1 = Student("Олена", 10, "малювання")</code>. Потім міняємося ролями.</div>
+</section>
+
+<section data-t="Практика"><span class="time">12 хв</span><h2>Створюємо героїв гри</h2>
+<div class="tip">Працюємо в парах «пілот і штурман»: пілот пише код, штурман читає і підказує. Кожні 4 хвилини міняємося.</div>
+<h2>Рівень 1 «Старт»</h2>
+<p>Перепишіть код, але <b>не запускайте</b>, поки пара не відповість на три питання нижче. Потім запустіть і перевірте себе.</p>
+<pre><span class="k">class</span> Hero:
+    <span class="k">def</span> __init__(self, name, health):
+        self.name = name
+        self.health = health
+
+player1 = Hero(<span class="s">"Воїн Артур"</span>, 100)
+player2 = Hero(<span class="s">"Маг Мерлін"</span>, 80)
+print(player1.name, player1.health)
+print(player2.name, player2.health)</pre>
+<div class="q"><p>Артур потрапив у пастку і втратив 20 здоров’я. Який рядок?</p><button>health - 20</button><button data-ok>player1.health -= 20</button><button>Hero.health = 20</button></div>
+<div class="q"><p>Що збережеться у <code>player3 = Hero(80, "Ельф Леголас")</code>?</p><button>Python виправить порядок сам</button><button data-ok>name = 80, health = "Ельф Леголас"</button><button>Програма не створить об’єкт</button></div>
+<div class="q"><p>Що виведе <code>print(player1.health + player2.health)</code> (до пастки)?</p><button>10080</button><button data-ok>180</button><button>Помилку</button></div>
+<h2>Рівень 2 «Середній»: допиши клас Car</h2>
+<p>Замініть усі <code>...</code> на правильний код.</p>
+<pre><span class="k">class</span> Car:
+    <span class="k">def</span> __init__(self, brand, color, speed):
+        self.brand = brand
+        self.color = ...       <span class="c"># запиши колір</span>
+        self.speed = ...       <span class="c"># запиши швидкість</span>
+
+car1 = Car(<span class="s">"Toyota"</span>, <span class="s">"червоний"</span>, 180)
+car2 = Car(..., ..., ...)  <span class="c"># створи своє авто</span>
+print(car1.brand, car1.color, car1.speed)
+print(car2.brand, car2.color, car2.speed)
+car1.speed = 200           <span class="c"># зміни швидкість</span>
+print(car1.speed)</pre>
+<details><summary>Перевірка</summary>У консолі два рядки з авто і число 200. Готово? Помінялися моніторами з іншою парою і шукайте помилки в чужому коді.</details>
+<details><summary>⭐ Рівень 3 «Експерт»</summary>Додайте до Hero властивість <code>race</code> (ельф, людина, гном), створіть третього героя і виведіть расу кожного героя.<details><summary>Підказка</summary><code>def __init__(self, name, health, race):</code> і рядок <code>self.race = race</code></details></details>
+</section>
+
+<section data-t="Підсумок"><span class="time">4 хв</span><h2>Перевір себе</h2>
+<div class="q"><p>Клас — це…</p><button data-ok>шаблон для об’єктів</button><button>одна конкретна собака</button><button>тип числа</button></div>
+<div class="q"><p>Яка інструкція спрацьовує під час створення об’єкта?</p><button>print</button><button data-ok>__init__</button><button>class</button></div>
+<div class="q"><p>Що означає self?</p><button>Назву класу</button><button data-ok>Сам цей об’єкт</button><button>Змінну для тексту</button></div>
+<div class="q"><p>Скільки об’єктів можна створити з одного класу?</p><button>Лише один</button><button>Не більше 10</button><button data-ok>Скільки завгодно</button></div>
+<div class="tip">Обговоріть: якими атрибутами описати Автомобіль для а) автосалону; б) автоперегонів?</div>
+<div class="tip"><b>Світлофор:</b> 🟢 все зрозуміло, можу пояснити іншому; 🟡 зрозумів, але ще плутаюся; 🔴 потрібна допомога.</div>
+</section>
+
+<section data-t="Домашнє"><span class="time">2 хв</span><h2>Домашнє завдання</h2>
+<p>1. Опрацювати §9 в е-додатку.</p>
+<details><summary>Робочий аркуш, с. 142 (за бажанням)</summary>Перепишіть код вправи 9 у IDLE і запустіть: з’являться 10 кольорових кульок. Не страшно, якщо не все зрозуміло: список і цикл розберемо на наступному уроці. Знайдіть у коді рядок, де створюється об’єкт класу Ball, і підпишіть його в зошиті.</details>
+<p>2. Створіть клас <code>Pizza</code> з атрибутами <code>size</code>, <code>dough</code>, <code>topping</code>. Створіть дві різні піци і виведіть їхні дані через <code>print</code>.</p>
+<p>3. Змініть розмір першої піци на 40 і виведіть його знову.</p>
+<details><summary>Зразок початку</summary><pre><span class="k">class</span> Pizza:
+    <span class="k">def</span> __init__(self, size, dough, topping):
+        self.size = size
+        <span class="c"># допишіть самі</span></pre></details>
+</section>
+</main>
+<script>
+const S=[...document.querySelectorAll('section')],T=document.getElementById('tabs');
+function show(i){S.forEach((s,j)=>s.classList.toggle('on',j===i));[...T.children].forEach((b,j)=>b.setAttribute('aria-current',j===i));window.scrollTo(0,0)}
+S.forEach((s,i)=>{const b=document.createElement('button');b.textContent=(i+1)+'. '+s.dataset.t;b.onclick=()=>show(i);T.appendChild(b);
+if(i<S.length-1){const n=document.createElement('button');n.className='go next';n.textContent='Далі: '+S[i+1].dataset.t;n.onclick=()=>show(i+1);s.appendChild(n)}});
+show(0);
+document.querySelectorAll('.q').forEach(q=>q.querySelectorAll('button').forEach(b=>b.onclick=()=>{b.classList.add(b.hasAttribute('data-ok')?'good':'wrong');if(b.hasAttribute('data-ok'))b.textContent+=' ✓'}));
+document.querySelectorAll('.card').forEach(c=>c.onclick=()=>c.classList.toggle('open'));
+let k=0;const e=s=>s.replace(/[&<>]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[m]));
+document.getElementById('mk').onclick=()=>{k++;const n=e(document.getElementById('n').value||'Без імені'),b=e(document.getElementById('b').value||'дворняга'),a=parseInt(document.getElementById('a').value)||1;
+const d=document.createElement('div');d.className='obj';d.innerHTML=`<b>🐶 dog${k}</b><br><code>dog${k} = Dog('${n}', '${b}', ${a})</code><br>dog${k}.name = ${n}<br>dog${k}.breed = ${b}<br>dog${k}.age = ${a}`;document.getElementById('dogs').appendChild(d)};
+</script>
+</body></html>
