@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>body{margin:0}[hidden]{display:none!important}</style>
+</head>
+<body>
+<title>Мій проєкт у Скретч</title>
+<meta name="claude:search" content="Інтерактивне практичне завдання з інформатики для 5 класу: учень обирає тему власного проєкту у Скретч, заповнює план, обирає рівень, відмічає виконані кроки та готує захист. Є прогрес виконання.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800&family=Unbounded:wght@600;800&display=swap">
+<style>
+/* layout: one lesson stage per screen, mission-route progress on top, big touch targets for a projector */
+:root{--bg:#eef2fb;--card:#fff;--ink:#17214a;--mute:#56608a;--line:#d5dcf0;--acc:#4b3fd6;--accink:#fff;--sun:#ffc233;--ok:#127a4b;--okbg:#dcf5e8;--no:#b3261e;--nobg:#fde5e3;--stage:#1b2150;--stageink:#fff}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1330;--card:#1a2047;--ink:#eef0ff;--mute:#aab2dc;--line:#323b72;--acc:#a79dff;--accink:#14103d;--ok:#6fe0a8;--okbg:#123d2c;--no:#ff9b93;--nobg:#4a1c1a;--stage:#080b22;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f1330;--card:#1a2047;--ink:#eef0ff;--mute:#aab2dc;--line:#323b72;--acc:#a79dff;--accink:#14103d;--ok:#6fe0a8;--okbg:#123d2c;--no:#ff9b93;--nobg:#4a1c1a;--stage:#080b22;color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font:500 18px/1.5 Nunito,system-ui,sans-serif}
+.wrap{max-width:900px;margin:0 auto;padding-block:14px 110px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:Unbounded,Nunito,sans-serif;line-height:1.25;text-wrap:balance;margin:0 0 12px}
+h1{font-size:clamp(26px,5vw,40px)}h2{font-size:clamp(21px,4vw,29px)}h3{font-size:17px}
+p{margin:0 0 12px}
+header{display:flex;flex-direction:column;gap:8px}
+.top{display:flex;justify-content:space-between;gap:12px;font-size:14px;color:var(--mute);font-weight:800}
+.route{display:flex;gap:4px}
+.route button{flex:1;height:10px;border:0;border-radius:5px;background:var(--line);padding:0;cursor:pointer}
+.route button.done{background:var(--acc)}.route button.now{background:var(--sun)}
+section{margin-top:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:14px;min-width:0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin-bottom:14px}
+.grid>.card{margin:0}
+button.b,a.b{font:800 17px Nunito,sans-serif;border:2px solid var(--acc);background:var(--acc);color:var(--accink);border-radius:10px;padding:9px 16px;cursor:pointer;text-decoration:none;display:inline-block}
+button.g{font:700 17px Nunito,sans-serif;border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:9px 14px;cursor:pointer;text-align:left}
+button:focus-visible,a:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:12px}
+button.ok{background:var(--okbg);border-color:var(--ok);color:var(--ok)}
+button.no{background:var(--nobg);border-color:var(--no);color:var(--no)}
+.msg{min-height:1.5em;font-weight:800}
+.shake{animation:sh .3s}@keyframes sh{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.moods{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.moods button{text-align:center;padding:10px 4px;font-size:15px}
+.moods svg{width:min(90px,100%);height:auto}
+.moods button[aria-pressed="true"]{border-color:var(--acc);box-shadow:0 0 0 3px var(--acc)}
+/* blocks */
+.script{display:flex;flex-direction:column;align-items:flex-start;gap:2px;font-weight:800;font-size:15px}
+.k{border:0;border-radius:6px;padding:6px 12px;color:#fff;text-align:left;font:800 15px Nunito,sans-serif;max-width:100%}
+.ev{background:#9a6b00;border-radius:16px 16px 6px 6px}.mo{background:#2f6fd6}.lk{background:#7c4ddb}.ct{background:#a85a00}.sn{background:#1f7896}.so{background:#a83aa0}
+.in{margin-left:22px}
+button.k{cursor:pointer}
+.stage{background:var(--stage);color:var(--stageink);border-radius:14px;padding:14px;display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
+.actor{display:flex;flex-direction:column;align-items:center;gap:4px;background:none;border:2px solid transparent;border-radius:10px;color:inherit;font:700 15px Nunito,sans-serif;cursor:pointer;padding:6px 2px;min-width:0}
+.actor svg{width:min(80px,100%);height:auto}
+.bub{min-height:52px;font-size:14px;text-align:center;background:#fff;color:#17214a;border-radius:10px;padding:5px 7px;width:100%;visibility:hidden}
+.actor.on{border-color:var(--sun)}.actor.on .bub{visibility:visible}.actor.on svg{animation:hop .5s 2}
+@keyframes hop{50%{transform:translateY(-10px)}}
+#eye{position:relative;height:min(52vh,380px);background:var(--stage);border-radius:14px;overflow:hidden;margin-bottom:12px}
+#dot{position:absolute;left:50%;top:50%;width:44px;height:44px;margin:-22px;border-radius:50%;background:var(--sun);box-shadow:0 0 24px var(--sun)}
+ol,ul{padding-left:22px;margin:0 0 10px}li{margin-bottom:6px}
+label.chk{display:flex;gap:10px;align-items:flex-start;margin-bottom:8px;cursor:pointer}
+label.chk input{width:20px;height:20px;margin-top:3px;flex:none;accent-color:var(--acc)}
+details{margin-bottom:10px}summary{cursor:pointer;font-weight:800}
+.tag{font-size:13px;font-weight:800;color:var(--mute)}
+nav{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);display:flex;justify-content:center;gap:14px;padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));align-items:center}
+nav button:disabled{opacity:.4;cursor:default}
+@media (prefers-reduced-motion:reduce){.shake,.actor.on svg{animation:none}}
+.wrap{padding-block:18px 40px}
+input[type=text],textarea{width:100%;font:500 17px Nunito,sans-serif;color:var(--ink);background:var(--bg);border:2px solid var(--line);border-radius:10px;padding:9px 12px}
+.f{display:block;margin-bottom:10px;font-weight:800}.f input,.f textarea{margin-top:4px}
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);padding-block:10px}
+.track{height:14px;background:var(--line);border-radius:7px;overflow:hidden}.track i{display:block;height:100%;width:0;background:var(--ok);transition:width .3s}
+</style>
+<div class="wrap">
+<header><span class="tag">Інформатика · 5 клас · § 27 · практичне завдання</span><h1>🚀 Мій проєкт у Скретч</h1>
+<p>Створи власний проєкт самостійно. Це підсумкова робота за тему, на наступному уроці ти її презентуєш.</p></header>
+<div class="bar"><div class="track"><i id="fill"></i></div><span class="tag" id="prog" aria-live="polite"></span></div>
+
+<div class="card"><h2>Хто виконує</h2><label class="f">Прізвище та ім’я<input type="text" id="name"></label><label class="f">Клас<input type="text" id="klas"></label></div>
+
+<div class="card"><h2>1. Обери тему</h2><h3>Теми з підручника</h3><div class="grid" id="tBook"></div><h3>Інші ідеї</h3><div class="grid" id="tMore"></div>
+<label class="f">✨ Або своя тема (узгодь з учителем)<input type="text" id="own"></label><p class="msg" id="topicMsg" aria-live="polite"></p></div>
+
+<div class="card"><h2>2. Склади план</h2><div id="plan"></div></div>
+
+<div class="card"><h2>3. Обери рівень</h2><div class="grid" id="levels"></div></div>
+
+<div class="card"><h2>4. Створи проєкт</h2><p><a class="b" href="https://scratch.mit.edu/projects/editor/" target="_blank" rel="noopener">Відкрити редактор Скретч ↗</a></p><div id="steps"></div>
+<details><summary>💡 Підказка: проєкт «Космос»</summary><ul style="margin-top:8px">
+<li><b>Хлопчик:</b> коли ⚑ → сховати → чекати 1 с → перемістити в x: −150 y: −80 → показати → ковзати 2 с до x: 0 y: −80 → оповістити «прийшов».</li>
+<li><b>Дівчинка:</b> коли ⚑ → сховати. Коли отримую «прийшов» → показати → говорити «Україна — космічна держава» 3 с → оповістити «запитання».</li>
+<li><b>Хлопчик:</b> коли отримую «запитання» → запитати про першого космонавта незалежної України і чекати → якщо відповідь містить «Каденюк», то оплески, інакше інший звук → оповістити «старт».</li>
+<li><b>Ракета:</b> коли ⚑ → показати.</li><li><b>Ракета, хлопчик, дівчинка:</b> коли отримую «старт» → сховати. Прапор залишається.</li></ul></details></div>
+
+<div class="card"><h2>5. Перевір себе</h2><div id="check"></div></div>
+
+<div class="card"><h2>6. Підготуй захист (до 2 хвилин)</h2><div id="speech"></div></div>
+
+<div class="card"><h2>Мій звіт</h2><p>Скопіюй звіт і надішли вчителю разом із файлом <b>.sb3</b>.</p>
+<div class="row"><button class="b" id="copy">Скопіювати звіт</button><button class="g" id="wipe">Очистити все</button></div>
+<p class="msg" id="copyMsg" aria-live="polite"></p><textarea id="report" rows="8" readonly hidden></textarea>
+<p class="tag">Відповіді зберігаються лише в цьому браузері. На спільному комп’ютері після роботи натисни «Очистити все».</p></div>
+</div>
+<script>
+(()=>{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const KEY='skretch-proiekt';let S={};try{S=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}progress()};
+
+const field=(box,id,label,tag)=>{const l=el('label','f',label),i=el(tag||'textarea');i.id=id;if(!tag)i.rows=2;l.append(i);box.append(l)};
+const PLAN=[['p0','Назва проєкту'],['p1','Мета: чого навчає або що показує'],['p2','Тло і герої'],['p3','Що відбувається по черзі'],['p4','Що відбувається одночасно'],['p5','Яке повторення використаю']];
+const SP=[['r0','Я обрав(ла) цю тему, тому що…'],['r1','Я використав(ла) такі алгоритми…'],['r2','Найскладніше було…'],['r3','Наступного разу я покращу…']];
+PLAN.forEach(p=>field($('#plan'),...p));SP.forEach(p=>field($('#speech'),...p));
+const checks=(box,pre,list)=>list.forEach((t,i)=>{const l=el('label','chk'),c=el('input');c.type='checkbox';c.id=pre+i;l.append(c,el('span','',t));box.append(l)});
+const STEPS=['Обрав(ла) тло.','Додав(ла) щонайменше два спрайти.','Склав(ла) скрипт для кожного героя.','Запустив(ла) проєкт і виправив(ла) помилки.','Зберіг(ла): Файл → Зберегти на свій комп’ютер.','Надіслав(ла) файл .sb3 учителю.'];
+const CH=['Після натискання ⚑ всі герої стають на свої місця.','Репліки не накладаються.','Назви повідомлень в «оповістити» та «коли я отримую» збігаються.','Я запустив(ла) проєкт двічі, і він обидва рази працює.'];
+checks($('#steps'),'s',STEPS);checks($('#check'),'c',CH);
+
+const cards=(box,list,key)=>list.forEach(([n,t])=>{const b=el('button','g');b.dataset.k=key;b.dataset.v=n;b.append(el('b','',n),el('br'),el('span','tag',t));b.onclick=()=>{S[key]=n;if(key==='topic'){S.own='';$('#own').value=''}paint();save()};$(box).append(b)});
+cards('#tBook',[['📖 Чи знаємо ми казки','Персонаж запитує, хто автор казки. Відповідь перевіряється звуком.'],['🎨 Учимо кольори','Чарівна паличка торкається кольору, персонаж питає його назву іноземною мовою.'],['🚀 Космос','Ракета, хлопчик із прапором України, дівчинка й запитання про космонавта.']],'topic');
+cards('#tMore',[['🎄 Новорічна листівка','Вогники, сніг, привітання героїв.'],['🚦 Безпечна дорога','Світлофор і пішохід.'],['♻️ Сортуємо сміття','Куди викинути папір, скло, пластик.'],['🔢 Тренажер множення','Приклади з перевіркою відповіді.'],['🐠 Акваріум','Рибки плавають одночасно.'],['🗺 Подорож Україною','Міста та цікаві факти.']],'topic');
+cards('#levels',[['⭐ Середній','Тло, два спрайти, запуск прапорцем, репліки.'],['⭐⭐ Достатній','Усе з ⭐, повідомлення та повторення.'],['⭐⭐⭐ Високий','Усе з ⭐⭐, паралельне виконання, запитання та «якщо… інакше».']],'level');
+const topic=()=>(S.own||'').trim()||S.topic||'';
+function paint(){$$('[data-k]').forEach(b=>{const on=S[b.dataset.k]===b.dataset.v&&!(b.dataset.k==='topic'&&(S.own||'').trim());b.classList.toggle('ok',on);b.setAttribute('aria-pressed',on)});$('#topicMsg').textContent=topic()?'Твоя тема: '+topic():''}
+
+function progress(){const done=[topic(),S.level,PLAN.every(([i])=>(S[i]||'').trim()),STEPS.every((_,i)=>S['s'+i]),CH.every((_,i)=>S['c'+i]),SP.every(([i])=>(S[i]||'').trim())].filter(Boolean).length;
+ $('#fill').style.width=done/6*100+'%';$('#prog').textContent=done===6?'🎉 Усе виконано! Ти готовий(ва) до захисту.':`Виконано ${done} з 6 частин`}
+
+const inputs=$$('.wrap input,.wrap textarea:not(#report)');
+function fill(){inputs.forEach(i=>{if(i.type==='checkbox')i.checked=!!S[i.id];else i.value=S[i.id]||''});paint();progress()}
+inputs.forEach(i=>i.addEventListener('input',()=>{S[i.id]=i.type==='checkbox'?i.checked:i.value;paint();save()}));
+
+const report=()=>[`Учень/учениця: ${S.name||'—'}, клас ${S.klas||'—'}`,`Тема: ${topic()||'—'}`,`Рівень: ${S.level||'—'}`,'',...PLAN.concat(SP).map(([i,l])=>`${l}: ${S[i]||'—'}`),'',`Кроки: ${STEPS.filter((_,i)=>S['s'+i]).length} з ${STEPS.length}; самоперевірка: ${CH.filter((_,i)=>S['c'+i]).length} з ${CH.length}`].join('\n');
+$('#copy').onclick=()=>{const t=report(),r=$('#report');const fail=()=>{r.hidden=false;r.value=t;r.select();$('#copyMsg').textContent='Виділи текст нижче й скопіюй його.'};try{navigator.clipboard.writeText(t).then(()=>$('#copyMsg').textContent='✔ Звіт скопійовано.',fail)}catch(e){fail()}};
+let armed=0;$('#wipe').onclick=e=>{const b=e.target;if(!armed){armed=1;b.textContent='Точно очистити?';setTimeout(()=>{armed=0;b.textContent='Очистити все'},3000);return}armed=0;b.textContent='Очистити все';S={};save();fill();$('#report').hidden=true;$('#copyMsg').textContent=''};
+fill();
+})();
+</script>
+
+</body>
+</html>
