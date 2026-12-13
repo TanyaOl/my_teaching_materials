@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Підсумкове тестування · Кодування даних і колірні моделі</title>
+<meta name="claude:search" content="Інтерактивний підсумковий тест з інформатики для 10 класу: кодування і декодування, кодування символів, кодування графіки та колірні моделі (RGB, CMYK, HSL, HEX). 18 запитань, 9 варіантів, таймер 40 хвилин, оцінка за 12-бальною шкалою, звіт для копіювання. Світлий інтерфейс із кнопками відповідей, схожий на онлайн-вікторину.">
+<style>
+:root{--bg:#f7fbfc;--ink:#1b2a4a;--muted:#5b6b7d;--line:#d3e2e8;--teal:#0e8a9b;--blue:#2457a6;--violet:#6a4bc4;--ok:#2e9e6b;--bad:#e5575b;--tealL:#e6f5f7;--violetL:#f0ecfb;--warnL:#fff6dd}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Arial,Helvetica,sans-serif;line-height:1.5;font-size:17px}
+#top{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--line);padding:10px 18px;display:none}
+#top .in{max-width:900px;margin:0 auto;display:flex;align-items:center;gap:14px}
+#top b{font-size:15px;white-space:nowrap}
+#prog{flex:1;height:12px;background:#e3edf0;border-radius:99px;overflow:hidden}
+#prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--teal),var(--violet));transition:width .3s}
+#clock{font-weight:bold;font-size:20px;font-variant-numeric:tabular-nums;padding:4px 12px;border-radius:10px;background:var(--tealL);color:var(--teal);min-width:84px;text-align:center}
+#clock.warn{background:var(--warnL);color:#b86e00}
+#clock.crit{background:#fdeeee;color:var(--bad);animation:bl 1s infinite}
+@keyframes bl{50%{opacity:.55}}
+main{max-width:900px;margin:0 auto;padding:20px 18px 70px}
+h1{margin:6px 0 4px;font-size:30px}
+h2{font-size:21px;color:var(--teal);margin:0 0 8px}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px 24px;margin:16px 0}
+.muted{color:var(--muted)}
+.btn{font:inherit;font-weight:bold;font-size:16px;padding:10px 20px;border-radius:12px;border:2px solid var(--blue);background:#fff;color:var(--blue);cursor:pointer}
+.btn:hover{background:var(--blue);color:#fff}
+.btn.pri{background:var(--teal);border-color:var(--teal);color:#fff}.btn.pri:hover{background:#0b6f7d}
+.btn[disabled]{opacity:.4;pointer-events:none}
+input[type=text],select{font:inherit;padding:10px 12px;border:2px solid #b9cbd3;border-radius:10px;background:#fff;color:var(--ink);max-width:100%}
+input:focus,select:focus{outline:none;border-color:var(--teal)}
+label.l{display:block;font-size:14px;color:var(--muted);font-weight:bold;margin:12px 0 4px}
+.info{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:14px 0}
+.info div{background:var(--tealL);border-radius:12px;padding:12px 14px;text-align:center}
+.info b{display:block;font-size:26px;color:var(--teal)}
+.topic{display:inline-block;font-size:13px;font-weight:bold;letter-spacing:.03em;text-transform:uppercase;padding:3px 10px;border-radius:99px;background:var(--violetL);color:var(--violet);margin-bottom:8px}
+.q{overflow-wrap:anywhere;font-size:22px;font-weight:bold;line-height:1.35;margin:4px 0 14px}
+.opt{display:flex;gap:12px;align-items:flex-start;border:2px solid var(--line);border-radius:12px;padding:11px 14px;margin:8px 0;cursor:pointer;transition:border-color .12s,background .12s}
+.opt:hover{border-color:var(--blue)}
+.opt.on{border-color:var(--blue);background:#eef4fd}
+.opt .mk{flex:none;width:22px;height:22px;border:2px solid #9fb3bd;border-radius:50%;margin-top:2px;position:relative}
+.opt.multi .mk{border-radius:6px}
+.opt.on .mk{border-color:var(--blue);background:var(--blue)}
+.opt.on .mk:after{content:"";position:absolute;left:5px;top:1px;width:6px;height:11px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:rotate(45deg)}
+.hint{font-size:14px;color:var(--muted);margin:-6px 0 10px}
+.mrow{display:flex;gap:12px;align-items:center;justify-content:space-between;border:2px solid var(--line);border-radius:12px;padding:8px 12px;margin:8px 0;flex-wrap:wrap}
+.mrow span.lt{flex:1 1 200px;font-weight:bold}
+.mrow select{flex:1 1 240px}
+.mono{font-family:Consolas,Menlo,monospace}
+#nav{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 4px}
+#nav button{width:42px;height:42px;border-radius:50%;border:2px solid var(--line);background:#fff;font:inherit;font-weight:bold;cursor:pointer;color:var(--ink)}
+#nav button.done{background:var(--tealL);border-color:var(--teal);color:var(--teal)}
+#nav button.cur{border-color:var(--blue);box-shadow:0 0 0 3px #cfe0f7}
+.row{display:flex;gap:12px;justify-content:space-between;flex-wrap:wrap;margin-top:18px}
+.fade{animation:fd .3s ease}
+@keyframes fd{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.score{text-align:center}
+.score .big{font-size:84px;font-weight:bold;line-height:1;color:var(--teal)}
+.score .big small{font-size:34px;color:var(--muted)}
+.bar{height:16px;background:#e3edf0;border-radius:99px;overflow:hidden;margin:4px 0 12px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--teal),var(--violet))}
+.rv{border-left:6px solid var(--line);padding:10px 14px;margin:12px 0;border-radius:0 12px 12px 0;background:#fff}
+.rv.ok{border-color:var(--ok);background:#f2faf6}.rv.bad{border-color:var(--bad);background:#fdf3f3}
+.rv .a{font-size:15px;margin:2px 0}
+.rv .e{font-size:15px;color:var(--muted);margin-top:4px}
+.note{background:var(--warnL);border-radius:10px;padding:10px 14px;font-size:15px;margin:12px 0}
+#modal{position:fixed;inset:0;background:rgba(27,42,74,.5);display:none;align-items:center;justify-content:center;z-index:20;padding:16px}
+#modal.on{display:flex}
+#modal .box{background:#fff;border-radius:18px;padding:24px 28px;max-width:460px;width:100%;text-align:center;animation:fd .25s}
+@media(max-width:600px){body{font-size:16px}h1{font-size:24px}.card{padding:16px 16px}.q{font-size:19px}#top .in{gap:8px}#top b{display:none}#nav button{width:38px;height:38px}.score .big{font-size:64px}.btn{padding:10px 14px}.row .btn{flex:1}}
+@media(min-width:1500px){body{font-size:19px}main,#top .in{max-width:1040px}.q{font-size:25px}}
+@media print{#top,.noprint{display:none!important}.card,.rv{break-inside:avoid}}
+.rf h3{color:#0e8a9b;font-size:18px;margin:16px 0 6px}.rf h3:first-child{margin-top:0}
+.rf table{border-collapse:collapse;width:100%;margin:6px 0;font-size:14px}.rf th{background:#0e8a9b;color:#fff;padding:4px 7px;text-align:left}.rf td{border:1px solid #d3e2e8;padding:4px 7px}
+.rf .fm{background:#e6f5f7;border-radius:10px;padding:7px 12px;margin:8px 0;font-weight:bold;text-align:center}.rf .sm{font-size:14px;color:#3a4a63;margin:6px 0}
+.rf .al{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:4px;font-size:14px}.rf .al div{border:1px solid #d3e2e8;border-radius:6px;padding:2px 6px;background:#fff}
+.rf .wheel{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.rf .wheel span{color:#fff;border-radius:8px;padding:5px 10px;font-weight:bold;font-size:14px;text-shadow:none}
+@media(max-width:600px){.rf table{font-size:12px}.rf td,.rf th{padding:3px 4px}}
+#refm{position:fixed;inset:0;background:rgba(27,42,74,.5);display:none;align-items:center;justify-content:center;z-index:30;padding:14px}#refm.on{display:flex}#refm .box{background:#fff;border-radius:18px;max-width:880px;width:100%;max-height:92vh;display:flex;flex-direction:column;animation:fd .25s}#refm .hd{display:flex;justify-content:space-between;align-items:center;padding:14px 20px;border-bottom:1px solid #d3e2e8}#refm .hd b{font-size:19px}#refm .bd{overflow:auto;padding:14px 20px 20px}#rfb{font:inherit;font-weight:bold;font-size:14px;padding:6px 12px;border-radius:10px;border:2px solid var(--blue);background:#fff;color:var(--blue);cursor:pointer;white-space:nowrap}
+</style>
+</head>
+<body>
+<div id="top"><div class="in"><b id="vb">Підсумковий тест</b><div id="prog"><i></i></div><span id="cnt" class="muted" style="font-weight:bold;white-space:nowrap"></span><button id="rfb">📖 Довідка</button><span id="clock">20:00</span></div></div>
+<main id="app"></main>
+<div id="modal"><div class="box" id="mbox"></div></div>
+<div id="refm"><div class="box"><div class="hd"><b>📖 Довідка</b><button class="btn" id="rfx" style="padding:6px 14px">✕ Закрити</button></div><div class="bd"><div class="rf">
+<h3>1. Одиниці та формули</h3>
+<table><tr><td>1 байт = 8 бітів</td><td>1 КБ = 1024 байти</td></tr></table>
+<div class="fm">n бітів дають 2<sup>n</sup> комбінацій</div>
+<table><tr><th>n</th><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td><td>8</td><td>9</td><td>10</td></tr><tr><th>2<sup>n</sup></th><td>2</td><td>4</td><td>8</td><td>16</td><td>32</td><td>64</td><td>128</td><td>256</td><td>512</td><td>1 024</td></tr></table>
+<div class="fm">K = 2<sup>i</sup> &nbsp;·&nbsp; I = N × M × i &nbsp;·&nbsp; обсяг тексту = символів × довжина коду</div>
+<div class="sm">K — кількість кольорів, i — біт на піксель, N × M — кількість пікселів, I — обсяг у бітах. Щоб отримати байти, біти діляться на 8. Також: 2<sup>16</sup> = 65 536; 2<sup>24</sup> = 16 777 216.</div>
+
+<h3>2. Двійкова система</h3>
+<table><tr><th>Розряд</th><td>128</td><td>64</td><td>32</td><td>16</td><td>8</td><td>4</td><td>2</td><td>1</td></tr></table>
+<div class="sm">Число записують сумою розрядів: «1» — розряд береться, «0» — ні.</div>
+
+<h3>3. Шістнадцяткова система</h3>
+<table><tr><th>16-кова</th><td>0</td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td><td>8</td><td>9</td><td>A</td><td>B</td><td>C</td><td>D</td><td>E</td><td>F</td></tr><tr><th>10-кова</th><td>0</td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td><td>8</td><td>9</td><td>10</td><td>11</td><td>12</td><td>13</td><td>14</td><td>15</td></tr></table>
+<div class="sm"><b>З десяткової в 16-кову:</b> ділимо число на 16; частка — перша цифра, остача — друга цифра (десяткову цифру 10–15 замінюємо літерою A–F). Приклад: 47 : 16 = 2, остача 15 → <b>2F</b>.</div>
+
+<h3>4. Таблиці кодування символів</h3>
+<table><tr><th>Таблиця</th><th>Коди</th><th>Що містить</th></tr>
+<tr><td>ASCII</td><td>0–127 (128 кодів)</td><td>0–31 команди; 32 пробіл; 48–57 цифри 0–9; 65–90 великі A–Z; 97–122 малі a–z; решта — знаки. Кирилиці немає</td></tr>
+<tr><td>8-бітні (Windows-1251, KOI8-U, ISO 8859-1)</td><td>0–255 (256 кодів)</td><td>0–127 як ASCII; 128–255 — символи інших мов (в кожній таблиці свої)</td></tr>
+<tr><td>Юнікод</td><td>U+0000 …</td><td>єдина таблиця для всіх мов і емодзі; код записують як U+ і 16-кове число; UTF-8, UTF-16 — способи запису в байтах</td></tr></table>
+<div class="sm">Літери йдуть за алфавітом поспіль: код наступної літери на 1 більший.</div>
+
+<h3>5. Український алфавіт (33 літери)</h3>
+<div class="al"><div><b>1</b> А</div><div><b>2</b> Б</div><div><b>3</b> В</div><div><b>4</b> Г</div><div><b>5</b> Ґ</div><div><b>6</b> Д</div><div><b>7</b> Е</div><div><b>8</b> Є</div><div><b>9</b> Ж</div><div><b>10</b> З</div><div><b>11</b> И</div><div><b>12</b> І</div><div><b>13</b> Ї</div><div><b>14</b> Й</div><div><b>15</b> К</div><div><b>16</b> Л</div><div><b>17</b> М</div><div><b>18</b> Н</div><div><b>19</b> О</div><div><b>20</b> П</div><div><b>21</b> Р</div><div><b>22</b> С</div><div><b>23</b> Т</div><div><b>24</b> У</div><div><b>25</b> Ф</div><div><b>26</b> Х</div><div><b>27</b> Ц</div><div><b>28</b> Ч</div><div><b>29</b> Ш</div><div><b>30</b> Щ</div><div><b>31</b> Ь</div><div><b>32</b> Ю</div><div><b>33</b> Я</div></div>
+<div class="sm">Шифр зсуву: літеру замінюють іншою, що стоїть далі в алфавіті на k позицій; після Я знову А.</div>
+
+<h3>6. Колірні моделі</h3>
+<table><tr><th>Модель</th><th>Значення</th><th>Де застосовується</th></tr>
+<tr><td>RGB</td><td>R, G, B — від 0 до 255; складання світла</td><td>екрани</td></tr>
+<tr><td>CMYK</td><td>C, M, Y, K — у відсотках; фарби поглинають світло</td><td>друк</td></tr>
+<tr><td>HSL</td><td>H — тон (0–360°), S — насиченість (%), L — світлість (%)</td><td>добір кольору</td></tr>
+<tr><td>HEX</td><td>#RRGGBB: три пари 16-кових цифр, кожна пара — канал R, G, B</td><td>веб</td></tr></table>
+<div class="sm"><b>Змішування світла (RGB):</b> усі канали 0 — чорний; усі 255 — білий; червоний + зелений = жовтий; зелений + синій = блакитний; червоний + синій = пурпуровий.</div>
+<div class="wheel"><span style="background:#f00">0° червоний</span><span style="background:#ff0;color:#1b2a4a">60° жовтий</span><span style="background:#0f0;color:#1b2a4a">120° зелений</span><span style="background:#0ff;color:#1b2a4a">180° блакитний</span><span style="background:#00f">240° синій</span><span style="background:#f0f">300° пурпуровий</span></div>
+<div class="sm">Тон H між двома сусідніми кольорами колірного кола лежить між їхніми кутами. Спочатку визнач, між якими основними кольорами лежить колір.</div>
+</div></div></div></div>
+
+<script>
+(function(){
+var TOTAL_MIN=40,KEY='u_final_test_v1';
+var TOPICS=['Кодування і декодування','Кодування символів','Кодування графіки','Колірні моделі'];
+/* ===== банк: 18 слотів × 9 варіантів ===== */
+var NV=9,N=18,Q=[];
+var ALPHA='АБВГҐДЕЄЖЗИІЇЙКЛМНОПРСТУФХЦЧШЩЬЮЯ';
+function S1(q,opts,ok,exp){return {type:'single',q:q,opts:opts,ok:ok,exp:exp};}
+function TX(q,ans,exp,ph,norm){return {type:'text',q:q,ok:[ans],exp:exp,ph:ph||'',norm:norm};}
+function sh2(a,v){var r=a.slice(),k=v%a.length;return r.slice(k).concat(r.slice(0,k));}
+function hex2(n){var h=n.toString(16).toUpperCase();return h.length<2?'0'+h:h;}
+function hueOf(r,g,b){r/=255;g/=255;b/=255;var mx=Math.max(r,g,b),mn=Math.min(r,g,b),d=mx-mn,h=0;if(d>0){if(mx===r)h=60*(((g-b)/d)%6);else if(mx===g)h=60*((b-r)/d+2);else h=60*((r-g)/d+4);if(h<0)h+=360;}return Math.round(h)%360;}
+function build(v){
+ var q=[],t=0;
+ function add(topic,o){o.t=topic;q.push(o);}
+ /* ---- Тема 1: кодування і декодування ---- */
+ var C1=[
+  S1('Отримувач за таблицею азбуки Морзе перетворює послідовність «-.. .- -. ..» на слово ДАНІ. Як називається ця дія?',['Кодування','Декодування','Шифрування','Стискання'],1,'Декодування — відновлення початкового повідомлення з коду. Запис повідомлення за правилом коду — кодування.'),
+  S1('Перетворення інформації з однієї форми подання в іншу за певним правилом — це…',['Декодування','Передавання','Кодування','Збереження'],2,'Це і є кодування. Зворотний процес називають декодуванням.'),
+  S1('Правило, за яким кожному символу повідомлення відповідає певна комбінація знаків, називають…',['Каналом','Кодом','Приймачем','Джерелом'],1,'Код — це правило (набір відповідностей) для запису повідомлення в іншій формі.'),
+  S1('У схемі передавання інформації пристрій чи людина, що перетворює повідомлення на сигнали для каналу, — це…',['Джерело','Передавач','Приймач','Отримувач'],1,'Передавач кодує повідомлення в сигнали, приймач — відновлює його.'),
+  S1('Яка частина схеми передавання інформації відновлює повідомлення із сигналів каналу?',['Джерело','Передавач','Приймач','Код'],2,'Приймач перетворює сигнали каналу на повідомлення, яке отримує отримувач.'),
+  S1('Яка найменша одиниця вимірювання інформації?',['Байт','Біт','Кілобайт','Символ'],1,'Біт може набувати двох значень: 0 або 1. Байт містить 8 бітів.'),
+  S1('Скільки бітів міститься в одному байті?',['4','8','16','1024'],1,'1 байт = 8 бітів. У 1 кілобайті 1024 байти.'),
+  S1('Шифрування — це кодування, метою якого є…',['Зменшити обсяг повідомлення','Приховати зміст повідомлення від сторонніх','Пришвидшити передавання','Збільшити довжину каналу'],1,'Шифрування приховує зміст повідомлення: прочитати його може лише той, хто знає ключ.'),
+  S1('Який із записів є двійковим кодом?',['20491','A5F3','01101001','ДАНІ'],2,'У двійковому коді використовують лише цифри 0 і 1.')
+ ];
+ add(0,C1[v]);
+ var nums=[3,5,9,12,6,10,7,13,11],n=nums[v],bn=('0000'+n.toString(2)).slice(-4);
+ add(0,TX('Запиши число '+n+' у чотирибітному двійковому коді (лише цифри 0 і 1).',bn,n+' у двійковій системі — '+bn+'. Перевірка: сума розрядів зі «степенями двійки» 8, 4, 2, 1 дає '+n+'.','4 цифри'));
+ var Ks=[20,10,30,12,40,6,50,100,17],K=Ks[v],bits=Math.ceil(Math.log(K)/Math.LN2-1e-9);
+ add(0,S1('Скільки бітів потрібно, щоб закодувати '+K+' різних символів кодами однакової довжини?',[Math.max(1,bits-1),bits,bits+1,bits+2].map(function(x){return x+' '+(x===1?'біт':(x<5?'біти':'бітів'));}),1,(bits-1)+' бітів дають 2^'+(bits-1)+' = '+Math.pow(2,bits-1)+' комбінацій — мало; '+bits+' бітів дають 2^'+bits+' = '+Math.pow(2,bits)+' ≥ '+K+'.'));
+ var W=[['КОД',3],['БІТ',2],['ДАНІ',4],['ФАЙЛ',1],['РЕЖИМ',3],['ЗНАК',5],['КОЛІР',2],['ПАРА',6],['МЕТА',4]][v],enc=W[0].split('').map(function(c){return ALPHA[(ALPHA.indexOf(c)+W[1])%33];}).join('');
+ add(0,TX('Шифр зсуву: кожну літеру слова '+W[0]+' заміни літерою, що стоїть далі в алфавіті; зсув — '+W[1]+' (алфавіт із 33 літер: '+ALPHA+'; після Я знову А). Запиши зашифроване слово великими літерами.',enc,'Зсув '+W[1]+': '+W[0].split('').map(function(c,i){return c+'→'+enc[i];}).join(', ')+'. Розшифрування — зсув у зворотний бік.','слово','up'));
+ /* ---- Тема 2: кодування символів ---- */
+ var C2=[
+  S1('Скільки кодових позицій має таблиця ASCII?',['64 (коди 0–63)','128 (коди 0–127)','256 (коди 0–255)','понад 1 мільйон'],1,'ASCII — 128 кодів (0–127). Коди 128–255 — вже 8-бітні розширення, не ASCII.'),
+  S1('Скільки різних символів можна закодувати однобайтовою (8-бітною) таблицею?',['128','256','1024','65 536'],1,'8 бітів дають 2⁸ = 256 комбінацій.'),
+  S1('Для чого в таблиці ASCII використано коди 0–31?',['Для великих літер','Для керувальних команд (Enter, сигнал тощо)','Для кириличних літер','Для емодзі'],1,'Коди 0–31 — керувальні команди, 32–127 — латиниця, цифри та знаки.'),
+  S1('Які символи кодують ASCII-коди 32–127?',['Кирилицю та ієрогліфи','Латиницю, цифри та знаки','Лише цифри','Емодзі'],1,'Ці коди однакові на всіх комп’ютерах: латиниця, цифри й знаки.'),
+  S1('Чому лише таблиці ASCII недостатньо для запису українського тексту?',['У ній немає кириличних літер','Вона надто велика','Вона працює лише з цифрами','Вона не двійкова'],0,'ASCII містить лише 128 кодів і не має кирилиці, тому створили 8-бітні розширення та Юнікод.'),
+  S1('Для чого створено Юнікод?',['Щоб стискати текст','Щоб мати єдину таблицю символів усіх мов','Щоб шифрувати повідомлення','Щоб збільшити швидкість процесора'],1,'Юнікод — єдина таблиця для символів усіх мов світу і навіть емодзі.'),
+  S1('Скільки бітів на символ використовує 8-бітна таблиця Windows-1251?',['4','8','16','32'],1,'Windows-1251 — 8-бітне розширення (не ASCII) для кирилиці.'),
+  S1('UTF-8 — це…',['Окрема мова програмування','Спосіб запису кодів Юнікоду в байтах','Формат зображень','Різновид шифрування'],1,'UTF-8 і UTF-16 — способи запису кодів Юнікоду в байтах.'),
+  S1('Як позначають код символу в Юнікоді, наприклад для літери Я?',['U+042F','#042F','ASCII 042F','042F%'],0,'Код Юнікоду записують як U+ і шістнадцяткове число: Я — U+042F.')
+ ];
+ add(1,C2[v]);
+ var GW=[['Привіт','Ïðèâ³ò'],['клас','êëàñ'],['урок','óðîê'],['код','êîä'],['дані','äàí³'],['файл','ôàéë']];
+ if(v<6){var g=GW[v];add(1,S1('Замість слова «'+g[0]+'» на екрані з’явилося «'+g[1]+'». Яка найімовірніша причина?',['У файлі менше символів, ніж потрібно','Текст відкрито в іншій таблиці кодування, ніж та, в якій його записали','Комп’ютер не має літер українського алфавіту','Байти тексту пошкоджені вірусом'],1,'Той самий байт у різних таблицях (Windows-1251, ISO 8859-1, KOI8-U) відповідає різним символам. Неправильна таблиця — «зламаний» текст.'));}
+ else{var G2=[
+  S1('Один і той самий код (байт) у різних 8-бітних таблицях кодування означає…',['Той самий символ','Різні символи','Лише цифру','Керувальну команду завжди'],1,'Наприклад, байт DF — це «Я» у Windows-1251 і «ß» в ISO 8859-1.'),
+  S1('Як найнадійніше уникнути «кракозябр» у тексті різними мовами?',['Збільшити шрифт','Зберігати текст у Юнікоді','Видалити пробіли','Перейменувати файл'],1,'Юнікод має єдину таблицю для всіх мов, тому коди не конфліктують.'),
+  S1('Що таке Windows-1251?',['8-бітна таблиця кодування для кирилиці','Формат зображень','Різновид Юнікоду','Мова програмування'],0,'Windows-1251 і KOI8-U — 8-бітні розширення (не ASCII) для кирилиці.')];add(1,G2[v-6]);}
+ var cp=[75,80,90,97,100,105,112,120,122][v],ch=String.fromCharCode(cp);
+ add(1,TX('Код літери «'+ch+'» в ASCII — '+cp+'. Запиши цей код у шістнадцятковій системі (дві цифри).',hex2(cp),cp+' : 16 = '+Math.floor(cp/16)+' (остача '+(cp%16)+') → '+hex2(cp)+'.','HEX','up'));
+ var Ls=[12,20,15,30,25,8,50,40,18],Bs=[16,8,16,8,16,16,8,16,16],L=Ls[v],B=Bs[v];
+ add(1,TX('Текст має '+L+' символів, кожен символ кодується '+B+' бітами. Який обсяг тексту в байтах? Запиши лише число.',String(L*B/8),'Обсяг = кількість символів × довжина коду = '+L+' · '+B+' = '+(L*B)+' бітів, а '+(L*B)+' : 8 = '+(L*B/8)+' байтів.','число'));
+ var TP=['Це єдина таблиця для символів різних мов світу','Кожному символу відповідає унікальний код, наприклад Я — U+042F','UTF-8 і UTF-16 — способи запису кодів Юнікоду в байтах','Він має понад мільйон кодових позицій','У ньому є і кирилиця, і емодзі'],FP=['Він містить лише 256 символів','Він створений тільки для латиниці','Для кожної мови потрібна окрема таблиця Юнікоду','Код символу в Юнікоді завжди займає 1 байт','У ньому немає кирилиці'];
+ var tsel=v%2===0?[v%5,(v+2)%5]:[v%5,(v+2)%5,(v+3)%5],fsel=v%2===0?[(v+1)%5,(v+3)%5]:[(v+1)%5],mo=[],mk=[];
+ tsel.forEach(function(i){mo.push(TP[i]);mk.push(mo.length-1);});fsel.forEach(function(i){mo.push(FP[i]);});
+ /* перемішування порядку тверджень детерміновано */
+ var perm=mo.map(function(_,i){return i;});perm=sh2(perm,v+1);var opts2=perm.map(function(i){return mo[i];}),ok2=[];perm.forEach(function(i,pos){if(mk.indexOf(i)>=0)ok2.push(pos);});
+ add(1,{type:'multi',q:'Які твердження про Юнікод правильні? Познач усі правильні.',opts:opts2,ok:ok2,exp:'Юнікод — єдина таблиця для символів усіх мов, понад 1,1 млн кодових позицій; UTF-8 і UTF-16 — способи запису його кодів у байтах. Таблиці на 256 символів — це 8-бітні розширення.'});
+ /* ---- Тема 3: кодування графіки ---- */
+ var C3=[
+  S1('Яке зображення можна збільшувати без втрати якості, бо воно зберігається як набір описів фігур?',['Растрове','Векторне','Чорно-біле','Стисле'],1,'Векторне зображення складається з геометричних об’єктів, які перераховуються під будь-який масштаб.'),
+  S1('Що таке піксель?',['Найменший елемент растрового зображення','Одиниця вимірювання звуку','Формат файлу','Вид шрифту'],0,'Піксель — найменший елемент растрового зображення; растр — прямокутна ділянка з пікселів.'),
+  S1('Растр — це…',['Набір формул фігур','Прямокутна ділянка з пікселів','Тип кольорової моделі','Спосіб шифрування'],1,'Растрове зображення — матриця пікселів, записаних рядок за рядком.'),
+  S1('Що таке просторова дискретизація?',['Збільшення зображення','Перетворення аналогової форми подання графічних даних на цифрову','Видалення кольорів','Друк зображення'],1,'Неперервне зображення розбивають на окремі точки (пікселі) — і воно стає цифровим.'),
+  S1('Що зберігається у векторному зображенні?',['Колір кожного пікселя','Опис геометричних фігур (параметри, формули)','Лише чорно-білі точки','Звук'],1,'Вектор — це опис об’єктів: координати, розміри, колір, товщина лінії.'),
+  S1('Що таке роздільна здатність зображення?',['Кількість кольорів у палітрі','Кількість пікселів на одиницю довжини (наприклад, ppi)','Розмір файлу в мегабайтах','Кількість шарів'],1,'Чим вища роздільна здатність, тим вища якість зображення.'),
+  S1('Що відбувається з растровим зображенням, якщо його сильно збільшити?',['Стає чіткішим','Стають помітними окремі пікселі','Змінюється колірна модель','Воно стає векторним'],1,'Растр має фіксовану кількість пікселів, тому при збільшенні видно «квадратики».'),
+  S1('Глибина кольору — це…',['Кількість пікселів у рядку','Кількість бітів, що кодують один піксель','Кількість шарів у зображенні','Розмір екрана'],1,'Глибина кольору i — бітів на піксель; кількість кольорів K = 2ⁱ.'),
+  S1('Який формат є векторним?',['JPG','PNG','SVG','BMP'],2,'SVG зберігає зображення як опис фігур; JPG, PNG і BMP — растрові формати.')
+ ];
+ add(2,C3[v]);
+ var Kc=[4,16,64,256,8,32,128,2,1024],kc=Kc[v],ic=Math.round(Math.log(kc)/Math.LN2);
+ add(2,TX('Скільки бітів на піксель потрібно, щоб закодувати '+kc+' кольорів? Запиши лише число.',String(ic),kc+' = 2^'+ic+', тому глибина кольору i = '+ic+' (K = 2ⁱ).','число'));
+ var V=[[100,100,256],[20,20,16],[40,50,2],[64,64,16],[10,10,256],[32,32,4],[16,16,256],[80,60,2],[30,30,16]][v],iv=Math.round(Math.log(V[2])/Math.LN2),bytes=V[0]*V[1]*iv/8;
+ add(2,TX('Растрове зображення має розмір '+V[0]+' × '+V[1]+' пікселів, у палітрі '+V[2]+' кольорів. Який обсяг зображення в байтах? Запиши лише число.',String(bytes),V[2]+' = 2^'+iv+', тому i = '+iv+'. I = '+V[0]+' · '+V[1]+' · '+iv+' = '+(V[0]*V[1]*iv)+' бітів, а '+(V[0]*V[1]*iv)+' : 8 = '+bytes+' байтів.','число'));
+ var Rr=['10110001','01100110','11000011','00111100','10101010','01001001','11110000','00011011','10010110'][v],sq=Rr.split('').map(function(c){return c==='1'?'■':'□';}).join(' ');
+ add(2,TX('Темний піксель кодують числом 1, світлий — числом 0. Запиши код рядка з 8 пікселів: '+sq,Rr,'■ → 1, □ → 0, тому рядок кодується як '+Rr+' (1 біт на піксель, усього 8 бітів = 1 байт).','8 цифр'));
+ var DP=[[1,'2 кольори (чорно-біле)'],[2,'4 кольори'],[4,'16 кольорів'],[8,'256 кольорів або відтінків сірого'],[16,'65 536 кольорів'],[24,'16 777 216 кольорів (True Color)']],ps=[v%6,(v+2)%6,(v+4)%6].sort(),dis=DP[(v+1)%6];
+ var dl=ps.map(function(i){return DP[i][0]+(DP[i][0]===1?' біт':DP[i][0]<5?' біти':' бітів')+' на піксель';}),dr=ps.map(function(i){return DP[i][1];});dr.push(dis[1]);
+ var dperm=sh2([0,1,2,3],v),dright=dperm.map(function(i){return dr[i];}),dok=[0,1,2].map(function(k){return dperm.indexOf(k);});
+ add(2,{type:'match',q:'Установи відповідність між глибиною кольору та кількістю кольорів, які вона дає.',left:dl,right:dright,ok:dok,exp:'K = 2ⁱ: '+ps.map(function(i){return '2^'+DP[i][0]+' = '+['2','4','16','256','65 536','16 777 216'][[1,2,4,8,16,24].indexOf(DP[i][0])];}).join('; ')+'.'});
+ /* ---- Тема 4: колірні моделі ---- */
+ var RC=[[255,0,0,'Червоний'],[0,255,0,'Зелений'],[0,0,255,'Синій'],[255,255,0,'Жовтий'],[0,255,255,'Блакитний'],[255,0,255,'Пурпуровий'],[0,0,0,'Чорний'],[255,255,255,'Білий'],[255,165,0,'Помаранчевий']],rc=RC[v];
+ var wrong=RC.filter(function(c){return c[3]!==rc[3];}),wo=[wrong[v%8],wrong[(v+3)%8],wrong[(v+5)%8]],nm=[rc[3]].concat(wo.map(function(c){return c[3];})),pp=sh2([0,1,2,3],v+2);
+ add(3,S1('Який колір відповідає запису RGB('+rc[0]+', '+rc[1]+', '+rc[2]+')?',pp.map(function(i){return nm[i];}),pp.indexOf(0),'RGB('+rc.slice(0,3).join(', ')+') — це '+rc[3].toLowerCase()+'. Підказка: R + G = жовтий, G + B = блакитний, R + B = пурпуровий, усі канали по 255 = білий, усі 0 = чорний.'));
+ var HX=[[255,165,0],[0,128,255],[255,0,128],[17,34,51],[128,0,255],[0,200,100],[255,255,0],[64,64,64],[240,100,16]][v];
+ add(3,TX('Запиши в HEX колір RGB('+HX.join(', ')+') у форматі #RRGGBB.','#'+HX.map(hex2).join(''),HX.join(', ')+' → '+HX.map(function(x){return x+' = '+hex2(x);}).join('; ')+'. Разом #'+HX.map(hex2).join('')+'.','#______','hex'));
+ var HC=[[255,0,0],[255,255,0],[0,255,0],[0,255,255],[0,0,255],[255,0,255],[255,165,0],[255,128,0],[0,255,128]][v],hh=hueOf(HC[0],HC[1],HC[2]);
+ add(3,TX('Колір RGB('+HC.join(', ')+'). Яке значення H (тон) у моделі HSL, у градусах? Запиши лише число.',String(hh),'На колірному колі: червоний 0°, жовтий 60°, зелений 120°, блакитний 180°, синій 240°, пурпуровий 300°. Для RGB('+HC.join(', ')+') H = '+hh+'°.','число'));
+ var MS=[
+  {q:'Для кожної колірної моделі обери, для чого вона найчастіше використовується.',L:['RGB','CMYK','HSL','HEX'],R:['Екрани: колір утворюють три світлові канали','Друк на папері: колір утворюють фарби','Інтуїтивний добір кольору за тоном, насиченістю і світлістю','Компактний запис кольору у вебі: #RRGGBB'],e:'RGB — екрани (світло), CMYK — друк (фарби), HSL — тон, насиченість, світлість, HEX — запис RGB у шістнадцятковій системі.'},
+  {q:'Установи відповідність між параметром і його змістом.',L:['H','S','L','K'],R:['Тон — положення кольору на колірному колі (0–360°)','Насиченість — наскільки колір «чистий»','Світлість — від чорного до білого','Чорна фарба в моделі CMYK'],e:'H, S, L — параметри моделі HSL; K — чорна складова моделі CMYK.'},
+  {q:'Установи відповідність між моделлю та способом утворення кольору.',L:['RGB','CMYK','HSL','HEX'],R:['Адитивна: складання світла трьох каналів','Субтрактивна: поглинання світла шарами фарб','Перцепційна: опис кольору так, як його сприймає людина','Запис значень RGB у шістнадцятковій системі'],e:'RGB — адитивна, CMYK — субтрактивна, HSL — перцепційна, HEX — шістнадцятковий запис RGB.'}
+ ][v%3],drop=Math.floor(v/3),li=[0,1,2,3].filter(function(i){return i!==drop;}),dr2=[0,1,2,3];
+ var sp=sh2(dr2,v+1),mR=sp.map(function(i){return MS.R[i];}),mok=li.map(function(i){return sp.indexOf(i);});
+ add(3,{type:'match',q:MS.q,left:li.map(function(i){return MS.L[i];}),right:mR,ok:mok,exp:MS.e});
+ return q;}
+var app=document.getElementById('app'),top_=document.getElementById('top'),clock=document.getElementById('clock');
+var S=null,timer=null,cur=0;
+function $(i){return document.getElementById(i);}
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
+function load(){try{return JSON.parse(localStorage.getItem(KEY)||'null');}catch(e){return null;}}
+function shuf(a){a=a.slice();for(var k=a.length-1;k>0;k--){var j=Math.floor(Math.random()*(k+1)),t=a[k];a[k]=a[j];a[j]=t;}return a;}
+function normText(v,q){v=String(v||'').replace(/[\s ]/g,'').replace(/,/g,'.');if(q.norm==='hex')v='#'+v.replace(/^#/,'').toUpperCase();else if(q.norm==='up')v=v.toUpperCase();return v;}
+/* ===== перевірка ===== */
+function isRight(i){var q=Q[i],a=S.ans[i];if(a===undefined||a===null)return false;
+ if(q.type==='single'){return a===q.ok;}
+ if(q.type==='multi'){return Array.isArray(a)&&a.length===q.ok.length&&q.ok.every(function(x){return a.indexOf(x)>=0;});}
+ if(q.type==='text'){return q.ok.indexOf(normText(a,q))>=0;}
+ if(q.type==='match'){return q.left.every(function(_,k){return a[k]===q.ok[k];});}
+ return false;}
+function answered(i){var q=Q[i],a=S.ans[i];if(a===undefined||a===null)return false;
+ if(q.type==='multi')return a.length>0;if(q.type==='text')return String(a).trim()!=='';
+ if(q.type==='match')return q.left.some(function(_,k){return a[k]!==undefined&&a[k]!==''&&a[k]!==null;});return true;}
+function fmtAns(i,a){var q=Q[i];if(a===undefined||a===null)return '—';
+ if(q.type==='single')return q.opts[a];
+ if(q.type==='multi')return a.length?a.map(function(x){return q.opts[x];}).join('; '):'—';
+ if(q.type==='text')return String(a).trim()||'—';
+ return q.left.map(function(l,k){return l+' → '+(a[k]!==undefined&&a[k]!==null&&a[k]!==''?q.right[a[k]]:'—');}).join('; ');}
+function fmtOk(i){var q=Q[i];
+ if(q.type==='single')return q.opts[q.ok];
+ if(q.type==='multi')return q.ok.map(function(x){return q.opts[x];}).join('; ');
+ if(q.type==='text')return q.ok[0];
+ return q.left.map(function(l,k){return l+' → '+q.right[q.ok[k]];}).join('; ');}
+/* ===== екрани ===== */
+function start(){
+ top_.style.display='none';clearInterval(timer);
+ app.innerHTML='<h1>Підсумкове тестування</h1><div class="muted">Кодування і декодування · кодування символів · кодування графіки · колірні моделі</div>'+
+ '<div class="card fade"><div class="info"><div><b>18</b>запитань</div><div><b>40 хв</b>на виконання</div><div><b>12 балів</b>максимум</div></div>'+
+ '<ul style="line-height:1.7;margin:8px 0"><li>Запитання бувають із однією правильною відповіддю, з кількома правильними, на встановлення відповідності та з короткою відповіддю.</li><li>Між запитаннями можна переходити, відповіді можна змінювати до завершення.</li><li>Обери варіант, який назвав учитель. Підказок немає. Після завершення побачиш бал, результат за темами й номери запитань, у яких були помилки (правильні відповіді не показуються).</li><li>Під час тесту можна відкривати «📖 Довідку» вгорі: там таблиці й формули, але не готові відповіді.</li><li>Результат треба скопіювати й надіслати вчителю в Teams.</li><li>Оцінка за 12-бальною шкалою: кількість правильних відповідей ÷ 18 × 12, з округленням.</li><li>Коли вийде час, тест завершиться автоматично. Не закривай вкладку.</li></ul>'+
+ '<label class="l" for="nm">Прізвище, ім’я</label><input type="text" id="nm" style="width:100%;max-width:340px" autocomplete="off"><label class="l" for="cl">Клас</label><input type="text" id="cl" style="width:120px" autocomplete="off"><label class="l" for="vr">Варіант (його називає вчитель)</label><select id="vr" style="width:170px"><option value="">— обери —</option>'+[1,2,3,4,5,6,7,8,9].map(function(x){return '<option value="'+x+'">Варіант '+x+'</option>';}).join('')+'</select>'+
+ '<div class="row"><span class="muted" id="er" style="align-self:center"></span><button class="btn pri" id="go">Почати тест ›</button></div></div>';
+ $('go').onclick=function(){var n=$('nm').value.trim();if(!n){$('er').textContent='Введи прізвище та ім’я.';$('nm').focus();return;}
+  if(!$('cl').value.trim()){$('er').textContent='Введи клас.';$('cl').focus();return;}
+  if(!$('vr').value){$('er').textContent='Обери свій варіант.';$('vr').focus();return;}
+  var vv=parseInt($('vr').value,10)-1;Q=build(vv);
+  S={name:n,cls:$('cl').value.trim(),v:vv,t0:Date.now(),end:Date.now()+TOTAL_MIN*60000,ord:Q.map(function(q){return q.type==='match'?shuf(q.right.map(function(_,k){return k;})):shuf((q.opts||[]).map(function(_,k){return k;}));}),ans:{},done:false,cur:0};
+  save();cur=0;run();};}
+function run(){top_.style.display='block';$('vb').textContent='Варіант '+(S.v+1);cur=S.cur||0;tick();clearInterval(timer);timer=setInterval(tick,500);draw(true);}
+function tick(){var left=Math.max(0,S.end-Date.now()),m=Math.floor(left/60000),s=Math.floor(left/1000)%60;
+ clock.textContent=(m<10?'0':'')+m+':'+(s<10?'0':'')+s;clock.className=left<=60000?'crit':left<=300000?'warn':'';
+ if(left<=0&&!S.done){finish(true);}}
+function progress(){var n=0;for(var i=0;i<N;i++)if(answered(i))n++;$('prog').firstChild.style.width=(n/N*100)+'%';$('cnt').textContent=n+' / '+N;}
+function draw(anim){
+ var q=Q[cur],o=S.ord[cur],a=S.ans[cur],h='';
+ h+='<div id="nav">'+Q.map(function(_,i){return '<button data-i="'+i+'" class="'+(answered(i)?'done ':'')+(i===cur?'cur':'')+'">'+(i+1)+'</button>';}).join('')+'</div>';
+ h+='<div class="card'+(anim?' fade':'')+'"><span class="topic">'+TOPICS[q.t]+' · запитання '+(cur+1)+' з '+N+'</span><div class="q">'+esc(q.q)+'</div>';
+ if(q.type==='single'||q.type==='multi'){
+  if(q.type==='multi')h+='<div class="hint">Можливо кілька правильних відповідей.</div>';
+  o.forEach(function(k){var on=q.type==='single'?a===k:(a&&a.indexOf(k)>=0);h+='<div class="opt '+(q.type==='multi'?'multi ':'')+(on?'on':'')+'" data-k="'+k+'"><span class="mk"></span><span>'+esc(q.opts[k])+'</span></div>';});}
+ else if(q.type==='text'){h+='<input type="text" id="tx" class="mono" style="font-size:22px;width:100%;max-width:320px" placeholder="'+(q.ph||'')+'" autocomplete="off" autocapitalize="off" value="'+(a?esc(a).replace(/"/g,'&quot;'):'')+'">';}
+ else{h+='<div class="hint">Для кожного пункту обери відповідність зі списку.</div>';
+  q.left.forEach(function(l,k){h+='<div class="mrow"><span class="lt">'+esc(l)+'</span><select data-l="'+k+'"><option value="">— обери —</option>'+o.map(function(r){return '<option value="'+r+'"'+(a&&a[k]===r?' selected':'')+'>'+esc(q.right[r])+'</option>';}).join('')+'</select></div>';});}
+ h+='<div class="row noprint"><button class="btn" id="pv"'+(cur===0?' disabled':'')+'>‹ Назад</button>'+(cur<N-1?'<button class="btn pri" id="nx">Далі ›</button>':'<button class="btn pri" id="fin">Завершити тест</button>')+'</div></div>';
+ app.innerHTML=h;progress();
+ [].forEach.call(app.querySelectorAll('#nav button'),function(b){b.onclick=function(){go(+b.dataset.i);};});
+ [].forEach.call(app.querySelectorAll('.opt'),function(d){d.onclick=function(){var k=+d.dataset.k;
+  if(q.type==='single')S.ans[cur]=k;else{var x=S.ans[cur]||[],p=x.indexOf(k);if(p>=0)x.splice(p,1);else x.push(k);S.ans[cur]=x;}save();draw();};});
+ var tx=$('tx');if(tx){tx.oninput=function(){S.ans[cur]=tx.value;save();progress();updNav();};}
+ [].forEach.call(app.querySelectorAll('select'),function(s){s.onchange=function(){var x=S.ans[cur]||{};x[+s.dataset.l]=s.value===''?null:+s.value;S.ans[cur]=x;save();progress();updNav();};});
+ $('pv').onclick=function(){go(cur-1);};if($('nx'))$('nx').onclick=function(){go(cur+1);};if($('fin'))$('fin').onclick=askFinish;}
+function updNav(){[].forEach.call(app.querySelectorAll('#nav button'),function(b,i){b.classList.toggle('done',answered(i));});}
+function go(i){if(i<0||i>=N)return;S.cur=cur=i;save();draw(true);window.scrollTo({top:0,behavior:'smooth'});}
+function askFinish(){var un=[];for(var i=0;i<N;i++)if(!answered(i))un.push(i+1);
+ $('mbox').innerHTML='<h2>Завершити тест?</h2><p>'+(un.length?'Без відповіді залишилося запитань: <b>'+un.length+'</b> ('+un.join(', ')+'). За них нарахується 0 балів.':'Ти відповів(ла) на всі запитання.')+' Після завершення змінити відповіді не можна.</p><div class="row" style="justify-content:center"><button class="btn" id="mn">Повернутися</button><button class="btn pri" id="my">Так, завершити</button></div>';
+ $('modal').classList.add('on');$('mn').onclick=function(){$('modal').classList.remove('on');};$('my').onclick=function(){$('modal').classList.remove('on');finish(false);};}
+function level(sc){return sc>=10?'Високий рівень':sc>=7?'Достатній рівень':sc>=4?'Середній рівень':'Початковий рівень';}
+function finish(auto){if(S.done&&!auto)return;S.done=true;S.fin=Date.now();clearInterval(timer);$('modal').classList.remove('on');save();result(auto);}
+function result(auto){
+ top_.style.display='none';
+ var sc=0,per=TOPICS.map(function(){return [0,0];}),rv='';
+ for(var i=0;i<N;i++){var r=isRight(i);if(r)sc++;per[Q[i].t][1]++;if(r)per[Q[i].t][0]++;}
+ S.right=sc;S.score=Math.round(sc*12/N);var g=S.score;
+ var used=Math.min(S.fin,S.end)-S.t0,um=Math.floor(used/60000),us=Math.floor(used/1000)%60;
+ var bad=[];for(i=0;i<N;i++){if(!isRight(i))bad.push(i+1);}
+ var rep_=report(sc,g,per,bad,um,us,auto);
+ app.innerHTML='<div class="card score fade"><div class="muted">'+esc(S.name)+(S.cls?' · '+esc(S.cls)+' клас':'')+'</div><h1 style="margin:6px 0">Результат тестування</h1><div class="big">'+g+'<small> / 12</small></div><div style="font-size:22px;font-weight:bold;margin:6px 0">'+level(g)+'</div><div>Правильних відповідей: <b>'+sc+' з '+N+'</b> · варіант '+(S.v+1)+'</div><div class="muted">Витрачено часу: '+um+' хв '+us+' с'+(auto?' · час вийшов, тест завершено автоматично':'')+'</div></div>'+
+ '<div class="card fade"><h2>Результат за темами</h2>'+TOPICS.map(function(t,k){return '<div><b>'+t+'</b> — '+per[k][0]+' з '+per[k][1]+'</div><div class="bar"><i style="width:'+(per[k][0]/per[k][1]*100)+'%"></i></div>';}).join('')+'</div>'+
+ '<div class="card fade"><h2>Запитання з помилками</h2>'+(bad.length?'<div style="font-size:22px;font-weight:bold">'+bad.join(', ')+'</div><div class="muted">Правильні відповіді не показуються — розбір буде на уроці.</div>':'<div style="font-size:20px">Помилок немає — усі відповіді правильні!</div>')+'</div>'+
+ '<div class="card fade noprint"><h2>Звіт для вчителя</h2><div class="muted" style="margin-bottom:8px">Натисни «Копіювати звіт» і встав його в повідомлення вчителю в Teams.</div><textarea id="rp" readonly style="width:100%;min-height:210px;font:15px/1.5 Consolas,Menlo,monospace;padding:10px;border:2px solid #b9cbd3;border-radius:10px">'+esc(rep_)+'</textarea><div class="row"><span id="cm" class="muted" style="align-self:center"></span><button class="btn pri" id="cp">📋 Копіювати звіт</button></div></div>'+
+ '';
+ $('cp').onclick=function(){copyRep(rep_);};
+ window.scrollTo(0,0);}
+function report(sc,g,per,bad,um,us,auto){var L=['ПІДСУМКОВЕ ТЕСТУВАННЯ · КОДУВАННЯ ДАНИХ І КОЛІРНІ МОДЕЛІ','Прізвище, ім’я: '+S.name,'Клас: '+(S.cls||'—'),'Варіант: '+(S.v+1),'Бал: '+g+' з 12 ('+level(g)+')','Правильних відповідей: '+sc+' з '+N,''];
+ TOPICS.forEach(function(t,k){L.push(t+': '+per[k][0]+' з '+per[k][1]);});
+ L.push('','Запитання з помилками: '+(bad.length?bad.join(', '):'немає'),'Витрачено часу: '+um+' хв '+us+' с'+(auto?' (час вийшов)':''));return L.join('\n');}
+function copyRep(t){var m=$('cm'),ta=$('rp');function ok(){m.className='ok';m.style.color='#2e9e6b';m.style.fontWeight='bold';m.textContent='✓ Скопійовано. Встав у Teams (Ctrl+V).';}
+ function fb(){ta.focus();ta.select();var r=false;try{r=document.execCommand('copy');}catch(e){}if(r)ok();else{m.textContent='Виділи текст у полі й скопіюй вручну (Ctrl+C).';}}
+ try{if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(ok,fb);return;}}catch(e){}fb();}
+$('rfb').onclick=function(){$('refm').classList.add('on');};$('rfx').onclick=function(){$('refm').classList.remove('on');};$('refm').onclick=function(e){if(e.target===$('refm'))$('refm').classList.remove('on');};
+window.addEventListener('beforeunload',function(e){if(S&&!S.done&&top_.style.display==='block'){e.preventDefault();e.returnValue='';}});
+if(/[?&]reset/.test(location.search)){try{localStorage.removeItem(KEY);}catch(e){}history.replaceState(null,'',location.pathname);}
+S=load();if(S&&S.v!==undefined)Q=build(S.v);
+if(S&&S.v!==undefined&&S.done)result(false);else if(S&&S.v!==undefined&&S.end>Date.now()&&S.ord&&S.ord.length===N)run();else if(S&&S.v!==undefined&&!S.done&&S.ord){finish(true);}else start();
+window.__t={get S(){return S;},get Q(){return Q;},isRight:isRight,go:go,build:build,N:N};
+})();
+</script>
+</body>
+</html>

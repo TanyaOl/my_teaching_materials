@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="uk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Довідка для тесту: таблиці й формули</title>
+<meta name="claude:search" content="Довідкова сторінка з інформатики для 10 класу, яку можна використовувати під час тесту: одиниці та формули, степені двійки, двійкові розряди, шістнадцяткова система, таблиці кодування ASCII і Юнікод, український алфавіт з номерами, колірні моделі та колірне коло. Лише таблиці й правила, без розв'язаних завдань. Світлий друкований вигляд.">
+<style>body{margin:0;background:#f7fbfc;color:#1b2a4a;font-family:Arial,Helvetica,sans-serif;line-height:1.45;font-size:16px}main{max-width:900px;margin:0 auto;padding:18px}h1{font-size:26px;margin:4px 0}.sub{color:#5b6b7d;margin-bottom:10px}.box{background:#fff;border:1px solid #d3e2e8;border-radius:14px;padding:16px 20px}.rf h3{color:#0e8a9b;font-size:18px;margin:16px 0 6px}.rf h3:first-child{margin-top:0}
+.rf table{border-collapse:collapse;width:100%;margin:6px 0;font-size:14px}.rf th{background:#0e8a9b;color:#fff;padding:4px 7px;text-align:left}.rf td{border:1px solid #d3e2e8;padding:4px 7px}
+.rf .fm{background:#e6f5f7;border-radius:10px;padding:7px 12px;margin:8px 0;font-weight:bold;text-align:center}.rf .sm{font-size:14px;color:#3a4a63;margin:6px 0}
+.rf .al{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:4px;font-size:14px}.rf .al div{border:1px solid #d3e2e8;border-radius:6px;padding:2px 6px;background:#fff}
+.rf .wheel{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.rf .wheel span{color:#fff;border-radius:8px;padding:5px 10px;font-weight:bold;font-size:14px;text-shadow:none}
+@media(max-width:600px){.rf table{font-size:12px}.rf td,.rf th{padding:3px 4px}}@page{size:A4;margin:0}@media print{body{font-size:11.5px;background:#fff}main{padding:10mm 12mm}.rf table{font-size:11px}}</style></head><body><main>
+<h1>Довідка для тесту</h1><div class="sub">Таблиці, формули й правила. Готових відповідей тут немає — їх треба знайти самостійно.</div>
+<div class="box"><div class="rf">
+<h3>1. Одиниці та формули</h3>
+<table><tr><td>1 байт = 8 бітів</td><td>1 КБ = 1024 байти</td></tr></table>
+<div class="fm">n бітів дають 2<sup>n</sup> комбінацій</div>
+<table><tr><th>n</th><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td><td>8</td><td>9</td><td>10</td></tr><tr><th>2<sup>n</sup></th><td>2</td><td>4</td><td>8</td><td>16</td><td>32</td><td>64</td><td>128</td><td>256</td><td>512</td><td>1 024</td></tr></table>
+<div class="fm">K = 2<sup>i</sup> &nbsp;·&nbsp; I = N × M × i &nbsp;·&nbsp; обсяг тексту = символів × довжина коду</div>
+<div class="sm">K — кількість кольорів, i — біт на піксель, N × M — кількість пікселів, I — обсяг у бітах. Щоб отримати байти, біти діляться на 8. Також: 2<sup>16</sup> = 65 536; 2<sup>24</sup> = 16 777 216.</div>
+
+<h3>2. Двійкова система</h3>
+<table><tr><th>Розряд</th><td>128</td><td>64</td><td>32</td><td>16</td><td>8</td><td>4</td><td>2</td><td>1</td></tr></table>
+<div class="sm">Число записують сумою розрядів: «1» — розряд береться, «0» — ні.</div>
+
+<h3>3. Шістнадцяткова система</h3>
+<table><tr><th>16-кова</th><td>0</td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td><td>8</td><td>9</td><td>A</td><td>B</td><td>C</td><td>D</td><td>E</td><td>F</td></tr><tr><th>10-кова</th><td>0</td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td><td>8</td><td>9</td><td>10</td><td>11</td><td>12</td><td>13</td><td>14</td><td>15</td></tr></table>
+<div class="sm"><b>З десяткової в 16-кову:</b> ділимо число на 16; частка — перша цифра, остача — друга цифра (десяткову цифру 10–15 замінюємо літерою A–F). Приклад: 47 : 16 = 2, остача 15 → <b>2F</b>.</div>
+
+<h3>4. Таблиці кодування символів</h3>
+<table><tr><th>Таблиця</th><th>Коди</th><th>Що містить</th></tr>
+<tr><td>ASCII</td><td>0–127 (128 кодів)</td><td>0–31 команди; 32 пробіл; 48–57 цифри 0–9; 65–90 великі A–Z; 97–122 малі a–z; решта — знаки. Кирилиці немає</td></tr>
+<tr><td>8-бітні (Windows-1251, KOI8-U, ISO 8859-1)</td><td>0–255 (256 кодів)</td><td>0–127 як ASCII; 128–255 — символи інших мов (в кожній таблиці свої)</td></tr>
+<tr><td>Юнікод</td><td>U+0000 …</td><td>єдина таблиця для всіх мов і емодзі; код записують як U+ і 16-кове число; UTF-8, UTF-16 — способи запису в байтах</td></tr></table>
+<div class="sm">Літери йдуть за алфавітом поспіль: код наступної літери на 1 більший.</div>
+
+<h3>5. Український алфавіт (33 літери)</h3>
+<div class="al"><div><b>1</b> А</div><div><b>2</b> Б</div><div><b>3</b> В</div><div><b>4</b> Г</div><div><b>5</b> Ґ</div><div><b>6</b> Д</div><div><b>7</b> Е</div><div><b>8</b> Є</div><div><b>9</b> Ж</div><div><b>10</b> З</div><div><b>11</b> И</div><div><b>12</b> І</div><div><b>13</b> Ї</div><div><b>14</b> Й</div><div><b>15</b> К</div><div><b>16</b> Л</div><div><b>17</b> М</div><div><b>18</b> Н</div><div><b>19</b> О</div><div><b>20</b> П</div><div><b>21</b> Р</div><div><b>22</b> С</div><div><b>23</b> Т</div><div><b>24</b> У</div><div><b>25</b> Ф</div><div><b>26</b> Х</div><div><b>27</b> Ц</div><div><b>28</b> Ч</div><div><b>29</b> Ш</div><div><b>30</b> Щ</div><div><b>31</b> Ь</div><div><b>32</b> Ю</div><div><b>33</b> Я</div></div>
+<div class="sm">Шифр зсуву: літеру замінюють іншою, що стоїть далі в алфавіті на k позицій; після Я знову А.</div>
+
+<h3>6. Колірні моделі</h3>
+<table><tr><th>Модель</th><th>Значення</th><th>Де застосовується</th></tr>
+<tr><td>RGB</td><td>R, G, B — від 0 до 255; складання світла</td><td>екрани</td></tr>
+<tr><td>CMYK</td><td>C, M, Y, K — у відсотках; фарби поглинають світло</td><td>друк</td></tr>
+<tr><td>HSL</td><td>H — тон (0–360°), S — насиченість (%), L — світлість (%)</td><td>добір кольору</td></tr>
+<tr><td>HEX</td><td>#RRGGBB: три пари 16-кових цифр, кожна пара — канал R, G, B</td><td>веб</td></tr></table>
+<div class="sm"><b>Змішування світла (RGB):</b> усі канали 0 — чорний; усі 255 — білий; червоний + зелений = жовтий; зелений + синій = блакитний; червоний + синій = пурпуровий.</div>
+<div class="wheel"><span style="background:#f00">0° червоний</span><span style="background:#ff0;color:#1b2a4a">60° жовтий</span><span style="background:#0f0;color:#1b2a4a">120° зелений</span><span style="background:#0ff;color:#1b2a4a">180° блакитний</span><span style="background:#00f">240° синій</span><span style="background:#f0f">300° пурпуровий</span></div>
+<div class="sm">Тон H між двома сусідніми кольорами колірного кола лежить між їхніми кутами. Спочатку визнач, між якими основними кольорами лежить колір.</div>
+</div></div></main></body></html>

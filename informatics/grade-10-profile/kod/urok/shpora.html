@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="uk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Шпаргалка: кодування даних і колірні моделі</title>
+<meta name="claude:search" content="Шпаргалка з інформатики для 10 класу на дві сторінки: кодування й декодування, ASCII і Юнікод, шістнадцяткова система, кодування графіки з формулами обсягу, колірні моделі RGB, CMYK, HSL і HEX з прикладом помаранчевого кольору. Світлі картки з таблицями й кольоровими зразками, зручно друкувати.">
+<style>
+:root{--ink:#1b2a4a;--muted:#5b6b7d;--line:#d3e2e8;--teal:#0e8a9b;--tealL:#e6f5f7;--violet:#6a4bc4;--violetL:#f0ecfb;--warnL:#fff6dd}
+*{box-sizing:border-box}body{margin:0;background:#f7fbfc;color:var(--ink);font-family:Arial,Helvetica,sans-serif;line-height:1.45;font-size:16px}
+main{max-width:1000px;margin:0 auto;padding:18px}
+h1{font-size:28px;margin:4px 0}.sub{color:var(--muted);margin-bottom:10px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+section{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 18px;break-inside:avoid}
+h2{font-size:19px;margin:0 0 8px;color:var(--teal)}
+h2 span{display:inline-block;background:var(--violetL);color:var(--violet);border-radius:99px;padding:0 10px;margin-right:6px;font-size:15px}
+.f{background:var(--tealL);border-radius:10px;padding:8px 12px;margin:8px 0;font-weight:bold;text-align:center}
+table{border-collapse:collapse;width:100%;margin:6px 0;font-size:14px}th{background:var(--teal);color:#fff;padding:5px 6px;text-align:left}td{border:1px solid var(--line);padding:4px 6px}
+.mono{font-family:Consolas,Menlo,monospace}
+ul{margin:6px 0;padding-left:20px}li{margin:3px 0}
+.chip{display:inline-block;width:14px;height:14px;border-radius:4px;border:1px solid #999;vertical-align:middle;margin-right:5px}
+.warn{background:var(--warnL);border-radius:10px;padding:8px 12px;margin:8px 0;font-size:14px}
+.wide{grid-column:1/-1}
+@media(max-width:760px){.grid{grid-template-columns:1fr}main{padding:12px}h1{font-size:23px}}
+@page{size:A4;margin:0}@media print{body{font-size:11.5px;background:#fff}main{padding:10mm 12mm}section{padding:8px 12px}h1{font-size:20px}table{font-size:11px}.warn{font-size:11px}}
+</style></head><body><main>
+<h1>Шпаргалка: кодування даних і колірні моделі</h1>
+<div class="sub">Інформатика · 10 клас · підготовка до підсумкового тестування</div>
+<div class="grid">
+
+<section><h2><span>1</span>Кодування і декодування</h2>
+<ul><li><b>Кодування</b> — запис повідомлення за правилом (кодом) в іншій формі. <b>Декодування</b> — зворотний процес.</li>
+<li><b>Шифрування</b> — кодування, щоб приховати зміст від сторонніх.</li>
+<li>Схема: джерело → передавач → канал → приймач → отримувач.</li>
+<li><b>Біт</b> — 0 або 1. <b>1 байт = 8 бітів.</b> 1 КБ = 1024 байти.</li></ul>
+<div class="f">n бітів → 2ⁿ комбінацій</div>
+<table><tr><th>Бітів</th><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>8</td></tr><tr><th>Комбінацій</th><td>2</td><td>4</td><td>8</td><td>16</td><td>32</td><td>64</td><td>256</td></tr></table>
+<div class="warn">Щоб закодувати K символів, знайди найменше n, де 2ⁿ ≥ K. Для 20 символів — 5 бітів.</div>
+<div><b>Двійкове число:</b> розряди 8 · 4 · 2 · 1. Наприклад, <span class="mono">1100 = 8 + 4 = 12</span>.</div>
+<div><b>Шифр зсуву:</b> кожну літеру заміни літерою через k позицій далі (КОД, зсув 3 → НСЖ).</div></section>
+
+<section><h2><span>2</span>Кодування символів</h2>
+<table><tr><th>Таблиця</th><th>Що це</th></tr>
+<tr><td><b>ASCII</b></td><td>128 кодів (0–127): 0–31 команди; 32–127 латиниця, цифри, знаки. Кирилиці немає.</td></tr>
+<tr><td>8-бітні (Windows-1251, KOI8-U, ISO 8859-1)</td><td>256 кодів; коди 128–255 — для інших мов; <b>не ASCII</b>; у кожної таблиці свої.</td></tr>
+<tr><td><b>Юнікод</b></td><td>одна таблиця для всіх мов і емодзі; понад 1,1 млн позицій; код <span class="mono">U+042F</span> = Я.</td></tr>
+<tr><td>UTF-8, UTF-16</td><td>способи запису кодів Юнікоду в байтах.</td></tr></table>
+<div class="warn"><b>Чому «Ïðèâ³ò» замість «Привіт»?</b> Текст відкрили в іншій таблиці, ніж записали. Той самий байт у різних таблицях — різні символи.</div>
+<div class="f">Обсяг тексту = кількість символів × довжина коду</div>
+<div><b>Шістнадцяткова система:</b> цифри 0–9 і A–F (A = 10 … F = 15). <span class="mono">65 : 16 = 4 (ост. 1) → 41</span>.</div></section>
+
+<section><h2><span>3</span>Кодування графіки</h2>
+<ul><li><b>Піксель</b> — найменший елемент растрового зображення; <b>растр</b> — ділянка з пікселів.</li>
+<li><b>Растрове</b>: пікселі; при збільшенні видно «квадратики». <b>Векторне</b> (SVG): опис фігур; збільшується без втрат.</li>
+<li><b>Дискретизація</b> — перетворення аналогового зображення на цифрове.</li>
+<li><b>Роздільна здатність</b> — пікселів на одиницю довжини (ppi).</li></ul>
+<div class="f">K = 2ⁱ &nbsp;·&nbsp; I = N × M × i</div>
+<table><tr><th>i (біт)</th><td>1</td><td>2</td><td>4</td><td>8</td><td>16</td><td>24</td></tr><tr><th>K (кольорів)</th><td>2</td><td>4</td><td>16</td><td>256</td><td>65 536</td><td>16 777 216</td></tr></table>
+<div class="warn"><b>Приклад:</b> 64 × 64, 16 кольорів → i = 4; I = 4096 · 4 = 16 384 біт = <b>2048 байт</b> = 2 КБ. Біти ділимо на 8, щоб отримати байти.</div>
+<div>Чорно-біле зображення: темний піксель — 1, світлий — 0.</div></section>
+
+<section><h2><span>4</span>Колірні моделі</h2>
+<table><tr><th>Модель</th><th>Суть</th><th>Де</th></tr>
+<tr><td><b>RGB</b></td><td>червоний, зелений, синій по 0–255 (складання світла)</td><td>екрани</td></tr>
+<tr><td><b>CMYK</b></td><td>блакитна, пурпурова, жовта, чорна фарби, у %</td><td>друк</td></tr>
+<tr><td><b>HSL</b></td><td>H тон 0–360°, S насиченість %, L світлість %</td><td>добір кольору</td></tr>
+<tr><td><b>HEX</b></td><td>RGB у 16-й системі: #RRGGBB</td><td>веб (HTML, CSS)</td></tr></table>
+<table><tr><th>Колір</th><th>RGB</th><th>H</th></tr>
+<tr><td><span class="chip" style="background:#f00"></span>червоний</td><td class="mono">255, 0, 0</td><td>0°</td></tr>
+<tr><td><span class="chip" style="background:#ff0"></span>жовтий (R+G)</td><td class="mono">255, 255, 0</td><td>60°</td></tr>
+<tr><td><span class="chip" style="background:#0f0"></span>зелений</td><td class="mono">0, 255, 0</td><td>120°</td></tr>
+<tr><td><span class="chip" style="background:#0ff"></span>блакитний (G+B)</td><td class="mono">0, 255, 255</td><td>180°</td></tr>
+<tr><td><span class="chip" style="background:#00f"></span>синій</td><td class="mono">0, 0, 255</td><td>240°</td></tr>
+<tr><td><span class="chip" style="background:#f0f"></span>пурпуровий (R+B)</td><td class="mono">255, 0, 255</td><td>300°</td></tr></table>
+<div class="warn"><b>Один колір — чотири записи.</b> Помаранчевий: RGB(255, 165, 0) · HSL(39°, 100%, 50%) · CMYK ≈ (0, 35, 100, 0) · HEX #FFA500.<br>HEX: 255 → FF; 165 : 16 = 10 (A), ост. 5 → A5; 0 → 00.</div></section>
+
+<section class="wide"><h2>Типові помилки</h2>
+<ul><li>Забувають поділити біти на 8, коли треба байти.</li>
+<li>Плутають ASCII (128 кодів) і 8-бітні таблиці (256 кодів).</li>
+<li>Беруть i = кількість кольорів, а треба i = кількість бітів: K = 2ⁱ.</li>
+<li>Плутають адитивну модель RGB (світло) і фарби CMYK (друк).</li>
+<li>Записують HEX без двох цифр на канал: 0 → <b>00</b>, а не 0.</li></ul></section>
+</div></main></body></html>
