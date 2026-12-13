@@ -1,0 +1,353 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>body{margin:0}[hidden]{display:none!important}</style>
+</head>
+<body>
+<title>Проєкти у Скретч</title>
+<meta name="claude:search" content="Інтерактивний урок інформатики для 5 класу НУШ про створення проєктів у середовищі Скретч (§ 27). Є гра про настрій, етапи проєкту, види алгоритмів, послідовне та паралельне виконання, гімнастика для очей, тест, вибір теми індивідуального проєкту, домашнє завдання і рефлексія.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800&family=Unbounded:wght@600;800&display=swap">
+<style>
+/* layout: one lesson stage per screen, mission-route progress on top, big touch targets for a projector */
+:root{--bg:#eef2fb;--card:#fff;--ink:#17214a;--mute:#56608a;--line:#d5dcf0;--acc:#4b3fd6;--accink:#fff;--sun:#ffc233;--ok:#127a4b;--okbg:#dcf5e8;--no:#b3261e;--nobg:#fde5e3;--stage:#1b2150;--stageink:#fff}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1330;--card:#1a2047;--ink:#eef0ff;--mute:#aab2dc;--line:#323b72;--acc:#a79dff;--accink:#14103d;--ok:#6fe0a8;--okbg:#123d2c;--no:#ff9b93;--nobg:#4a1c1a;--stage:#080b22;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f1330;--card:#1a2047;--ink:#eef0ff;--mute:#aab2dc;--line:#323b72;--acc:#a79dff;--accink:#14103d;--ok:#6fe0a8;--okbg:#123d2c;--no:#ff9b93;--nobg:#4a1c1a;--stage:#080b22;color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font:500 18px/1.5 Nunito,system-ui,sans-serif}
+.wrap{max-width:900px;margin:0 auto;padding-block:14px 110px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:Unbounded,Nunito,sans-serif;line-height:1.25;text-wrap:balance;margin:0 0 12px}
+h1{font-size:clamp(26px,5vw,40px)}h2{font-size:clamp(21px,4vw,29px)}h3{font-size:17px}
+p{margin:0 0 12px}
+header{display:flex;flex-direction:column;gap:8px}
+.top{display:flex;justify-content:space-between;gap:12px;font-size:14px;color:var(--mute);font-weight:800}
+.route{display:flex;gap:4px}
+.route button{flex:1;height:10px;border:0;border-radius:5px;background:var(--line);padding:0;cursor:pointer}
+.route button.done{background:var(--acc)}.route button.now{background:var(--sun)}
+section{margin-top:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:14px;min-width:0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin-bottom:14px}
+.grid>.card{margin:0}
+button.b,a.b{font:800 17px Nunito,sans-serif;border:2px solid var(--acc);background:var(--acc);color:var(--accink);border-radius:10px;padding:9px 16px;cursor:pointer;text-decoration:none;display:inline-block}
+button.g{font:700 17px Nunito,sans-serif;border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:9px 14px;cursor:pointer;text-align:left}
+button:focus-visible,a:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:12px}
+button.ok{background:var(--okbg);border-color:var(--ok);color:var(--ok)}
+button.no{background:var(--nobg);border-color:var(--no);color:var(--no)}
+.msg{min-height:1.5em;font-weight:800}
+.shake{animation:sh .3s}@keyframes sh{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.moods{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.moods button{text-align:center;padding:10px 4px;font-size:15px}
+.moods svg{width:min(90px,100%);height:auto}
+.moods button[aria-pressed="true"]{border-color:var(--acc);box-shadow:0 0 0 3px var(--acc)}
+/* blocks */
+.script{display:flex;flex-direction:column;align-items:flex-start;gap:2px;font-weight:800;font-size:15px}
+.k{border:0;border-radius:6px;padding:6px 12px;color:#fff;text-align:left;font:800 15px Nunito,sans-serif;max-width:100%}
+.ev{background:#9a6b00;border-radius:16px 16px 6px 6px}.mo{background:#2f6fd6}.lk{background:#7c4ddb}.ct{background:#a85a00}.sn{background:#1f7896}.so{background:#a83aa0}
+.in{margin-left:22px}
+button.k{cursor:pointer}
+.stage{background:var(--stage);color:var(--stageink);border-radius:14px;padding:14px;display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
+.actor{display:flex;flex-direction:column;align-items:center;gap:4px;background:none;border:2px solid transparent;border-radius:10px;color:inherit;font:700 15px Nunito,sans-serif;cursor:pointer;padding:6px 2px;min-width:0}
+.actor svg{width:min(80px,100%);height:auto}
+.bub{min-height:52px;font-size:14px;text-align:center;background:#fff;color:#17214a;border-radius:10px;padding:5px 7px;width:100%;visibility:hidden}
+.actor.on{border-color:var(--sun)}.actor.on .bub{visibility:visible}.actor.on svg{animation:hop .5s 2}
+@keyframes hop{50%{transform:translateY(-10px)}}
+#eye{position:relative;height:min(52vh,380px);background:var(--stage);border-radius:14px;overflow:hidden;margin-bottom:12px}
+#dot{position:absolute;left:50%;top:50%;width:44px;height:44px;margin:-22px;border-radius:50%;background:var(--sun);box-shadow:0 0 24px var(--sun)}
+ol,ul{padding-left:22px;margin:0 0 10px}li{margin-bottom:6px}
+label.chk{display:flex;gap:10px;align-items:flex-start;margin-bottom:8px;cursor:pointer}
+label.chk input{width:20px;height:20px;margin-top:3px;flex:none;accent-color:var(--acc)}
+details{margin-bottom:10px}summary{cursor:pointer;font-weight:800}
+.tag{font-size:13px;font-weight:800;color:var(--mute)}
+nav{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);display:flex;justify-content:center;gap:14px;padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));align-items:center}
+nav button:disabled{opacity:.4;cursor:default}
+@media (prefers-reduced-motion:reduce){.shake,.actor.on svg{animation:none}}
+</style>
+
+<div class="wrap">
+<header>
+ <div class="top"><span>Інформатика · 5 клас · § 27</span><span id="where"></span></div>
+ <div class="route" id="route"></div>
+</header>
+<main>
+
+<section data-t="Настрій" data-m="3">
+ <h2>Який у тебе сьогодні настрій?</h2>
+ <p>Познайомся з роботом Пікселем. Обери того Пікселя, який найбільше схожий на тебе зараз.</p>
+ <div class="moods" id="moods"></div>
+ <p class="msg card" id="moodMsg" aria-live="polite" style="margin-top:12px">Натисни на робота 👆</p>
+</section>
+
+<section data-t="Тема і безпека" data-m="2">
+ <h1>Створення проєктів у середовищі Скретч</h1>
+ <div class="card"><h3>Сьогодні ви:</h3><ul>
+  <li>дізнаєтеся, що таке проєкт і з яких етапів він складається;</li>
+  <li>побачите різницю між послідовним і паралельним виконанням програм;</li>
+  <li>виберете тему власного підсумкового проєкту й почнете його створювати.</li></ul></div>
+ <div class="card"><h3>Правила безпеки за комп’ютером</h3>
+  <p>Позначте, що ви це виконуєте:</p>
+  <label class="chk"><input type="checkbox" id="s1"><span>Сиджу рівно, екран на відстані витягнутої руки.</span></label>
+  <label class="chk"><input type="checkbox" id="s2"><span>Мої руки сухі й чисті.</span></label>
+  <label class="chk"><input type="checkbox" id="s3"><span>Не торкаюся дротів і розеток.</span></label>
+  <label class="chk"><input type="checkbox" id="s4"><span>Якщо щось зламалося чи пахне горілим, одразу кажу вчителю.</span></label></div>
+ <p class="card">❓ <b>Мозковий штурм:</b> які ігри або навчальні програми ви знаєте? Що в них відбувається одночасно, а що по черзі?</p>
+</section>
+
+<section data-t="Пригадаємо" data-m="5">
+ <h2>Пригадаємо: які бувають алгоритми?</h2>
+ <p>Подивись на скрипт і визнач, який це алгоритм.</p>
+ <div id="recall"></div>
+</section>
+
+<section data-t="Що таке проєкт" data-m="2">
+ <h2>Що таке проєкт у Скретч?</h2>
+ <p class="card"><b>Проєкт</b> — це одна або декілька програм (скриптів), які разом розв’язують <b>одне завдання</b>.</p>
+ <div class="grid">
+  <div class="card"><h3>🎮 Гра</h3><p>Спіймай яблуко, пройди лабіринт.</p></div>
+  <div class="card"><h3>🎬 Анімація</h3><p>Мультфільм, вітальна листівка, казка.</p></div>
+  <div class="card"><h3>🧠 Навчальна програма</h3><p>Вікторина, тренажер кольорів чи слів.</p></div>
+ </div>
+ <p class="card">💬 <b>Обговоріть у парах (1 хв):</b> який проєкт ви хотіли б створити? Для кого він буде корисним?</p>
+</section>
+
+<section data-t="Етапи проєкту" data-m="4">
+ <h2>Шість етапів проєкту</h2>
+ <p>Натискайте на картки в правильному порядку: що робимо спочатку, а що потім?</p>
+ <div class="grid" id="pool"></div>
+ <ol class="card" id="done" style="padding-left:40px"></ol>
+ <p class="msg" id="stMsg" aria-live="polite"></p>
+ <button class="g" id="stReset">Почати спочатку</button>
+</section>
+
+<section data-t="Структура проєкту" data-m="5">
+ <h2>По черзі чи одночасно?</h2>
+ <div class="grid">
+  <div class="card"><h3>Послідовно</h3><p>Програми виконуються <b>одна за одною</b>. Об’єкт передає керування повідомленням.</p></div>
+  <div class="card"><h3>Паралельно</h3><p>Програми різних об’єктів виконуються <b>одночасно</b>. Вони мають однаковий заголовок.</p></div>
+ </div>
+ <div class="stage" id="st1"></div>
+ <div class="row"><button class="b" id="seq">▶ Послідовно</button><button class="b" id="par">▶ Паралельно</button></div>
+ <p class="msg" id="seqMsg" aria-live="polite">Спочатку вгадайте, що станеться, а потім натисніть.</p>
+ <div class="grid">
+  <div class="card"><div class="tag">Об’єкт 1</div><div class="script"><span class="k ev">коли ⚑ натиснуто</span><span class="k lk">говорити «Привіт!» 2 с</span><span class="k ev">оповістити повідомлення1</span></div></div>
+  <div class="card"><div class="tag">Об’єкт 2</div><div class="script"><span class="k ev">коли я отримую повідомлення1</span><span class="k lk">говорити «Вітаю!» 2 с</span><span class="k ev">оповістити повідомлення2</span></div></div>
+  <div class="card"><div class="tag">Об’єкт 3</div><div class="script"><span class="k ev">коли я отримую повідомлення2</span><span class="k lk">говорити «Бувайте!» 2 с</span></div></div>
+ </div>
+</section>
+
+<section data-t="Запуск програм" data-m="3">
+ <h2>Як запустити програму?</h2>
+ <p>Спробуйте всі три способи. Хто з роботів відгукнеться?</p>
+ <div class="row"><button class="b" id="flag">⚑ Прапорець</button><button class="b" id="space">␣ Клавіша «пропуск»</button><span>або натисніть на самого робота</span></div>
+ <div class="stage" id="st2"></div>
+ <p class="msg" id="runMsg" aria-live="polite"></p>
+ <div class="grid">
+  <div class="card"><div class="script"><span class="k ev">коли ⚑ натиснуто</span></div><p>Зелений прапорець запускає скрипти всіх об’єктів, що мають цей заголовок.</p></div>
+  <div class="card"><div class="script"><span class="k ev">коли клавішу пропуск натиснуто</span></div><p>Запуск клавішею.</p></div>
+  <div class="card"><div class="script"><span class="k ev">коли спрайт натиснуто</span></div><p>Запуск клацанням по об’єкту.</p></div>
+ </div>
+ <div class="card"><h3>Передаємо керування</h3><ul>
+  <li><b>оповістити</b>: інший об’єкт починає діяти, а перший <b>продовжує</b> свій скрипт.</li>
+  <li><b>оповістити і чекати</b>: перший об’єкт <b>чекає</b>, доки той, хто отримав повідомлення, закінчить.</li>
+  <li><b>коли я отримую</b>: з цього блока починається скрипт об’єкта, якому передали керування.</li></ul></div>
+</section>
+
+<section data-t="Гімнастика для очей" data-m="2">
+ <h2>👀 Гімнастика для очей «Злови зірку»</h2>
+ <p>Сядь рівно. Голову не повертай, стеж за зіркою лише очима.</p>
+ <div id="eye"><div id="dot"></div></div>
+ <p class="msg" id="eyeMsg" aria-live="polite">Триває 1 хвилину.</p>
+ <button class="b" id="eyeGo">▶ Почати</button>
+</section>
+
+<section data-t="Знайди помилку" data-m="2">
+ <h2>🐞 Знайди помилку</h2>
+ <p class="card"><b>Синтаксична помилка</b> — неправильно записана команда. У Скретч її майже неможливо зробити, бо блоки готові.<br><b>Логічна помилка</b> — програма працює, але робить <b>не те</b>. Виправити її може тільки програміст.</p>
+ <div class="card"><h3>Піксель мав намалювати квадрат, а вийшло тільки три сторони. Натисни на блок з помилкою.</h3>
+  <div class="script" id="bug">
+   <button class="k ev">коли ⚑ натиснуто</button>
+   <button class="k so">опустити олівець</button>
+   <button class="k ct" data-bad>повторити 3</button>
+   <button class="k mo in">перемістити на 100 кроків</button>
+   <button class="k mo in">повернути ↻ на 90 градусів</button>
+  </div>
+  <p class="msg" id="bugMsg" aria-live="polite" style="margin-top:10px"></p></div>
+</section>
+
+<section data-t="Міні-тест" data-m="4">
+ <h2>Міні-тест</h2>
+ <div id="quiz"></div>
+ <p class="msg card" id="score" aria-live="polite">Дайте відповіді на всі запитання.</p>
+ <button class="g" id="qReset">Пройти ще раз</button>
+</section>
+
+<section data-t="Теми проєктів" data-m="5">
+ <h2>Обери тему підсумкового проєкту</h2>
+ <p>Проєкт <b>індивідуальний</b>. Це підсумкова робота за тему. На наступному уроці ти його презентуєш. Натисни на картку, щоб обрати.</p>
+ <h3>📘 Теми з підручника</h3><div class="grid" id="tBook"></div>
+ <h3>💡 Інші ідеї</h3><div class="grid" id="tMore"></div>
+ <h3>✨ Своя тема</h3><div class="grid" id="tOwn"></div>
+ <p class="msg card" id="topicMsg" aria-live="polite">Тему ще не обрано.</p>
+</section>
+
+<section data-t="Мій проєкт" data-m="5">
+ <h2>🛠 Практична робота: мій проєкт</h2>
+ <p><a class="b" href="https://scratch.mit.edu/projects/editor/" target="_blank" rel="noopener">Відкрити редактор Скретч ↗</a></p>
+ <div class="card"><h3>Спочатку план (запиши в зошит)</h3><ol><li>Тема й мета: чого навчає або що показує мій проєкт?</li><li>Тло та герої.</li><li>Що відбувається по черзі, а що одночасно?</li><li>Перші два кроки: обрати тло і додати спрайти.</li></ol></div>
+ <div class="card"><h3>Що має бути в проєкті</h3>
+  <label class="chk"><input type="checkbox" id="m1"><span>⭐ Тло, два спрайти, запуск прапорцем, репліки героїв.</span></label>
+  <label class="chk"><input type="checkbox" id="m2"><span>⭐⭐ Усе з ⭐, а також повідомлення (послідовне виконання) і повторення.</span></label>
+  <label class="chk"><input type="checkbox" id="m3"><span>⭐⭐⭐ Усе з ⭐⭐, а також паралельне виконання, запитання до глядача й розгалуження «якщо… інакше».</span></label></div>
+ <details class="card"><summary>Зразок для підказки: проєкт «Космос»</summary>
+ <p style="margin-top:10px">Ракета на планеті, хлопчик із прапором іде до неї, дівчинка каже «Україна — космічна держава», а хлопчик запитує про першого космонавта незалежної України.</p>
+ <div class="card"><h3>Підготовка </h3>
+  <label class="chk"><input type="checkbox" id="p1"><span>Видали Рудого кота. Обери тло <b>Space</b>.</span></label>
+  <label class="chk"><input type="checkbox" id="p2"><span>Додай спрайт ракети <b>Rocketship</b>, а також хлопчика й дівчинку з групи «Люди».</span></label>
+  <label class="chk"><input type="checkbox" id="p3"><span>Намалюй прапор України (синя смуга зверху, жовта знизу) як окремий спрайт і постав у центрі, де зупиниться хлопчик.</span></label></div>
+ <div class="grid">
+  <div class="card"><div class="tag">Крок 1 · Хлопчик</div><div class="script"><span class="k ev">коли ⚑ натиснуто</span><span class="k lk">сховати</span><span class="k ct">чекати 1 секунду</span><span class="k mo">перемістити в x: −150 y: −80</span><span class="k lk">показати</span><span class="k mo">ковзати 2 с до x: 0 y: −80</span><span class="k ev">оповістити прийшов</span></div></div>
+  <div class="card"><div class="tag">Крок 2 · Дівчинка</div><div class="script"><span class="k ev">коли ⚑ натиснуто</span><span class="k lk">сховати</span></div><br><div class="script"><span class="k ev">коли я отримую прийшов</span><span class="k lk">показати</span><span class="k lk">говорити «Україна — космічна держава» 3 с</span><span class="k ev">оповістити запитання</span></div></div>
+  <div class="card"><div class="tag">Крок 3 · Хлопчик</div><div class="script"><span class="k ev">коли я отримую запитання</span><span class="k sn">запитати «Як звали першого космонавта незалежної України?» і чекати</span><span class="k ct">якщо ‹відповідь містить Каденюк› то</span><span class="k so in">відтворити звук оплесків до кінця</span><span class="k ct">інакше</span><span class="k so in">відтворити інший звук до кінця</span><span class="k ev">оповістити старт</span></div></div>
+  <div class="card"><div class="tag">Крок 4 · Ракета, дівчинка, хлопчик</div><div class="script"><span class="k ev">коли я отримую старт</span><span class="k lk">сховати</span></div><p style="margin-top:10px">Прапор залишається на планеті. Ракеті додай також <span class="k lk">коли ⚑ натиснуто → показати</span></p></div>
+ </div>
+ </details>
+</section>
+
+<section data-t="Домашнє завдання" data-m="1">
+ <h2>🏠 Домашнє завдання</h2>
+ <div class="card"><ol>
+  <li>Прочитати § 27 (с. 141–144).</li>
+  <li>Закінчити <b>власний проєкт</b> на обраному рівні.</li>
+  <li>Зберегти: <b>Файл → Зберегти на свій комп’ютер</b>.</li>
+  <li>Надіслати файл <b>.sb3</b> учителю до наступного уроку.</li>
+  <li>Підготувати презентацію проєкту (до 2 хвилин).</li></ol></div>
+ <div class="card"><h3>🎤 План виступу на наступному уроці</h3><ol>
+  <li>Мій проєкт називається…</li><li>Я обрав(ла) цю тему, тому що…</li><li>У проєкті є такі герої…</li><li>Дивіться, як він працює (запуск).</li><li>Я використав(ла) такі алгоритми…</li><li>Найскладніше було… Наступного разу я покращу…</li></ol></div>
+ <div class="card"><h3>Перевір перед відправленням</h3>
+  <label class="chk"><input type="checkbox" id="h1"><span>Після натискання ⚑ всі герої стають на свої місця.</span></label>
+  <label class="chk"><input type="checkbox" id="h2"><span>Репліки не накладаються одна на одну.</span></label>
+  <label class="chk"><input type="checkbox" id="h3"><span>Назви повідомлень в «оповістити» та «коли я отримую» збігаються.</span></label>
+  <label class="chk"><input type="checkbox" id="h4"><span>Я запустив(ла) проєкт двічі, і він обидва рази працює.</span></label></div>
+ <details class="card"><summary>Як оцінюється проєкт</summary><ul style="margin-top:10px"><li>Відповідність темі та меті.</li><li>Проєкт запускається й працює без логічних помилок.</li><li>Використано потрібні алгоритми відповідно до рівня.</li><li>Оформлення та власні ідеї.</li><li>Презентація: зрозуміло розповідаю й відповідаю на запитання.</li></ul></details>
+</section>
+
+<section data-t="Рефлексія" data-m="2">
+ <h2>🌟 Рефлексія</h2>
+ <div class="card"><h3>Світлофор: як ти зрозумів(ла) тему?</h3><div class="row pick one">
+  <button class="g">🟢 Усе зрозуміло</button><button class="g">🟡 Є запитання</button><button class="g">🔴 Потрібна допомога</button></div></div>
+ <div class="card"><h3>Що було найцікавішим? (можна кілька)</h3><div class="row pick">
+  <button class="g">Етапи проєкту</button><button class="g">Вибір теми</button><button class="g">Роботи на сцені</button><button class="g">Пошук помилки</button><button class="g">Тест</button><button class="g">Мій проєкт</button></div></div>
+ <div class="card"><h3>Продовж речення</h3><ul><li>Сьогодні я дізнався(лась)…</li><li>Найскладніше було…</li><li>Я пишаюся тим, що…</li><li>Вдома я хочу створити…</li></ul></div>
+ <p class="card"><b>Підсумок:</b> проєкт → 6 етапів → програми працюють послідовно (повідомлення) або паралельно (однаковий заголовок). Дякую за роботу! 👏</p>
+</section>
+</main>
+</div>
+<nav><button class="g" id="prev">◀ Назад</button><span class="tag" id="num"></span><button class="b" id="next">Далі ▶</button></nav>
+
+<script>
+(()=>{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const shake=b=>{b.classList.remove('shake');void b.offsetWidth;b.classList.add('shake')};
+const robot=(color,mouth='M32 58 Q45 68 58 58',eyes='')=>`<svg viewBox="0 0 90 90" aria-hidden="true"><path d="M45 18V8" stroke="#8a93b8" stroke-width="4"/><circle cx="45" cy="7" r="5" fill="#ffc233"/><rect x="4" y="36" width="8" height="22" rx="3" fill="#8a93b8"/><rect x="78" y="36" width="8" height="22" rx="3" fill="#8a93b8"/><rect x="11" y="18" width="68" height="64" rx="16" fill="${color}"/><rect x="19" y="27" width="52" height="46" rx="9" fill="#fff"/>${eyes||'<circle cx="34" cy="42" r="5" fill="#17214a"/><circle cx="56" cy="42" r="5" fill="#17214a"/>'}<path d="${mouth}" fill="none" stroke="#17214a" stroke-width="4" stroke-linecap="round"/></svg>`;
+
+/* mood game */
+const line=(a)=>`<path d="${a}" fill="none" stroke="#17214a" stroke-width="4" stroke-linecap="round"/>`;
+[['Радісний','#e8862a',undefined,'','Супер! Поділися радістю з сусідом: усміхнися йому 😊'],
+ ['У захваті','#d9468a','M30 55 Q45 76 60 55 Z',line('M28 44L34 37L40 44')+line('M50 44L56 37L62 44'),'Ого, скільки енергії! Вона знадобиться для проєкту 🚀'],
+ ['Спокійний','#2f9e74','M35 61 H55','','Чудово. Спокійний програміст помічає всі помилки 🔍'],
+ ['Сонний','#6d77c9','M40 62 a5 5 0 1 0 10 0 a5 5 0 1 0 -10 0',line('M28 42H40')+line('M50 42H62'),'Потягнися вгору! Раз, два, три, і ти прокинувся ☀️'],
+ ['Сумний','#3b82c4','M33 65 Q45 54 57 65','','Нічого, буває. Сподіваюся, урок тебе порадує 💙'],
+ ['Хвилююся','#8a5bd1','M30 62 q5 -6 10 0 t10 0 t10 0','','Не хвилюйся: помилятися можна, ми все розберемо разом 🤝']
+].forEach(([n,c,m,e,t])=>{const b=el('button','g');b.innerHTML=robot(c,m,e)+'<br>'+n;b.setAttribute('aria-pressed','false');b.onclick=()=>{$$('#moods button').forEach(x=>x.setAttribute('aria-pressed',x===b));$('#moodMsg').textContent=t};$('#moods').append(b)});
+
+/* question builder */
+function ask(box,q,opts,right,why,cb){const d=el('div','card');d.append(el('h3','',q));const r=el('div','row'),m=el('p','msg');let tried=false;
+ opts.map((t,i)=>[t,i===right]).sort(()=>Math.random()-.5).forEach(([t,good])=>{const b=el('button','g',t);b.onclick=()=>{if(r.dataset.done)return;if(good){b.classList.add('ok');r.dataset.done=1;m.textContent='✔ '+why;cb&&cb(!tried)}else{tried=true;b.classList.add('no');shake(b);m.textContent='Подумай ще.'}};r.append(b)});
+ d.append(r,m);box.append(d)}
+const TY=['лінійний','з розгалуженням','з безперервним повторенням','з повторенням з умовою','з повторенням з лічильником'];
+[[[['ev','коли ⚑ натиснуто'],['mo','перемістити на 50 кроків'],['lk','говорити «Привіт!» 2 с'],['mo','повернути ↻ на 90 градусів']],0,'Команди виконуються по одній, зверху вниз, кожна один раз.'],
+ [[['ct','якщо ‹дотикається кольору?› то'],['lk in','говорити «Стоп!»'],['ct','інакше'],['mo in','перемістити на 10 кроків']],1,'Виконується одна з двох гілок, залежно від умови.'],
+ [[['ct','завжди'],['mo in','перемістити на 10 кроків'],['mo in','якщо на межі, відбити']],2,'Блок «завжди» повторює команди, доки проєкт не зупинять.'],
+ [[['ct','повторювати поки не ‹дотикається межі?›'],['mo in','перемістити на 5 кроків']],3,'Повторення триває, доки умова не стане істинною.'],
+ [[['ct','повторити 4'],['mo in','перемістити на 100 кроків'],['mo in','повернути ↻ на 90 градусів']],4,'Кількість повторень відома наперед: 4. Так ми малювали квадрат.']
+].forEach(([sc,r,why],n)=>{ask($('#recall'),`Запитання ${n+1}. Який це алгоритм?`,TY,r,why);
+ const d=el('div','script');d.style.marginBottom='12px';sc.forEach(([c,t])=>{const [col,ind]=c.split(' ');d.append(el('span',`k ${col}${ind?' in':''}`,t))});$('#recall').lastChild.querySelector('h3').after(d)});
+
+/* stages */
+const ST=[['Організаційний','тема, мета, план, ролі'],['Підготовчий','папка Портфоліо, малюнки, образи'],['Проєктний','сценарії, алгоритми, програми, налагодження'],['Оформлювальний','для чого проєкт і хто його розробив'],['Презентаційний','показуємо проєкт іншим'],['Підсумковий','підсумки та ідеї покращення']];
+function stages(){$('#pool').textContent='';$('#done').textContent='';$('#stMsg').textContent='';let n=0;
+ [2,4,0,5,1,3].forEach(i=>{const b=el('button','g');b.append(el('b','',ST[i][0]),el('br'),el('span','tag',ST[i][1]));b.onclick=()=>{if(i!==n){shake(b);$('#stMsg').textContent='Ще не час для цього етапу. Що має бути раніше?';return}n++;b.remove();const li=el('li');li.append(el('b','',ST[i][0]+': '),ST[i][1]);$('#done').append(li);$('#stMsg').textContent=n===6?'🎉 Чудово! Всі етапи на місці.':'Правильно!'};$('#pool').append(b)})}
+stages();$('#stReset').onclick=stages;
+
+/* stages with robots */
+let timers=[];const stop=()=>{timers.forEach(clearTimeout);timers=[]};const later=(f,ms)=>timers.push(setTimeout(f,ms));
+const mk=box=>['#e8862a','#2f9e74','#d9468a'].map((c,i)=>{const b=el('button','actor');b.innerHTML='<span class="bub"></span>'+robot(c)+`<span>Об’єкт ${i+1}</span>`;box.append(b);return b});
+const A=mk($('#st1')),B=mk($('#st2'));
+const say=(a,t)=>{a.classList.remove('on');void a.offsetWidth;a.querySelector('.bub').textContent=t;a.classList.add('on')};
+const clear=l=>l.forEach(a=>a.classList.remove('on'));
+const W=['Привіт!','Вітаю!','Бувайте!'];
+$('#seq').onclick=()=>{stop();clear(A);const m=['Об’єкт 1 говорить і надсилає повідомлення1.','Об’єкт 2 отримав повідомлення1 і надсилає повідомлення2.','Об’єкт 3 отримав повідомлення2.'];
+ A.forEach((a,i)=>later(()=>{clear(A);say(a,W[i]);$('#seqMsg').textContent=m[i]},i*2000));later(()=>{clear(A);$('#seqMsg').textContent='Це послідовне виконання: по черзі.'},6000)};
+$('#par').onclick=()=>{stop();clear(A);A.forEach((a,i)=>say(a,W[i]));$('#seqMsg').textContent='Усі три скрипти почалися одночасно. Це паралельне виконання.';later(()=>clear(A),3000)};
+const run=(ids,texts,m)=>{stop();clear(B);ids.forEach((i,k)=>say(B[i],texts[k]));$('#runMsg').textContent=m;later(()=>clear(B),2500)};
+$('#flag').onclick=()=>run([0,1],['Прапорець!','І я!'],'Відгукнулися об’єкти 1 і 2: у них є блок «коли ⚑ натиснуто».');
+$('#space').onclick=()=>run([2],['Пропуск!'],'Відгукнувся лише об’єкт 3: він чекає на клавішу «пропуск».');
+B.forEach((a,i)=>a.onclick=()=>run([i],['Мене натиснули!'],'Спрацював блок «коли спрайт натиснуто».'));
+
+/* eye exercise */
+let raf=0;const dot=$('#dot');
+const eyeStop=()=>{cancelAnimationFrame(raf);raf=0;dot.style.left=dot.style.top='50%';$('#eyeGo').textContent='▶ Почати'};
+$('#eyeGo').onclick=()=>{if(raf){eyeStop();$('#eyeMsg').textContent='Триває 1 хвилину.';return}const t0=performance.now();$('#eyeGo').textContent='■ Зупинити';let last='';
+ const P=[['Ліворуч і праворуч ↔',t=>[Math.sin(t*1.6),0]],['Вгору і вниз ↕',t=>[0,Math.sin(t*1.6)]],['По колу ⟳',t=>[Math.sin(t*1.4),-Math.cos(t*1.4)]],['Вісімка ∞',t=>[Math.sin(t),Math.sin(2*t)]],['Швидко покліпай 10 разів 😉',()=>[0,0]],['Заплющ очі й відпочинь 😌',()=>[0,0]]];
+ const f=now=>{const s=Math.max(0,(now-t0)/1000),k=Math.floor(s/10);if(k>5){eyeStop();$('#eyeMsg').textContent='Молодці! Очі відпочили ✨';return}
+  if(P[k][0]!==last){last=P[k][0];$('#eyeMsg').textContent=last}
+  const [x,y]=P[k][1](s%10);dot.style.left=50+x*42+'%';dot.style.top=50+y*40+'%';raf=requestAnimationFrame(f)};raf=requestAnimationFrame(f)};
+
+/* bug */
+$$('#bug button').forEach(b=>b.onclick=()=>{if('bad' in b.dataset){b.textContent='повторити 4';$('#bugMsg').textContent='✔ Так! У квадрата 4 сторони. Це була логічна помилка.'}else{shake(b);$('#bugMsg').textContent='Цей блок правильний. Порахуй, скільки сторін у квадрата.'}});
+
+/* quiz */
+const Q=[['Проєкт у Скретч — це…',['одна або кілька програм для одного завдання','лише малюнок на сцені','назва спрайта'],0,'Усі скрипти працюють на спільну мету.'],
+['Який етап іде першим?',['Організаційний','Презентаційний','Проєктний'],0,'Спочатку визначаємо тему й мету.'],
+['Програми виконуються одночасно. Це виконання…',['паралельне','послідовне','випадкове'],0,'Паралельне означає «разом».'],
+['Який блок отримує керування від іншого об’єкта?',['коли я отримую','сховати','чекати 1 секунд'],0,'З нього починається скрипт отримувача.'],
+['Що робить «оповістити і чекати»?',['чекає, доки отримувач закінчить','зупиняє весь проєкт','ховає спрайт'],0,'Перший скрипт продовжиться пізніше.'],
+['Кіт мав сказати «Привіт», а потім зникнути, але зник одразу. Яка це помилка?',['логічна','синтаксична','це не помилка'],0,'Команди є, але порядок неправильний.']];
+function quiz(){$('#quiz').textContent='';let done=0,first=0;$('#score').textContent='Дайте відповіді на всі запитання.';
+ Q.forEach(q=>ask($('#quiz'),...q,f=>{done++;first+=f;$('#score').textContent=done<Q.length?`Відповіді: ${done} з ${Q.length}`:`Готово! З першої спроби: ${first} з ${Q.length} ${first>=5?'🏆':'👍'}`}))}
+quiz();$('#qReset').onclick=quiz;
+
+/* reflection */
+$$('.pick button').forEach(b=>{b.setAttribute('aria-pressed','false');b.onclick=()=>{const g=b.parentElement,on=!b.classList.contains('ok');if(g.classList.contains('one'))[...g.children].forEach(x=>{x.classList.remove('ok');x.setAttribute('aria-pressed','false')});b.classList.toggle('ok',on);b.setAttribute('aria-pressed',on)}});
+
+/* topics */
+[['tBook',[['📖 Чи знаємо ми казки','Тло з казки, наприклад пряничний будиночок. Персонаж запитує, хто автор казки. Правильна відповідь — оплески, неправильна — інший звук.'],
+ ['🎨 Учимо кольори','Тло з кульками (Party). Чарівна паличка торкається кольору, а персонаж питає іноземною мовою, який це колір. Відповідь перевіряється звуком.'],
+ ['🚀 Космос','Ракета, хлопчик із прапором України та дівчинка. Розмова про космонавтику й запитання про першого космонавта.']]],
+ ['tMore',[['🎄 Новорічна листівка','Ялинка засвічує вогники, падає сніг, герої по черзі вітають.'],
+ ['🚦 Безпечна дорога','Світлофор змінює кольори, пішохід переходить лише на зелений.'],
+ ['♻️ Сортуємо сміття','Герой пояснює, у який контейнер покласти папір, скло чи пластик, і ставить запитання.'],
+ ['🔢 Тренажер множення','Персонаж запитує приклад і перевіряє відповідь.'],
+ ['🐠 Акваріум','Рибки плавають одночасно й відбиваються від країв.'],
+ ['🗺 Подорож Україною','Герой подорожує містами й розповідає цікаві факти.']]],
+ ['tOwn',[['✏️ Придумаю сам(а)','Обери те, що тобі цікаво: хобі, улюблена тварина, спорт, гра. Узгодь тему з учителем.']]]
+].forEach(([id,list])=>list.forEach(([n,t])=>{const b=el('button','g');b.append(el('b','',n),el('br'),el('span','tag',t));b.setAttribute('aria-pressed','false');b.onclick=()=>{$$('#tBook button,#tMore button,#tOwn button').forEach(x=>{x.classList.toggle('ok',x===b);x.setAttribute('aria-pressed',x===b)});$('#topicMsg').textContent='Твоя тема: '+n+'. Запиши її в зошит!'};$('#'+id).append(b)}));
+
+/* navigation */
+const S=$$('main>section');let cur=0;
+S.forEach((s,i)=>{const b=el('button');b.title=s.dataset.t;b.setAttribute('aria-label',s.dataset.t);b.onclick=()=>go(i);$('#route').append(b)});
+function go(i){cur=Math.max(0,Math.min(S.length-1,i));stop();clear(A);clear(B);eyeStop();
+ S.forEach((s,k)=>s.hidden=k!==cur);[...$('#route').children].forEach((b,k)=>b.className=k<cur?'done':k===cur?'now':'');
+ $('#where').textContent=`${S[cur].dataset.t} · ≈${S[cur].dataset.m} хв`;$('#num').textContent=`${cur+1} / ${S.length}`;
+ $('#prev').disabled=!cur;$('#next').disabled=cur===S.length-1;scrollTo(0,0)}
+$('#prev').onclick=()=>go(cur-1);$('#next').onclick=()=>go(cur+1);
+addEventListener('keydown',e=>{if(e.target.matches('input'))return;if(e.key==='ArrowRight')go(cur+1);if(e.key==='ArrowLeft')go(cur-1)});
+go(0);
+})();
+</script>
+
+</body>
+</html>
