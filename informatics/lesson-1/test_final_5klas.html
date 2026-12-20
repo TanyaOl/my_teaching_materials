@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Підсумкове тестування · Інформатика, 5 клас</title>
+<meta name="description" content="Підсумковий тест з інформатики для 5 класу за семестр: власне цифрове середовище, алгоритми та програми (Скретч), комп’ютерна графіка. 12 запитань, 12 балів, таймер 20 хвилин.">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1d2b53;--mut:#5b6690;--bg:#f4f7ff;--card:#fff;--line:#cfd8f3;--acc:#ffb703;--acc2:#3a5bd9;--ok:#1f8f55;--bad:#d64545;--okbg:#e6f6ec;--badbg:#fdecec}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:Nunito,"Segoe UI",Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+.wrap{max-width:720px;margin:0 auto;padding:16px}
+h1{font-size:1.6rem;margin:.2em 0 .3em;line-height:1.2}
+.card{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:20px;margin:14px 0}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;position:sticky;top:0;background:var(--bg);padding:10px 0;z-index:5}
+.timer{font-weight:800;font-size:1.15rem;background:var(--ink);color:#fff;border-radius:10px;padding:4px 14px;font-variant-numeric:tabular-nums}
+.timer.low{background:var(--bad)}
+.dots{display:flex;flex-wrap:wrap;gap:6px}
+.dot{width:26px;height:26px;border-radius:8px;border:2px solid var(--line);background:#fff;font-size:.75rem;font-weight:800;display:flex;align-items:center;justify-content:center;color:var(--mut)}
+.dot.done{background:var(--acc2);border-color:var(--acc2);color:#fff}
+.dot.cur{border-color:var(--acc);box-shadow:0 0 0 3px #ffb70355}
+.chap{display:inline-block;font-size:.85rem;font-weight:700;background:#fff3cf;border-radius:8px;padding:2px 10px;margin-bottom:10px}
+.q{font-size:1.2rem;font-weight:800;margin:.2em 0 .8em}
+.hint{font-size:.9rem;color:var(--mut);margin:-.4em 0 .8em}
+pre{background:#f0f3ff;border-left:5px solid var(--acc2);border-radius:8px;padding:10px 14px;font-family:Consolas,monospace;font-size:.98rem;margin:0 0 1em;white-space:pre-wrap}
+.opt{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;font:inherit;font-size:1.05rem;color:var(--ink);background:#fff;border:2px solid var(--line);border-radius:12px;padding:12px 14px;margin:8px 0;cursor:pointer}
+.opt:hover{border-color:var(--acc2)}
+.opt:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--acc2);outline-offset:2px}
+.opt .mk{flex:none;width:22px;height:22px;border:2px solid var(--mut);margin-top:2px;border-radius:50%}
+.opt.multi .mk{border-radius:6px}
+.opt.sel{border-color:var(--acc2);background:#eef2ff}
+.opt.sel .mk{background:var(--acc2);border-color:var(--acc2);box-shadow:inset 0 0 0 4px #fff}
+.btn{font:inherit;font-weight:800;font-size:1.05rem;border:0;border-radius:12px;padding:12px 26px;background:var(--acc);color:var(--ink);cursor:pointer}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.sec{background:#fff;border:2px solid var(--line)}
+.row{display:flex;gap:10px;flex-wrap:wrap;justify-content:space-between;margin-top:14px}
+input[type=text]{font:inherit;font-size:1.05rem;width:100%;padding:12px;border:2px solid var(--line);border-radius:12px;margin:8px 0 14px}
+.score{font-size:3rem;font-weight:800;line-height:1}
+.rv{border-left:6px solid var(--line);padding:10px 14px;margin:12px 0;border-radius:0 10px 10px 0}
+.rv.ok{border-color:var(--ok);background:var(--okbg)}
+.rv.no{border-color:var(--bad);background:var(--badbg)}
+.rv b{display:block}
+.rv small{color:var(--mut)}
+.hide{display:none}
+@media (max-width:480px){.wrap{padding:10px}.card{padding:14px}h1{font-size:1.35rem}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<section id="start" class="card">
+  <h1>Підсумкове тестування</h1>
+  <p>Інформатика, 5 клас · перший семестр</p>
+  <p>Розділ 1. Власне цифрове середовище · Розділ 4. Алгоритми та програми · Розділ 5. Комп’ютерна графіка</p>
+  <p><b>12 запитань, 12 балів</b> (кожна правильна відповідь — 1 бал), на роботу — <b>20 хвилин</b>. У запитаннях із квадратиками потрібно позначити <b>всі</b> правильні відповіді.</p>
+  <label for="nm"><b>Прізвище та ім’я</b></label>
+  <input id="nm" type="text" autocomplete="name" placeholder="Наприклад, Олена Коваль">
+  <button class="btn" id="go">Почати тест</button>
+</section>
+
+<section id="quiz" class="hide">
+  <div class="top"><div class="dots" id="dots"></div><div class="timer" id="tm">20:00</div></div>
+  <div class="card" id="qc"></div>
+</section>
+
+<section id="res" class="hide"></section>
+
+</div>
+<script>
+const CH={1:"Розділ 1. Власне цифрове середовище",4:"Розділ 4. Алгоритми та програми",5:"Розділ 5. Комп’ютерна графіка"};
+const Q=[
+{ch:1,t:"Відеоролик зі звуком і зображенням належить до повідомлень, які за способом подання називають…",o:["текстовими","звуковими","графічними","мультимедійними"],a:[3],e:"§ 3. За способом подання повідомлення бувають текстові, звукові, графічні та мультимедійні. У відео поєднано кілька способів, тому воно мультимедійне."},
+{ch:1,t:"Які з наведених дій є інформаційними процесами?",m:1,o:["Зберігання повідомлень на носіях","Фарбування стін","Передавання повідомлень каналами зв’язку","Миття посуду","Опрацювання інформації"],a:[0,2,4],e:"§ 4. Основні інформаційні процеси: передавання, зберігання, пошук та опрацювання інформації."},
+{ch:1,t:"Яка складова комп’ютера призначена для керування його роботою та опрацювання даних?",o:["Монітор","Процесор","Клавіатура","Принтер"],a:[1],e:"§ 6. Процесор керує роботою комп’ютера й опрацьовує дані, а пам’ять призначена для їх зберігання."},
+{ch:1,t:"Які з пристроїв є пристроями введення даних?",m:1,o:["Клавіатура","Монітор","Миша","Принтер"],a:[0,2],e:"§ 6. Клавіатура і миша — основні пристрої введення, монітор і принтер — пристрої виведення."},
+{ch:1,t:"Набір основних системних програм, що забезпечує роботу комп’ютера, утворює…",o:["текстовий документ","папку","операційну систему","графічний редактор"],a:[2],e:"§ 7–8. Набір основних системних програм утворює операційну систему (ОС)."},
+{ch:4,t:"Що таке алгоритм?",o:["Одна команда для виконавця","Послідовність команд для виконавця, яка визначає, які команди і в якому порядку виконати","Малюнок, створений у графічному редакторі","Пристрій для введення даних"],a:[1],e:"§ 20. Алгоритм — це послідовність команд для виконавця, яка визначає, які команди і в якому порядку потрібно виконати."},
+{ch:4,t:"Спрайт у Скретч виконав команду «перемістити в x: –100 y: –100». Де він опиниться на сцені відносно центра?",o:["Праворуч угорі","Ліворуч угорі","Ліворуч унизу","Праворуч унизу"],a:[2],e:"§ 22. Початок координат сцени — у центрі. Від’ємні x і y означають рух ліворуч і вниз."},
+{ch:4,t:"Який малюнок намалює Олівець за цим скриптом?",code:"коли натиснуто\nопустити олівець\nповторити 4 рази\n   перемістити на 50 кроків\n   повернути на 90 градусів\nпідняти олівець",o:["Трикутник","Квадрат","Пряму лінію","Шестикутник"],a:[1],e:"§ 23. Чотири однакові сторони й чотири повороти по 90° дають квадрат."},
+{ch:4,t:"Яку конструкцію в Скретч використовують для повного розгалуження?",o:["якщо … то","повторити N","завжди","якщо … то … інакше"],a:[3],e:"§ 25. Повне розгалуження — команда «якщо … то … інакше», неповне — «якщо … то»."},
+{ch:5,t:"Зображення складається з графічних примітивів — ліній, овалів, многокутників. Яке це зображення?",o:["Растрове","Векторне","Фотографія","Звукове"],a:[1],e:"§ 28. У векторній графіці зображення будується з графічних примітивів, а в растровій — з пікселів."},
+{ch:5,t:"У яких із файлів зберігаються растрові зображення?",m:1,o:["foto.jpg","zvit.docx","kit.png","lista.bmp","prezent.pptx"],a:[0,2,3],e:"§ 30. Растрові зображення зберігають у форматах BMP, JPEG (JPG), PNG. Файли .docx і .pptx — це документи й презентації."},
+{ch:5,t:"Куди потрапляє виділений фрагмент малюнка після виконання команди «Копіювати»?",o:["У кошик","У буфер обміну","На робочий стіл","У нову папку"],a:[1],e:"§ 32. Команди Копіювати та Вирізати переміщують об’єкт до буфера обміну — ділянки пам’яті, де дані зберігаються тимчасово."}
+];
+const $=id=>document.getElementById(id);
+const TOTAL=20*60;
+let cur=0,sel=[],ord=[],left=TOTAL,iv=null,name="",finished=false;
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+ord=Q.map(q=>shuffle(q.o.map((_,i)=>i)));
+sel=Q.map(()=>[]);
+
+$("go").onclick=()=>{
+  name=$("nm").value.trim();
+  if(!name){$("nm").focus();$("nm").style.borderColor="#d64545";return}
+  $("start").classList.add("hide");$("quiz").classList.remove("hide");
+  iv=setInterval(tick,1000);draw();
+};
+function tick(){
+  left--;const m=String(Math.floor(left/60)).padStart(2,"0"),s=String(left%60).padStart(2,"0");
+  $("tm").textContent=m+":"+s;$("tm").classList.toggle("low",left<=120);
+  if(left<=0)finish();
+}
+function drawDots(){
+  $("dots").innerHTML=Q.map((_,i)=>`<div class="dot ${sel[i].length?"done":""} ${i===cur?"cur":""}">${i+1}</div>`).join("");
+}
+function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;")}
+function draw(){
+  const q=Q[cur];drawDots();
+  let h=`<span class="chap">${CH[q.ch]}</span><p class="q">${cur+1}. ${esc(q.t)}</p>`;
+  if(q.code)h+=`<pre>${esc(q.code)}</pre>`;
+  if(q.m)h+=`<p class="hint">Позначте всі правильні відповіді</p>`;
+  h+=ord[cur].map(i=>`<button class="opt ${q.m?"multi":""} ${sel[cur].includes(i)?"sel":""}" data-i="${i}" aria-pressed="${sel[cur].includes(i)}"><span class="mk"></span><span>${esc(q.o[i])}</span></button>`).join("");
+  h+=`<div class="row"><button class="btn sec" id="pv" ${cur?"":"disabled"}>Назад</button><button class="btn" id="nx" ${sel[cur].length?"":"disabled"}>${cur===Q.length-1?"Завершити тест":"Далі"}</button></div>`;
+  $("qc").innerHTML=h;
+  document.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{
+    const i=+b.dataset.i,s=sel[cur];
+    if(q.m){const k=s.indexOf(i);k>=0?s.splice(k,1):s.push(i)}else sel[cur]=[i];
+    draw();
+  });
+  $("pv").onclick=()=>{cur--;draw()};
+  $("nx").onclick=()=>{
+    if(cur<Q.length-1){cur++;draw();return}
+    const un=sel.filter(s=>!s.length).length;
+    $("qc").insertAdjacentHTML("beforeend",`<div class="rv no" id="cf"><b>Завершити тест?</b>${un?`<span>Без відповіді залишилось запитань: ${un}.</span><br>`:""}<span>Після завершення змінити відповіді не можна.</span><div class="row"><button class="btn sec" id="cn">Повернутися</button><button class="btn" id="cy">Так, завершити</button></div></div>`);
+    $("nx").disabled=true;$("cy").focus();
+    $("cy").onclick=finish;$("cn").onclick=draw;
+  };
+}
+const ok=i=>{const a=Q[i].a.slice().sort().join(),s=sel[i].slice().sort().join();return a===s};
+function finish(){
+  if(finished)return;finished=true;clearInterval(iv);
+  const used=TOTAL-Math.max(left,0),score=Q.reduce((n,_,i)=>n+(ok(i)?1:0),0);
+  const mm=Math.floor(used/60),ss=String(used%60).padStart(2,"0");
+  const txt=i=>sel[i].length?sel[i].slice().sort((a,b)=>a-b).map(k=>Q[i].o[k]).join("; "):"— без відповіді";
+  const cor=i=>Q[i].a.map(k=>Q[i].o[k]).join("; ");
+  const rep=`Підсумковий тест, інформатика, 5 клас\nУчень/учениця: ${name}\nРезультат: ${score} з 12 балів\nЧас: ${mm}:${ss}`;
+  let h=`<div class="card"><h1>Результат</h1><p>${esc(name)}</p><div class="score">${score} / 12</div><p>Час виконання: ${mm}:${ss}</p>
+  <div class="row"><button class="btn" id="cp">Скопіювати звіт для вчительки</button></div><p id="cm" class="hint"></p></div>`;
+  $("quiz").classList.add("hide");$("res").innerHTML=h;$("res").classList.remove("hide");window.scrollTo(0,0);
+  $("cp").onclick=()=>{
+    const done=()=>$("cm").textContent="Звіт скопійовано. Надішліть його вчительці.";
+    if(navigator.clipboard)navigator.clipboard.writeText(rep).then(done,()=>fb());else fb();
+    function fb(){const t=document.createElement("textarea");t.value=rep;document.body.appendChild(t);t.select();try{document.execCommand("copy");done()}catch(e){$("cm").textContent=rep}t.remove()}
+  };
+}
+</script>
+</body>
+</html>
