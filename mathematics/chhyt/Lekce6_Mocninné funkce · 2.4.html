@@ -1,0 +1,105 @@
+<!doctype html><html lang="uk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Mocninné funkce · 2.4</title>
+<meta name="claude:search" content="Інтерактивний урок на 90 хвилин про степеневі функції (Mocninné funkce) з чеськими умовами та українським перекладом. Теорія з графіками, практика, самостійна робота, домашнє завдання.">
+<style>
+:root{--bg:#f6f7fb;--card:#fff;--ink:#17202e;--line:#dde2ec;--acc:#2456d6;--soft:#e8eefc;color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#10141c;--card:#19202b;--ink:#e8ecf4;--line:#2e3849;--acc:#7da2ff;--soft:#202c4a;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#10141c;--card:#19202b;--ink:#e8ecf4;--line:#2e3849;--acc:#7da2ff;--soft:#202c4a;color-scheme:dark}
+:root{box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 system-ui,sans-serif}main{max-width:780px;margin:auto;padding:16px}
+section,.t{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin:12px 0}h2{color:var(--acc);font-size:1.2rem;margin:0 0 6px}
+summary{cursor:pointer;color:var(--acc)}details{margin:4px 0}.m{font-family:Cambria,serif;font-size:1.12em;white-space:nowrap}
+.f{display:inline-block;vertical-align:middle;text-align:center}.f>span{display:block;padding:0 4px}.f>span+span{border-top:1px solid}.rt{display:inline-flex;align-items:stretch;vertical-align:middle;margin:0 2px}.rt>sup{align-self:flex-start;margin-right:-4px}.rt>svg{width:.7em;height:auto;margin:0;flex:none;fill:none;stroke:currentColor}.rt>svg path{stroke-width:1.5px;vector-effect:non-scaling-stroke}.r{border-top:1.5px solid;padding:2px 5px}
+button,select{font:inherit;padding:4px 10px;border:1px solid var(--line);border-radius:8px;background:var(--soft);color:var(--ink);margin:2px}
+svg{display:block;max-width:300px;width:100%;margin:6px 0}textarea{width:100%;box-sizing:border-box;background:var(--bg);color:var(--ink);border:1px dashed var(--line);border-radius:8px}
+body{padding-bottom:120px}button.on{background:var(--acc);color:var(--card)}
+#bar{position:fixed;left:0;right:0;bottom:0;z-index:30;display:flex;flex-wrap:wrap;justify-content:center;background:var(--card);border-top:1px solid var(--line);padding:4px 4px calc(4px + env(safe-area-inset-bottom,0px))}
+#bd{position:fixed;inset:0;z-index:10;background:var(--card);padding:calc(8px + env(safe-area-inset-top,0px)) 12px;display:none;overflow:hidden}
+#cv{position:fixed;left:0;top:0;width:100%;height:100%;z-index:20;pointer-events:none;touch-action:none}
+sup .f{font-size:.9em;line-height:1.2}
+</style></head><body><main>
+<h1>Mocninné funkce</h1><details><summary>Переклад</summary>Степеневі функції · розділ 2.4, с. 42–47 · 90 хв</details>
+<details class="t"><summary>План заняття (90 хв)</summary>0–8: повторення · 8–35: теорія · 35–45: приклади 1–2 · 45–65: разом (1, 2, 4, 7) · 65–85: самостійно (3, 5, 6, 8, 12) · 85–90: підсумок і ДЗ</details>
+<div id="app"></div></main>
+<script>
+const app=document.getElementById('app');
+const M=s=>'<span class="m">'+s+'</span>',F=(a,b)=>'<span class="f"><span>'+a+'</span><span>'+b+'</span></span>',R=(a,n='')=>'<span class="rt"><sup>'+n+'</sup><svg viewBox="0 0 10 20" preserveAspectRatio="none" aria-label="корінь"><path d="M0 12L3 11L6 19L10 0"/></svg><span class="r">'+a+'</span></span>';
+const tr=(cz,uk)=>'<div lang="cs">'+cz+'</div><details><summary>Переклад</summary>'+uk+'</details>';
+function G(fs){let s='<svg viewBox="-6 -6 12 12" role="img" aria-label="графік"><path d="M-6 0H6M0-6V6M1-.15v.3M-.15-1h.3" stroke="currentColor" stroke-width=".04"/>';
+fs.forEach((f,i)=>{let d='',p=null;for(let k=-600;k<=600;k++){const x=k/100,y=f(x);if(!isFinite(y)||Math.abs(y)>7){p=null;continue}d+=(p===null||Math.abs(y-p)>2?'M':'L')+x+' '+(-y);p=y}s+='<path fill="none" stroke="'+['var(--acc)','#d1495b'][i]+'" stroke-width=".09" d="'+d+'"/>'});return s+'</svg>'}
+const sec=(h,b)=>app.insertAdjacentHTML('beforeend','<section><h2>'+h+'</h2>'+b+'</section>');
+const sol=(t,b)=>'<details><summary>'+t+'</summary>'+b+'</details>';
+sec('0. Повторення',tr('Vypočtěte: '+M('8<sup>'+F(2,3)+'</sup>, &nbsp;4<sup>−'+F(1,2)+'</sup>, &nbsp;x³·x⁻⁵'),'Обчисліть.')+sol('Відповідь',M('4; '+F(1,2)+'; x⁻²')));
+sec('1. Теорія: досліджуй графік',tr('Mocninná funkce: '+M('f: y = x<sup>r</sup>')+'. Definiční obor D(f), obor hodnot H(f).','Степенева функція. D(f): область визначення, H(f): область значень.')+
+'<p>Спочатку спрогнозуй D(f), H(f), парність, потім перевір.</p><div id="s"></div><div id="g"></div>'+sol('Перевірити властивості','<div id="p"></div>'));
+const P=[['x',x=>x,'ℝ','ℝ','непарна, зростає'],['x²',x=>x*x,'ℝ','⟨0, ∞)','парна: спадає, потім зростає'],['x³',x=>x**3,'ℝ','ℝ','непарна, зростає'],[F(1,'x'),x=>1/x,'ℝ−{0}','ℝ−{0}','непарна, гіпербола'],[F(1,'x²'),x=>1/x/x,'ℝ−{0}','(0, ∞)','парна'],['√x',Math.sqrt,'⟨0, ∞)','⟨0, ∞)','обернена до x² при x ≥ 0'],['∛x',Math.cbrt,'ℝ','ℝ','непарна, зростає'],[F(1,R('x')),x=>1/Math.sqrt(x),'(0, ∞)','(0, ∞)','спадає']];
+const s=document.getElementById('s');
+P.forEach((p,i)=>{const b=document.createElement('button');b.innerHTML=M('y = '+p[0]);b.onclick=()=>{[...s.children].forEach(x=>x.className=x===b?'on':'');document.getElementById('g').innerHTML=G([p[1]]);document.getElementById('p').innerHTML=M('D = '+p[2]+', H = '+p[3])+' · '+p[4]};s.append(b)});s.firstChild.click();
+sec('Правила (треба знати)',M('x<sup>−n</sup> = '+F(1,'x<sup>n</sup>'))+' &nbsp; '+M('x<sup>'+F('p','q')+'</sup> = '+R('x<sup>p</sup>','q'))+' &nbsp; (x &gt; 0)<br>'+M('x<sup>r</sup>x<sup>s</sup> = x<sup>r+s</sup>; &nbsp; '+F('x<sup>r</sup>','x<sup>s</sup>')+' = x<sup>r−s</sup>; &nbsp; (x<sup>r</sup>)<sup>s</sup> = x<sup>rs</sup>')+
+'<p><b>D(f):</b> знаменник ≠ 0; під коренем парного степеня ≥ 0; корінь у знаменнику &gt; 0.<br><b>Зсуви:</b> '+M('f(x − a) + b')+': на a вправо, на b вгору (a, b &gt; 0). '+M('f(−x)')+': симетрія відносно Oy.</p>');
+sec('Швидка перевірка',[['D для '+M(R('x − 3'))+'?',['(3, ∞)','⟨3, ∞)'],1],['Куди зсунути x³, щоб отримати (x+2)³?',['ліворуч','праворуч'],0],[M(R('x²'))+' дорівнює',['x','|x|'],1]].map(q=>'<div>'+q[0]+' '+q[1].map((o,i)=>'<button onclick="this.textContent+=\''+(i==q[2]?' ✅':' ❌')+'\';this.disabled=true">'+o+'</button>').join('')+'</div>').join(''));
+function T(n,cz,uk,q,h,a,f){return '<div class="t"><b>'+n+'</b> '+tr(cz,uk)+'<p>'+M(q)+'</p><textarea rows="3" aria-label="розв’язання" placeholder="Розв’язання…"></textarea>'+sol('Підказка',h)+sol('Розв’язок',M(a)+(f?G(f):''))+'</div>'}
+const C='Určete definiční obor a sestrojte graf funkce.',U='Визначте область визначення та побудуйте графік функції.';
+const D=(n,q,h,a,f)=>T(n,C,U,q,h,a,f?[f]:0);
+sec('2. Розв’язані приклади (Řešené úlohy)',T('Příklad 1','Sestrojte graf funkce.','Побудуйте графік.','y = (x − 1)³ + 2','Який базовий графік і які зсуви?','x³ на 1 вправо і на 2 вгору',[x=>(x-1)**3+2])+
+T('Příklad 2',C,U,'f: y = '+R('−x')+'; &nbsp; g: y = '+R('2 − x')+' − 3','Підкореневий вираз ≥ 0.','D(f) = (−∞, 0⟩; D(g) = (−∞, 2⟩; g: це f, зсунутий на 2 вправо і 3 вниз',[x=>Math.sqrt(-x),x=>Math.sqrt(2-x)-3]));
+sec('3. Розв’язуємо разом',
+D('1.','y = '+F(1,'(x+2)²')+' − 1','Базовий графік x⁻².','D = ℝ−{−2}; асимптоти x = −2, y = −1',x=>1/(x+2)**2-1)+
+D('2.','y = 1 + '+R('x − 4'),'Де починається корінь?','D = ⟨4, ∞); початок [4; 1]',x=>1+Math.sqrt(x-4))+
+D('4.','y = '+F(1,R('x² − 2x + 1')),'Повний квадрат, а √a² = |a|.','y = '+F(1,'|x − 1|')+'; D = ℝ−{1}',x=>1/Math.abs(x-1))+
+D('7.','y = '+R(F('x+3','x²+5x+6')),'Розклади знаменник; D шукай ДО скорочення.','x²+5x+6 = (x+2)(x+3); y = '+F(1,R('x+2'))+'; D = (−2, ∞), x ≠ −3 уже виконано',x=>1/Math.sqrt(x+2)));
+sec('4. Самостійна робота (20 хв)',
+D('3.','y = '+F(1,R('−x − 1'))+' − 2','Корінь у знаменнику: строга нерівність.','D = (−∞, −1); асимптоти x = −1, y = −2',x=>1/Math.sqrt(-x-1)-2)+
+D('5.','y = '+F(1,'(|x| − 1)²')+' + 1','Функція парна: побудуй для x ≥ 0 і відобрази.','D = ℝ−{−1; 1}; f(0) = 2',x=>1/(Math.abs(x)-1)**2+1)+
+D('6.','y = (x + 1)<sup>−2</sup> + 3','Запиши дробом.','D = ℝ−{−1}; асимптоти x = −1, y = 3',x=>1/(x+1)**2+3)+
+D('8.','y = ('+F(R('x²',3),'x·'+R('x')+'·'+R('x',6))+')³','Переведи корені в степені.','x<sup>('+F(2,3)+' − '+F(5,3)+')·3</sup> = x⁻³ = '+F(1,'x³')+'; D = (0, ∞)',x=>x>0?x**-3:NaN)+
+T('12.','Určete definiční obor funkce.','Визначте область визначення.','y = '+R(F('2 − x','x − 1')),'Метод інтервалів.','D = (1, 2⟩'));
+const K='Napište název křivky, která je grafem funkce.',KU='Назвіть криву, яка є графіком функції.';
+sec('5. Домашнє завдання',
+T('9.',K,KU,'y = ('+F(R('x⁵',3)+'·x',R(R('x⁴',3)))+')<sup>'+F(1,2)+'</sup>','Спрости показники.','y = x, x &gt; 0: промінь без початкової точки')+
+T('10.',K,KU,'y = '+R('('+F(R('x',6),R('x³'))+')³',4),'Рахуй зсередини.','y = '+F(1,'x')+', x &gt; 0: одна вітка гіперболи')+
+T('11.','Určete definiční obor. Jaká křivka tvoří graf?','Визначте D(f). Яка крива утворює графік?','y = ('+F(R('x⁵',4),R(R('x')))+')²','D шукай до спрощення.','y = x², D = (0, ∞): частина параболи')+
+T('13.','Načrtněte graf funkce a napište názvy křivek.','Накресліть графік і назвіть криві, з частин яких він складається.','y = '+R('2x − |2x − 4|'),'Розглянь x &lt; 2 та x ≥ 2.','D = ⟨1, ∞); при x &lt; 2: y = 2'+R('x − 1')+' (парабола); при x ≥ 2: y = 2 (пряма)',[x=>Math.sqrt(2*x-Math.abs(2*x-4))])+
+D('Додаткове A','y = '+R('x + 3')+' − 2','Зсуви √x.','D = ⟨−3, ∞)',x=>Math.sqrt(x+3)-2)+
+D('Додаткове B','y = '+F(1,'(x − 2)³')+' + 1','Базовий графік x⁻³.','D = ℝ−{2}; асимптоти x = 2, y = 1',x=>1/(x-2)**3+1));
+sec('6. Додаткові завдання',
+D('C','y = '+F(1,'(x − 3)²')+' + 2','Зсуви x⁻².','D = ℝ−{3}; асимптоти x = 3, y = 2',x=>1/(x-3)**2+2)+
+D('D','y = '+R('x + 5')+' − 1','Підкореневий вираз ≥ 0.','D = ⟨−5, ∞); початок [−5; −1]',x=>Math.sqrt(x+5)-1)+
+D('E','y = '+R('3 − x'),'Симетрія та зсув.','D = (−∞, 3⟩',x=>Math.sqrt(3-x))+
+D('F','y = (x + 1)³ − 2','Зсуви x³.','D = ℝ; центр [−1; −2]',x=>(x+1)**3-2)+
+D('G','y = '+F(1,R('x² + 4x + 4')),'Повний квадрат.','y = '+F(1,'|x + 2|')+'; D = ℝ−{−2}',x=>1/Math.abs(x+2))+
+D('H','y = '+R(F('x − 1','x² − 3x + 2')),'Розклади знаменник.','y = '+F(1,R('x − 2'))+'; D = (2, ∞)',x=>x>2?1/Math.sqrt(x-2):NaN)+
+D('I','y = '+R(F('4 − x','x + 1')),'Метод інтервалів.','D = (−1, 4⟩',x=>Math.sqrt((4-x)/(x+1)))+
+D('J','y = ('+F(R('x')+'·'+R('x',3),R('x¹¹',6))+')²','Переведи корені в степені.','y = '+F(1,'x²')+'; D = (0, ∞)',x=>x>0?1/x/x:NaN)+
+D('K','y = '+R('x − |x − 2|'),'Розглянь x &lt; 2 та x ≥ 2.','D = ⟨1, ∞); при x &lt; 2: y = '+R('2x − 2')+'; при x ≥ 2: y = '+R('2'),x=>Math.sqrt(x-Math.abs(x-2))));
+sec('Підсумок','Поясни своїми словами:<br>1) чим відрізняються D для √x і 1/√x;<br>2) куди зсувається графік f(x + 2);<br>3) чому D визначають до спрощення.');
+</script><div id="bd"><div id="task"></div></div><canvas id="cv"></canvas><div id="bar"></div>
+<script>
+(()=>{const $=i=>document.getElementById(i),cv=$('cv'),c=cv.getContext('2d'),S={},C=['','#e0313f','#1c9a50','#2f6fed'];
+let board=0,pen=0,col=0,er=0,plane=0,cur=null,last='b';
+const key=()=>board?last:'page',list=()=>S[key()]||(S[key()]=[]),off=()=>board?0:scrollY;
+function line(a,b,color,w){c.strokeStyle=color;c.lineWidth=w;c.lineCap='round';c.beginPath();c.moveTo(a[0],a[1]);c.lineTo(b[0],b[1]);c.stroke()}
+const ink=()=>getComputedStyle(document.body).color;
+function paint(s,from=0){c.globalCompositeOperation=s.e?'destination-out':'source-over';
+if(s.p){const u=22,n=6,{x,y}=s,k=ink();for(let i=-n;i<=n;i++){line([x+i*u,y-n*u],[x+i*u,y+n*u],'#8886',1);line([x-n*u,y+i*u],[x+n*u,y+i*u],'#8886',1)}
+const e=n*u+10;line([x-e,y],[x+e,y],k,2);line([x,y+e],[x,y-e],k,2);[[[e,0],[e-8,-4]],[[e,0],[e-8,4]],[[0,-e],[-4,8-e]],[[0,-e],[4,8-e]]].forEach(([a,b])=>line([x+a[0],y+a[1]],[x+b[0],y+b[1]],k,2));
+c.fillStyle=k;c.font='15px serif';c.fillText('x',x+e-6,y+16);c.fillText('y',x+8,y-e+8);c.fillText('0',x-11,y+15);c.fillText('1',x+u-3,y+15);c.fillText('1',x-12,y-u+5);return}
+for(let i=Math.max(from,0);i<s.a.length;i++)line(s.a[Math.max(i-1,0)],s.a[i],C[s.c]||ink(),s.e?26:2.5)}
+function draw(){const d=devicePixelRatio||1;cv.width=innerWidth*d;cv.height=innerHeight*d;c.setTransform(d,0,0,d,innerWidth/2*d,-off()*d);list().forEach(s=>paint(s))}
+const pt=e=>[e.clientX-innerWidth/2,e.clientY+off()];
+cv.onpointerdown=e=>{cv.setPointerCapture(e.pointerId);const p=pt(e);if(plane){list().push({p:1,x:p[0],y:p[1]});plane=0;ui();return}cur={a:[p],c:col,e:er};list().push(cur);paint(cur)};
+cv.onpointermove=e=>{if(cur){cur.a.push(pt(e));paint(cur,cur.a.length-1)}};
+cv.onpointerup=cv.onpointercancel=()=>cur=null;
+const B={};function btn(id,t,f){const b=B[id]=document.createElement('button');b.textContent=t;b.onclick=()=>{f();ui()};$('bar').append(b)}
+function ui(){cv.style.pointerEvents=pen||board?'auto':'none';$('bd').style.display=board?'block':'none';B.w.className=pen&&!board?'on':'';B.b.className=board?'on':'';B.e.className=er?'on':'';B.p.className=plane?'on':'';C.forEach((_,i)=>B['c'+i].className=i==col&&!er?'on':'');draw()}
+btn('w','✏️ Писати',()=>{pen=board?1:!pen;board=0});
+btn('b','🧑‍🏫 Дошка',()=>board=!board);
+['⚫','🔴','🟢','🔵'].forEach((t,i)=>btn('c'+i,t,()=>{col=i;er=0;if(!board)pen=1}));
+btn('e','🧽 Гумка',()=>{er=!er;if(!board)pen=1});
+btn('p','📐 Площина',()=>{plane=!plane;if(!board)pen=1});
+btn('u','↶ Назад',()=>list().pop());
+btn('x','🗑 Очистити',()=>S[key()]=[]);
+btn('up','▲',()=>scrollBy(0,-innerHeight*.6));btn('dn','▼',()=>scrollBy(0,innerHeight*.6));
+document.querySelectorAll('#app div.t, #app section:not(:has(.t))').forEach((el,i)=>{const b=document.createElement('button');b.className='cp';b.textContent='📋 На дошку';el.append(b);b.onclick=()=>{const k=el.cloneNode(true);k.querySelectorAll('details').forEach(d=>{const s=d.querySelector('summary');if(s.textContent==='Переклад'){d.open=true}else d.remove()});k.querySelectorAll('textarea,.cp,#s').forEach(x=>x.remove());$('task').replaceChildren(k);last='b'+i;board=1;plane=0;ui()}});
+addEventListener('scroll',()=>{if(!board)draw()});addEventListener('resize',draw);ui()})();
+</script>
+</body></html>
