@@ -1,0 +1,353 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Інформатична освітня галузь: від цифрових навичок до компетентностей майбутнього</title>
+<style>
+:root{--navy:#12284c;--blue:#2f7fd8;--sky:#e3f1fc;--teal:#0f9d9a;--mint:#e0f5f3;--yellow:#ffc93c;--bg:#f8fafd;--line:#d5e0ee;--muted:#43587a}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:100%;height:100%;overflow:hidden;background:#0d1b33;font-family:"Segoe UI",Roboto,"Noto Sans",Arial,sans-serif;color:var(--navy)}
+#app{display:flex;flex-direction:column;height:100%}
+#viewport{flex:1;position:relative;min-height:0;overflow:hidden}
+#stage{position:absolute;left:50%;top:50%;width:1280px;height:720px;background:var(--bg);overflow:hidden;transform-origin:center}
+.slide{position:absolute;inset:0;padding:52px 64px;display:flex;flex-direction:column;gap:24px;opacity:0;visibility:hidden;transform:translateX(48px);transition:opacity .45s,transform .45s,visibility .45s}
+.slide.active{opacity:1;visibility:visible;transform:none}
+.slide.past{transform:translateX(-48px)}
+h1{font-size:64px;line-height:1.12;letter-spacing:-.5px}
+h2{font-size:42px;line-height:1.15}
+h3{font-size:22px;line-height:1.25}
+p,li{font-size:20px;line-height:1.4}
+ul{list-style:none}
+li{position:relative;padding-left:18px;margin-bottom:6px}
+li::before{content:"";position:absolute;left:0;top:11px;width:8px;height:8px;border-radius:50%;background:var(--teal)}
+svg{display:block;flex:none}
+.ico{width:52px;height:52px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.badge{align-self:flex-start;background:var(--yellow);font-weight:700;font-size:18px;border-radius:30px;padding:7px 20px}
+.box{background:#fff;border:2px solid var(--line);border-radius:18px}
+.thesis{background:var(--navy);color:#fff;border-radius:18px;padding:20px 30px;font-size:24px;line-height:1.4;border-left:10px solid var(--yellow)}
+.flow{display:flex;align-items:stretch;gap:10px}
+.flow div{flex:1;display:flex;align-items:center;justify-content:center;text-align:center;background:var(--sky);border-radius:14px;padding:14px 10px;font-size:20px;font-weight:700}
+.flow div:last-child{background:var(--teal);color:#fff}
+.flow span{align-self:center;color:var(--blue);font-size:30px;font-weight:700}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:4px solid var(--yellow);outline-offset:2px}
+
+/* 1 */
+#s1{justify-content:center}
+#s1 h1{max-width:760px}
+#s1 .sub{font-size:28px;color:var(--muted);max-width:640px}
+#s1 .sign{font-size:18px;color:var(--muted)}
+.net{position:absolute;right:30px;top:80px;width:460px;height:560px}
+.net line{stroke:var(--blue);stroke-width:2;opacity:.45;stroke-dasharray:8 8;animation:dash 3s linear infinite}
+@keyframes dash{to{stroke-dashoffset:-32}}
+.path{display:flex;gap:14px;align-items:center;font-weight:700;font-size:20px}
+.path span{padding:10px 18px;border-radius:12px;background:var(--sky)}
+.path span:last-child{background:var(--navy);color:#fff}
+.path b{color:var(--teal);font-size:30px}
+
+/* 2 */
+.doc{display:flex;gap:28px;align-items:center;padding:24px 30px}
+.doc .ico{width:84px;height:84px;color:var(--blue)}
+.doc strong{display:block;font-size:24px;line-height:1.35}
+.doc small{display:block;font-size:18px;color:var(--muted);margin-top:6px}
+
+/* 3 */
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;flex:1;min-height:0}
+.card{display:flex;flex-direction:column;align-items:flex-start;gap:10px;text-align:left;padding:18px 18px;border-top:8px solid var(--blue);transition:transform .2s,box-shadow .2s}
+.card:hover{transform:translateY(-6px);box-shadow:0 14px 28px rgba(18,40,76,.14)}
+.card:nth-child(even){border-top-color:var(--teal)}
+.card:nth-child(4){border-top-color:var(--yellow)}
+.card .ico{color:var(--blue)}
+.card:nth-child(even) .ico{color:var(--teal)}
+.card li{font-size:18px;line-height:1.25;margin-bottom:4px}
+.card em{margin-top:auto;font-style:normal;font-size:18px;line-height:1.35;background:var(--sky);border-radius:10px;padding:10px 12px;width:100%}
+.detail{position:absolute;inset:150px 64px 52px;background:#fff;border:3px solid var(--blue);border-radius:22px;padding:32px 40px;display:none;flex-direction:column;gap:20px;box-shadow:0 24px 60px rgba(18,40,76,.25);z-index:5}
+.detail.open{display:flex;animation:pop .3s}
+.detail.pic.open{display:grid;grid-template-columns:1fr 320px;grid-template-rows:auto auto auto;align-content:start;column-gap:32px}
+.pic h3{grid-column:1/-1}
+.pic .norm,.pic .task{grid-column:1}
+.pic .art{grid-column:2;grid-row:2/span 2;align-self:center}
+@keyframes pop{from{opacity:0;transform:scale(.96)}}
+.detail h3{font-size:30px;padding-right:160px}
+.detail .norm{background:var(--sky);border-radius:14px;padding:18px 22px}
+.detail .task{background:var(--mint);border-radius:14px;padding:18px 22px}
+.detail b.tag{display:block;font-size:18px;color:var(--muted);margin-bottom:6px}
+.close{position:absolute;right:24px;top:22px;background:var(--navy);color:#fff;border:0;border-radius:10px;padding:10px 18px;font-size:18px}
+
+/* 4 */
+.five{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;position:relative}
+.five::before{content:"";position:absolute;left:8%;right:8%;top:50px;height:4px;background:var(--line)}
+.step{position:relative;padding:18px 12px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:10px}
+.step .ico{color:var(--blue);background:var(--sky);border-radius:50%;width:64px;height:64px;padding:11px}
+.step h3{font-size:18px}
+.step p{font-size:18px;line-height:1.32}
+.integr{padding:18px 26px;background:var(--mint);border-radius:18px}
+.integr h3{margin-bottom:10px}
+.integr ul{columns:2;column-gap:36px}
+.integr li{font-size:19px;break-inside:avoid;line-height:1.35}
+
+/* 5 */
+.prof{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+.prof button{background:#fff;border:2px solid var(--line);border-radius:18px;padding:18px 8px;display:flex;flex-direction:column;align-items:center;gap:10px;font-size:22px;font-weight:700;transition:.25s}
+.prof button .ico{color:var(--teal)}
+.prof button[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:#fff;transform:translateY(-6px)}
+.prof button[aria-pressed="true"] .ico{color:var(--yellow)}
+.info{background:var(--sky);border-radius:14px;padding:16px 26px;min-height:90px}
+.info p{font-size:21px}
+
+/* 6 */
+#s6{align-items:center;text-align:center;gap:16px;padding-top:36px;padding-bottom:28px}
+.orbit{position:relative;width:1000px;height:320px;flex:none}
+.orbit svg{position:absolute;inset:0}
+.hub,.trait{position:absolute;display:flex;align-items:center;justify-content:center;font-weight:700;line-height:1.25}
+.hub{left:400px;top:90px;width:200px;height:140px;border-radius:50%;background:var(--navy);color:#fff;font-size:26px}
+.trait{width:300px;height:70px;background:#fff;border:3px solid var(--teal);border-radius:40px;font-size:19px;padding:0 18px}
+.final{font-size:28px;line-height:1.35;font-weight:700;max-width:1040px}
+.thanks{background:var(--yellow);border-radius:30px;padding:8px 30px;font-size:24px;font-weight:700}
+#srcBtn{position:absolute;right:40px;bottom:30px;background:#fff;border:2px solid var(--line);border-radius:10px;padding:8px 16px;font-size:18px}
+#sources{inset:110px 110px}
+#sources li{margin-bottom:18px}
+#sources a{color:#1c5fae;word-break:break-all}
+
+/* controls */
+#bar{height:6px;background:#27395c;flex:none}
+#fill{height:100%;background:var(--yellow);width:0;transition:width .4s}
+nav{flex:none;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px;padding:8px;color:#fff}
+nav button{background:#1d3159;border:1px solid #3b5384;border-radius:8px;padding:8px 14px;font-size:15px}
+nav button:hover{background:#2a467c}
+nav button:disabled{opacity:.4;cursor:default}
+#count{min-width:54px;text-align:center;font-weight:700}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-doc" viewBox="0 0 48 48"><path d="M12 4h17l9 9v31H12z M29 4v9h9 M18 22h14 M18 29h14 M18 36h8"/></symbol>
+<symbol id="i-data" viewBox="0 0 48 48"><path d="M6 6v36h36 M14 34V24 M23 34V14 M32 34V20 M40 34V9"/></symbol>
+<symbol id="i-code" viewBox="0 0 48 48"><path d="M15 13 4 24l11 11 M33 13l11 11-11 11 M28 8l-8 32"/></symbol>
+<symbol id="i-net" viewBox="0 0 48 48"><circle cx="24" cy="10" r="6"/><circle cx="10" cy="37" r="6"/><circle cx="38" cy="37" r="6"/><path d="M21 15 13 32 M27 15l8 17 M16 37h16"/></symbol>
+<symbol id="i-shield" viewBox="0 0 48 48"><path d="M24 4 8 10v13c0 11 8 17 16 21 8-4 16-10 16-21V10z M16 24l6 6 11-12"/></symbol>
+<symbol id="i-gear" viewBox="0 0 48 48"><circle cx="24" cy="24" r="8"/><path d="M24 4v9 M24 35v9 M4 24h9 M35 24h9 M10 10l6 6 M32 32l6 6 M38 10l-6 6 M16 32l-6 6"/></symbol>
+<symbol id="i-team" viewBox="0 0 48 48"><circle cx="16" cy="15" r="7"/><circle cx="34" cy="18" r="6"/><path d="M4 41c0-9 5-14 12-14s12 5 12 14 M30 29c8-2 14 3 14 11"/></symbol>
+<symbol id="i-med" viewBox="0 0 48 48"><path d="M18 5h12v13h13v12H30v13H18V30H5V18h13z"/></symbol>
+<symbol id="i-eco" viewBox="0 0 48 48"><path d="M6 42h36 M8 32l10-11 8 7 14-18 M29 10h11v11"/></symbol>
+<symbol id="i-sci" viewBox="0 0 48 48"><path d="M18 5h12 M20 5v13L8 39q-2 4 3 4h26q5 0 3-4L28 18V5 M13 31h22"/></symbol>
+<symbol id="i-edu" viewBox="0 0 48 48"><path d="M3 18 24 8l21 10-21 10z M12 23v12q12 9 24 0V23 M45 18v14"/></symbol>
+</defs></svg>
+
+<div id="app">
+<div id="viewport">
+<main id="stage">
+
+<section class="slide" id="s1" aria-label="Титульний слайд">
+  <svg class="net" viewBox="0 0 460 560" aria-hidden="true">
+    <line x1="60" y1="470" x2="170" y2="380"/><line x1="170" y1="380" x2="90" y2="270"/><line x1="170" y1="380" x2="300" y2="330"/>
+    <line x1="90" y1="270" x2="230" y2="200"/><line x1="300" y1="330" x2="230" y2="200"/><line x1="230" y1="200" x2="350" y2="100"/>
+    <line x1="300" y1="330" x2="400" y2="240"/><line x1="400" y1="240" x2="350" y2="100"/>
+    <g fill="#e3f1fc" stroke="#2f7fd8" stroke-width="4"><circle cx="60" cy="470" r="18"/><circle cx="90" cy="270" r="26"/><circle cx="400" cy="240" r="22"/></g>
+    <g fill="#0f9d9a"><circle cx="170" cy="380" r="34"/><circle cx="300" cy="330" r="28"/><circle cx="230" cy="200" r="42"/></g>
+    <circle cx="350" cy="100" r="58" fill="#ffc93c"/>
+    <path d="M335 82l-20 18 20 18M365 82l20 18-20 18" fill="none" stroke="#12284c" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+  </svg>
+  <div class="badge">Педагогічна рада</div>
+  <h1>Від цифрових навичок<br>до компетентностей майбутнього</h1>
+  <p class="sub">Інформатична освітня галузь у профільній середній освіті</p>
+  <p class="sign">Обов’язкові результати навчання та шляхи їх досягнення</p>
+  <div class="path"><span>Користуюся технологіями</span><b>→</b><span>Створюю власні рішення</span></div>
+  <p class="sign">Виступ учителя інформатики · Олійник Т.Л.</p>
+</section>
+
+<section class="slide" id="s2" aria-label="Нормативна основа">
+  <h2>Що змінює профільна середня освіта?</h2>
+  <div class="box doc">
+    <svg class="ico" aria-hidden="true"><use href="#i-doc"/></svg>
+    <div>
+      <strong>Державний стандарт профільної середньої освіти<br>Постанова КМУ № 851 від 25 липня 2024 року</strong>
+      <small>Інформатична освітня галузь: пункт 19, додатки 13–14 · чинний з 1 вересня 2027 року</small>
+    </div>
+  </div>
+  <div class="thesis">Інформатика — це не лише опанування програм. Це здатність застосовувати цифрові технології для розв’язання проблем, творчості, навчання та професійного розвитку.</div>
+  <div class="flow"><div>Знання інструментів</div><span>→</span><div>Застосування</div><span>→</span><div>Створення</div><span>→</span><div>Відповідальне використання</div></div>
+</section>
+
+<section class="slide" id="s3" aria-label="Чотири напрями">
+  <h2>Чотири напрями інформатичної освіти</h2>
+  <div class="cards">
+    <button class="box card" data-d="d1" aria-expanded="false"><svg class="ico" aria-hidden="true"><use href="#i-data"/></svg><h3>ІНФОРМАЦІЯ<br>ТА ДАНІ</h3>
+      <ul><li>пошук інформації</li><li>аналіз і перевірка достовірності</li><li>опрацювання та візуалізація даних</li></ul>
+      <em>Приклад: аналіз статистики, електронні таблиці, діаграми</em></button>
+    <button class="box card" data-d="d2" aria-expanded="false"><svg class="ico" aria-hidden="true"><use href="#i-code"/></svg><h3>ЦИФРОВІ<br>ПРОДУКТИ</h3>
+      <ul><li>створення цифрового контенту</li><li>розробка програм і моделей</li><li>тестування та вдосконалення рішень</li></ul>
+      <em>Приклад: сайт, інфографіка, програма, цифровий проєкт</em></button>
+    <button class="box card" data-d="d3" aria-expanded="false"><svg class="ico" aria-hidden="true"><use href="#i-net"/></svg><h3>ЦИФРОВЕ<br>СЕРЕДОВИЩЕ</h3>
+      <ul><li>використання цифрових сервісів</li><li>комунікація та співпраця</li><li>самостійне опанування нових технологій</li></ul>
+      <em>Приклад: спільні документи, онлайн-проєкти, цифрові платформи</em></button>
+    <button class="box card" data-d="d4" aria-expanded="false"><svg class="ico" aria-hidden="true"><use href="#i-shield"/></svg><h3>ВІДПОВІДАЛЬНІСТЬ<br>І БЕЗПЕКА</h3>
+      <ul><li>захист персональних даних</li><li>авторське право</li><li>академічна доброчесність</li><li>етичне використання ШІ</li></ul>
+      <em>Приклад: перевірка відповідей ШІ, кібербезпека, критичне оцінювання</em></button>
+  </div>
+
+  <div class="detail pic" id="d1"><button class="close">Закрити ✕</button><h3>Інформація та дані</h3>
+    <div class="norm"><b class="tag">Стандарт, пункт 19: здобувач освіти</b><p>знаходить, аналізує, перетворює, узагальнює, систематизує та подає дані, критично оцінює інформацію для розв’язання життєвих проблем</p></div>
+    <div class="task"><b class="tag">Педагогічний приклад завдання</b><p>Дібрати статистичні дані про проблему своєї громади з двох джерел, перевірити їх достовірність, побудувати діаграми в електронній таблиці та сформулювати обґрунтований висновок.</p></div><svg class="art" viewBox="0 0 320 300" width="320" height="300" role="img" aria-label="Таблиця, стовпчикова діаграма та лупа"><rect x="10" y="20" width="210" height="240" rx="14" fill="#fff" stroke="#2f7fd8" stroke-width="4"/><rect x="28" y="40" width="174" height="24" rx="4" fill="#e3f1fc" stroke="none" stroke-width="4"/><path d="M28 84h174" fill="none" stroke="#d5e0ee" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M28 104h174" fill="none" stroke="#d5e0ee" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><rect x="40" y="190" width="30" height="50" rx="3" fill="#2f7fd8" stroke="none" stroke-width="4"/><rect x="84" y="155" width="30" height="85" rx="3" fill="#0f9d9a" stroke="none" stroke-width="4"/><rect x="128" y="170" width="30" height="70" rx="3" fill="#2f7fd8" stroke="none" stroke-width="4"/><rect x="172" y="125" width="26" height="115" rx="3" fill="#ffc93c" stroke="none" stroke-width="4"/><circle cx="228" cy="190" r="54" fill="#ffffffcc" stroke="#12284c" stroke-width="4"/><path d="M267 229l37 39" fill="none" stroke="#12284c" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/><path d="M206 192l15 15 29-33" fill="none" stroke="#0f9d9a" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+  <div class="detail pic" id="d2"><button class="close">Закрити ✕</button><h3>Цифрові продукти</h3>
+    <div class="norm"><b class="tag">Стандарт, пункт 19: здобувач освіти</b><p>створює інформаційні продукти та програми для ефективного розв’язання задач/проблем, творчого самовираження індивідуально і у співпраці з іншими особами за допомогою цифрових пристроїв чи без них</p></div>
+    <div class="task"><b class="tag">Педагогічний приклад завдання</b><p>Створити сайт шкільної ініціативи: сформулювати ідею, спланувати структуру, розробити, протестувати на однокласниках, доопрацювати та презентувати.</p></div><svg class="art" viewBox="0 0 320 300" width="320" height="300" role="img" aria-label="Вікно сайту з кодом та готовими блоками"><rect x="10" y="30" width="300" height="230" rx="14" fill="#fff" stroke="#12284c" stroke-width="4"/><path d="M10 70h300" fill="none" stroke="#12284c" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="32" cy="50" r="6" fill="#ffc93c" stroke="none" stroke-width="4"/><circle cx="52" cy="50" r="6" fill="#0f9d9a" stroke="none" stroke-width="4"/><circle cx="72" cy="50" r="6" fill="#2f7fd8" stroke="none" stroke-width="4"/><rect x="30" y="90" width="120" height="150" rx="10" fill="#12284c" stroke="none" stroke-width="4"/><path d="M50 116h50" fill="none" stroke="#ffc93c" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M66 142h60" fill="none" stroke="#e3f1fc" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M66 168h38" fill="none" stroke="#0f9d9a" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M50 194h62" fill="none" stroke="#e3f1fc" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M50 220h30" fill="none" stroke="#ffc93c" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><rect x="168" y="90" width="122" height="70" rx="10" fill="#e3f1fc" stroke="none" stroke-width="4"/><circle cx="195" cy="112" r="11" fill="#ffc93c" stroke="none" stroke-width="4"/><path d="M174 152l34-30 26 20 18-14 32 24" fill="none" stroke="#0f9d9a" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><rect x="168" y="178" width="122" height="16" rx="8" fill="#2f7fd8" stroke="none" stroke-width="4"/><rect x="168" y="204" width="90" height="16" rx="8" fill="#d5e0ee" stroke="none" stroke-width="4"/><rect x="168" y="230" width="70" height="16" rx="8" fill="#0f9d9a" stroke="none" stroke-width="4"/></svg></div>
+  <div class="detail pic" id="d3"><button class="close">Закрити ✕</button><h3>Цифрове середовище</h3>
+    <div class="norm"><b class="tag">Стандарт, пункт 19: здобувач освіти</b><p>організовує та усвідомлено використовує цифрові середовища для доступу до інформації, спілкування та співпраці як творець та/або споживач</p></div>
+    <div class="task"><b class="tag">Педагогічний приклад завдання</b><p>У групі з чотирьох учнів спланувати проєкт у спільному документі: розподілити ролі, вести перелік завдань, обговорювати зміни в коментарях і представити результат.</p></div><svg class="art" viewBox="0 0 320 300" width="320" height="300" role="img" aria-label="Четверо учнів працюють зі спільним документом у хмарі"><path d="M160 112L40 190M160 112L120 190M160 112l40 78M160 112l120 78" fill="none" stroke="#2f7fd8" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M100 120c-42 0-46-58-6-62 2-46 74-58 92-20 40-18 76 20 52 50 26 6 18 32-8 32z" fill="#e3f1fc" stroke="#2f7fd8" stroke-width="5"/><rect x="137" y="50" width="48" height="58" rx="6" fill="#fff" stroke="#12284c" stroke-width="4"/><path d="M148 68h26M148 80h26M148 92h16" fill="none" stroke="#0f9d9a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="40" cy="208" r="17" fill="#2f7fd8" stroke="none" stroke-width="4"/><path d="M12 260q0-32 28-32t28 32z" fill="#2f7fd8"/><circle cx="120" cy="208" r="17" fill="#0f9d9a" stroke="none" stroke-width="4"/><path d="M92 260q0-32 28-32t28 32z" fill="#0f9d9a"/><circle cx="200" cy="208" r="17" fill="#12284c" stroke="none" stroke-width="4"/><path d="M172 260q0-32 28-32t28 32z" fill="#12284c"/><circle cx="280" cy="208" r="17" fill="#ffc93c" stroke="none" stroke-width="4"/><path d="M252 260q0-32 28-32t28 32z" fill="#ffc93c"/></svg></div>
+  <div class="detail pic" id="d4"><button class="close">Закрити ✕</button><h3>Відповідальність і безпека</h3>
+    <div class="norm"><b class="tag">Стандарт, пункт 19: здобувач освіти</b><p>усвідомлює результати використання інформаційних технологій для себе, суспільства, навколишнього середовища і сталого розвитку суспільства, дотримується етичних і правових норм інформаційної взаємодії</p></div>
+    <div class="task"><b class="tag">Педагогічний приклад завдання</b><p>Поставити запитання ШІ-помічнику без персональних даних, перевірити відповідь за незалежними джерелами, знайти неточності та зазначити, як використано ШІ.</p></div><svg class="art" viewBox="0 0 320 300" width="320" height="300" role="img" aria-label="Щит із замком, пароль і позначка перевірки"><path d="M150 14L46 52v78c0 70 48 112 104 136 56-24 104-66 104-136V52z" fill="#e0f5f3" stroke="#0f9d9a" stroke-width="7"/><path d="M122 128v-24a28 28 0 0156 0v24" fill="none" stroke="#12284c" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/><rect x="106" y="126" width="88" height="70" rx="12" fill="#12284c" stroke="none" stroke-width="4"/><circle cx="150" cy="154" r="10" fill="#ffc93c" stroke="none" stroke-width="4"/><path d="M150 160v16" fill="none" stroke="#ffc93c" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="250" cy="210" r="42" fill="#ffc93c" stroke="none" stroke-width="4"/><path d="M230 211l14 15 27-31" fill="none" stroke="#12284c" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><rect x="62" y="270" width="176" height="26" rx="13" fill="#fff" stroke="#2f7fd8" stroke-width="4"/><circle cx="92" cy="283" r="5" fill="#12284c" stroke="none" stroke-width="4"/><circle cx="116" cy="283" r="5" fill="#12284c" stroke="none" stroke-width="4"/><circle cx="140" cy="283" r="5" fill="#12284c" stroke="none" stroke-width="4"/><circle cx="164" cy="283" r="5" fill="#12284c" stroke="none" stroke-width="4"/><circle cx="188" cy="283" r="5" fill="#12284c" stroke="none" stroke-width="4"/><circle cx="212" cy="283" r="5" fill="#12284c" stroke="none" stroke-width="4"/></svg></div>
+</section>
+
+<section class="slide" id="s4" aria-label="Шляхи досягнення результатів">
+  <h2>Як перетворити вимоги Стандарту на діяльність учнів?</h2>
+  <div class="five">
+    <div class="box step"><svg class="ico" aria-hidden="true"><use href="#i-gear"/></svg><h3>1. ПРАКТИЧНА ДІЯЛЬНІСТЬ</h3><p>Розв’язання реальних життєвих і навчальних завдань</p></div>
+    <div class="box step"><svg class="ico" aria-hidden="true"><use href="#i-team"/></svg><h3>2. ПРОЄКТНЕ НАВЧАННЯ</h3><p>Індивідуальні та групові проєкти</p></div>
+    <div class="box step"><svg class="ico" aria-hidden="true"><use href="#i-net"/></svg><h3>3. МІЖПРЕДМЕТНА ІНТЕГРАЦІЯ</h3><p>Математика, фізика, біологія, мови, технології</p></div>
+    <div class="box step"><svg class="ico" aria-hidden="true"><use href="#i-code"/></svg><h3>4. СУЧАСНІ ЦИФРОВІ ІНСТРУМЕНТИ</h3><p>Сервіси, моделювання, програмування, ШІ</p></div>
+    <div class="box step"><svg class="ico" aria-hidden="true"><use href="#i-shield"/></svg><h3>5. ЦИФРОВА<br>БЕЗПЕКА</h3><p>Етика, приватність, авторське право, доброчесність</p></div>
+  </div>
+  <div class="integr">
+    <h3>Приклади міжпредметної інтеграції</h3>
+    <ul>
+      <li><b>Математика:</b> аналіз статистики та візуалізація даних</li>
+      <li><b>Фізика:</b> комп’ютерне моделювання фізичних процесів</li>
+      <li><b>Біологія:</b> опрацювання результатів досліджень</li>
+      <li><b>Українська мова:</b> цифрові видання, аналіз текстів, освітні ресурси</li>
+      <li><b>Технології:</b> проєктування цифрових продуктів</li>
+    </ul>
+  </div>
+</section>
+
+<section class="slide" id="s5" aria-label="Інформатика для майбутньої професії">
+  <h2>Інформатика для майбутньої професії</h2>
+  <p>Цифрові компетентності потрібні не лише майбутнім програмістам</p>
+  <div class="prof">
+    <button aria-pressed="true" data-t="Медицина: аналіз даних, цифрові медичні системи." data-e="Ідея проєкту: опрацювати знеособлені або навчальні дані про режим сну та показати закономірності на діаграмах."><svg class="ico" aria-hidden="true"><use href="#i-med"/></svg>Медицина</button>
+    <button aria-pressed="false" data-t="Економіка: таблиці, моделювання, аналітика." data-e="Ідея проєкту: змоделювати бюджет шкільного заходу та порівняти кілька сценаріїв витрат."><svg class="ico" aria-hidden="true"><use href="#i-eco"/></svg>Економіка</button>
+    <button aria-pressed="false" data-t="Інженерія: проєктування та моделювання." data-e="Ідея проєкту: створити тривимірну модель пристрою та перевірити її розміри й конструкцію."><svg class="ico" aria-hidden="true"><use href="#i-gear"/></svg>Інженерія</button>
+    <button aria-pressed="false" data-t="Наука: дослідження, опрацювання даних." data-e="Ідея проєкту: провести мінідослідження, опрацювати виміри в таблиці та оформити висновки."><svg class="ico" aria-hidden="true"><use href="#i-sci"/></svg>Наука</button>
+    <button aria-pressed="false" data-t="Освіта: цифрові ресурси, інтерактивне навчання." data-e="Ідея проєкту: створити інтерактивну вікторину для молодших учнів і вдосконалити її за відгуками."><svg class="ico" aria-hidden="true"><use href="#i-edu"/></svg>Освіта</button>
+  </div>
+  <div class="info" aria-live="polite"><p><b id="pt">Медицина: аналіз даних, цифрові медичні системи.</b></p><p id="pe">Ідея проєкту: опрацювати знеособлені або навчальні дані про режим сну та показати закономірності на діаграмах.</p></div>
+  <div class="flow"><div>Інтерес учня</div><span>→</span><div>Проєктне завдання</div><span>→</span><div>Цифровий продукт</div><span>→</span><div>Професійна компетентність</div></div>
+  <div class="thesis" style="font-size:21px">Профільне навчання має враховувати інтереси учнів, їхні освітні потреби та майбутній професійний вибір.</div>
+</section>
+
+<section class="slide" id="s6" aria-label="Підсумок">
+  <h2>Яким має бути випускник?</h2>
+  <div class="orbit">
+    <svg width="1000" height="320" viewBox="0 0 1000 320" aria-hidden="true"><path d="M500 160 500 36 M500 160 190 110 M500 160 810 110 M500 160 270 275 M500 160 730 275" fill="none" stroke="#2f7fd8" stroke-width="3" stroke-dasharray="6 8"/></svg>
+    <div class="hub">Випускник</div>
+    <div class="trait" style="left:350px;top:0">Критично мислить</div>
+    <div class="trait" style="left:30px;top:80px">Створює цифрові продукти</div>
+    <div class="trait" style="left:670px;top:80px">Самостійно розв’язує проблеми</div>
+    <div class="trait" style="left:110px;top:240px">Співпрацює та комунікує</div>
+    <div class="trait" style="left:590px;top:240px">Діє безпечно й відповідально</div>
+  </div>
+  <p class="final">Наше завдання — не просто навчити користуватися технологіями, а підготувати до життя у світі, який постійно змінюється.</p>
+  <div class="thanks">Дякую за увагу!</div>
+  <button id="srcBtn" data-d="sources" aria-expanded="false">Джерела</button>
+  <div class="detail" id="sources" style="text-align:left"><button class="close">Закрити ✕</button><h3>Джерела</h3>
+    <ul>
+      <li>Постанова Кабінету Міністрів України від 25.07.2024 № 851 «Про затвердження Державного стандарту профільної середньої освіти».<br><a href="https://zakon.rada.gov.ua/laws/show/851-2024-%D0%BF#Text" target="_blank" rel="noopener">https://zakon.rada.gov.ua/laws/show/851-2024-%D0%BF#Text</a></li>
+      <li>Міністерство освіти і науки України. Матеріали щодо інформатичної освітньої галузі та модельних навчальних програм для 10–12 класів.<br><a href="https://mon.gov.ua/" target="_blank" rel="noopener">https://mon.gov.ua/</a></li>
+    </ul>
+  </div>
+</section>
+</main>
+</div>
+
+<div id="bar"><div id="fill"></div></div>
+<nav aria-label="Керування презентацією">
+  <button id="first" title="На перший слайд (Home)">⏮ На початок</button>
+  <button id="prev">← Назад</button>
+  <span id="count" aria-live="polite">1/6</span>
+  <button id="next">Далі →</button>
+  <button id="full">⛶ На весь екран (F)</button>
+</nav>
+</div>
+
+<script>
+(function(){
+function $(id){return document.getElementById(id)}
+var slides=[].slice.call(document.querySelectorAll('.slide')),cur=0;
+var stage=$('stage'),vp=$('viewport');
+
+function fit(){
+  var k=Math.min(vp.clientWidth/1280,vp.clientHeight/720);
+  stage.style.transform='translate(-50%,-50%) scale('+k+')';
+}
+function closeDetails(){
+  document.querySelectorAll('.detail').forEach(function(d){d.classList.remove('open')});
+  document.querySelectorAll('[data-d]').forEach(function(b){b.setAttribute('aria-expanded','false')});
+}
+function show(n){
+  cur=Math.max(0,Math.min(slides.length-1,n));
+  closeDetails();
+  slides.forEach(function(s,i){
+    s.classList.toggle('active',i===cur);
+    s.classList.toggle('past',i<cur);
+  });
+  $('count').textContent=(cur+1)+'/'+slides.length;
+  $('fill').style.width=((cur+1)/slides.length*100)+'%';
+  $('prev').disabled=cur===0;
+  $('next').disabled=cur===slides.length-1;
+}
+function toggleFull(){
+  var d=document,el=d.documentElement;
+  var on=d.fullscreenElement||d.webkitFullscreenElement;
+  var fn=on?(d.exitFullscreen||d.webkitExitFullscreen):(el.requestFullscreen||el.webkitRequestFullscreen);
+  if(fn){var p=fn.call(on?d:el);if(p&&p.catch)p.catch(function(){})}
+}
+
+document.querySelectorAll('[data-d]').forEach(function(b){
+  b.addEventListener('click',function(){
+    closeDetails();
+    $(b.dataset.d).classList.add('open');
+    b.setAttribute('aria-expanded','true');
+    $(b.dataset.d).querySelector('.close').focus();
+  });
+});
+document.querySelectorAll('.close').forEach(function(b){b.addEventListener('click',closeDetails)});
+document.querySelectorAll('.prof button').forEach(function(b){
+  b.addEventListener('click',function(){
+    document.querySelectorAll('.prof button').forEach(function(x){x.setAttribute('aria-pressed',x===b)});
+    $('pt').textContent=b.dataset.t;
+    $('pe').textContent=b.dataset.e;
+  });
+});
+$('prev').onclick=function(){show(cur-1)};
+$('next').onclick=function(){show(cur+1)};
+$('first').onclick=function(){show(0)};
+$('full').onclick=toggleFull;
+
+document.addEventListener('keydown',function(e){
+  if(e.ctrlKey||e.metaKey||e.altKey)return;
+  if(e.key==='ArrowRight'||e.key==='PageDown'){e.preventDefault();show(cur+1)}
+  else if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();show(cur-1)}
+  else if(e.code==='Space'){e.preventDefault();if(!e.repeat)show(cur+1)}
+  else if(e.key==='Home'){e.preventDefault();show(0)}
+  else if(e.key==='Escape'){closeDetails()}
+  else if(e.code==='KeyF'){toggleFull()}
+});
+/* пробіл не повинен «натискати» кнопку, що залишилась у фокусі */
+document.addEventListener('keyup',function(e){if(e.code==='Space')e.preventDefault()});
+window.addEventListener('resize',fit);
+document.addEventListener('fullscreenchange',fit);
+var x0=null;
+vp.addEventListener('touchstart',function(e){x0=e.touches[0].clientX},{passive:true});
+vp.addEventListener('touchend',function(e){
+  if(x0===null)return;
+  var dx=e.changedTouches[0].clientX-x0;x0=null;
+  if(Math.abs(dx)>60)show(cur+(dx<0?1:-1));
+},{passive:true});
+show(0);fit();
+})();
+</script>
+</body>
+</html>
