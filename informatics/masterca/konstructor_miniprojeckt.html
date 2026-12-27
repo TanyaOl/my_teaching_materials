@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="uk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Конструктор мініпроєктів</title>
+<style>
+:root{--navy:#102a43;--sky:#eaf5ff;--teal:#13a89e;--mint:#e7f8f5;--yellow:#ffd166;--ink:#203247;--muted:#62758a;--line:#dce8f2}
+*{box-sizing:border-box}body{margin:0;background:#edf4fa;color:var(--ink);font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.5}
+header,main{max-width:1100px;margin:auto;padding:18px}h1{color:var(--navy);margin:6px 0;font-size:clamp(28px,5vw,44px);line-height:1.1;letter-spacing:-.04em}h1 span{color:var(--teal)}h2{color:var(--navy);margin:0 0 12px;font-size:23px}h3{margin:0 0 8px;color:var(--navy);font-size:16px}p{margin:6px 0}
+button{font:inherit;cursor:pointer;border:0;border-radius:11px;padding:10px 15px;background:var(--sky);color:var(--navy);font-weight:700}button.main{background:var(--teal);color:#fff}button.dark{background:var(--navy);color:#fff}button.gold{background:var(--yellow);color:#493500}
+:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
+nav{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}nav button.on{background:var(--navy);color:#fff}
+.box{background:#fff;border:1px solid var(--line);border-radius:20px;padding:22px;margin-bottom:16px;box-shadow:0 10px 30px #12385b10}
+.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}label{font-size:13px;font-weight:800;color:var(--muted);display:block}
+input,select,textarea{width:100%;font:inherit;font-size:15px;border:2px solid var(--line);border-radius:10px;padding:9px 11px;background:#fff;color:var(--ink);margin-top:3px}
+.chips{display:flex;gap:8px;flex-wrap:wrap}.chip{border:2px solid var(--line);background:#f7fbff;border-radius:99px;font-size:14px;padding:7px 13px}.chip.on{border-color:var(--teal);background:var(--mint)}
+.map{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}.node{border:2px solid var(--line);border-radius:18px;padding:14px;background:#f7fbff;display:flex;flex-direction:column;gap:8px;position:relative}.node:nth-child(even){background:var(--mint)}.node small{font-weight:850;color:var(--teal)}.node .val{font-weight:750;color:var(--navy);flex:1;font-size:15px}.node select{font-size:13px}.node .row{display:flex;gap:6px}.node .row button{flex:1;padding:6px;font-size:13px}.node.locked{border-color:var(--yellow);background:#fff8e7}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+#task{border-top:8px solid var(--teal)}#task ol,#task ul{margin:6px 0;padding-left:22px}#task .two{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:12px}#task .two>div{background:#f7fbff;border-radius:14px;padding:14px}
+.big{font-size:19px;font-weight:750;color:var(--navy)}.muted{color:var(--muted);font-size:14px}.msg{font-size:14px;color:var(--teal);font-weight:700}
+.stud{border:1px solid var(--line);border-radius:16px;padding:14px;margin-top:12px}.skillrow{display:grid;grid-template-columns:170px 1fr 1fr;gap:10px;align-items:start;border-top:1px solid var(--line);padding:9px 0}.lv{display:flex;gap:5px;flex-wrap:wrap}.lv button{padding:5px 10px;font-size:13px;border:2px solid var(--line);background:#fff}.lv button.on{background:var(--teal);border-color:var(--teal);color:#fff}
+.roles{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-bottom:12px}.roles>div{border:2px dashed var(--teal);border-radius:14px;padding:12px;font-size:14px;break-inside:avoid}.stud select{max-width:420px}
+.sprompt{white-space:pre-wrap;background:#f7fbff;border:2px solid var(--line);border-radius:12px;padding:14px;font-size:14px}
+.next{background:#fff8e7;border-radius:12px;padding:10px 12px;font-size:14px;margin-top:8px}
+.bar{display:grid;grid-template-columns:170px 1fr 110px;gap:10px;align-items:center;margin:7px 0;font-size:14px}.bar div{height:9px;background:#e5edf4;border-radius:9px;margin:2px 0;overflow:hidden}.bar i{display:block;height:100%;background:var(--teal)}.bar i.b{background:#9fb8cc}
+table{border-collapse:collapse;width:100%;font-size:14px}td,th{border:1px solid var(--line);padding:8px;text-align:left;vertical-align:top}th{background:var(--sky)}
+[hidden]{display:none!important}
+.ideas{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px;margin-top:8px}.ideas>div{border:2px solid var(--line);border-radius:16px;padding:14px;background:#fff8e7;display:flex;flex-direction:column}.ideas p{font-size:14px}.ideas button{margin-top:auto}summary{cursor:pointer;color:var(--navy)}
+#map{scroll-margin-top:90px}
+@media(max-width:900px){.map{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:600px){.map,#task .two{grid-template-columns:1fr}.skillrow,.bar{grid-template-columns:1fr}.box{padding:15px}}
+#pv{display:none}@media print{body.onlyself>*:not(#pv){display:none!important}body.onlyself>#pv{display:block;padding:12mm;color:#102a43}body{background:#fff}header,.noprint,.actions{display:none!important}.box{box-shadow:none;border-radius:0}#task .two>div{break-inside:avoid}}
+</style></head><body>
+<header><h1>Конструктор <span>мініпроєктів</span></h1><p>Для будь-якого предмета: складіть завдання для учнів і простежте, як розвиваються їхні soft skills.</p>
+<nav id="nav"></nav></header>
+<main>
+<section data-tab="make">
+ <div class="box noprint"><h2>Моя потреба як учителя</h2><div class="chips"><button type="button" class="needb">Учням складно зрозуміти тему</button><button type="button" class="needb">Учні не бачать, навіщо це в житті</button><button type="button" class="needb">Клас пасивний на уроках</button><button type="button" class="needb">Учні не вміють працювати в команді</button></div><label>Що хочу вирішити цим проєктом?<input id="need" placeholder="наприклад: як зацікавити вивчати тригонометричні функції" style="width:100%"></label></div>
+ <div class="box noprint"><h2>1. Про проєкт</h2>
+  <div class="fields">
+   <label>Предмет<input id="subj" placeholder="будь-який предмет"></label>
+   <label>Тема<input id="topic" placeholder="тема, яку зараз вивчаєте"></label>
+   <label>Клас<select id="age"><option value="a">5–6 клас</option><option value="b" selected>7–9 клас</option><option value="c">10–11 клас</option></select></label>
+   <label>Час<select id="time"><option value="1">1 урок</option><option value="2" selected>2 уроки</option><option value="3">тиждень</option></select></label>
+   <label>Як працюють<select id="team"><option>індивідуально</option><option>у парі</option><option selected>у команді 3–5 учнів</option></select></label>
+   <label>Техніка<select id="tech"><option value="0">без комп’ютерів та інтернету</option><option value="1" selected>є пристрої та інтернет</option></select></label>
+  </div>
+  <p><b>Які soft skills розвиваємо?</b> <span class="muted">Оберіть 1–3.</span></p><div class="chips" id="skills"></div>
+ </div>
+ <div class="box noprint" id="aiBox"><h2>2. Придумати ідею з ШІ <span class="muted">(за бажанням)</span></h2>
+  <label>Що врахувати? <input id="wish" placeholder="наприклад: учні люблять ігри; хочу пов’язати з життям громади"></label>
+  <p class="muted">Заповніть тему в кроці 1. Не пишіть імен та інших даних про учнів.</p>
+  <div class="actions"><button class="main" id="askAI" hidden>✨ Придумати 3 ідеї тут</button><button class="dark" id="copyIdea">Скопіювати запит для ChatGPT, Gemini чи іншого ШІ</button></div>
+  <details id="pasteBox" style="margin-top:12px"><summary><b>Уже маєте відповідь ШІ? Вставте її тут</b></summary><textarea id="paste" rows="5" aria-label="Відповідь ШІ" placeholder="Вставте всю відповідь ШІ"></textarea><div class="actions"><button id="parse">Показати ідеї</button></div></details>
+  <p class="msg" id="aiMsg" aria-live="polite"></p><div class="ideas" id="ideas"></div></div>
+ <div class="box noprint"><h2>3. Карта проєкту</h2><p class="muted">Ідіть зліва направо. У кожній клітинці оберіть картку, витягніть випадкову або закріпіть ту, що подобається.</p>
+  <div class="map" id="map"></div>
+  <div class="actions"><button class="gold" id="all">🎲 Витягнути всю карту</button><button class="main" id="build">Створити картку завдання →</button></div><p class="msg" id="warn" aria-live="polite"></p>
+ </div>
+ <div id="out" hidden>
+  <div class="box" id="task"></div>
+  <div class="actions noprint"><button class="main" id="save">Зберегти проєкт</button><button id="copy">Скопіювати для учнів</button><button id="sp">Скопіювати промт для учнів</button><button id="print">Друкувати для учнів / PDF</button><button id="ai">Скопіювати промт для ШІ (для вчителя)</button><button class="dark" id="toEval">Оцінювати →</button></div>
+  <p class="msg noprint" id="msg" aria-live="polite"></p>
+ </div>
+</section>
+<section data-tab="eval" hidden>
+ <div class="box noprint"><h2>Спостереження за soft skills</h2>
+  <p class="muted">Відмічайте те, що бачите в дії: «До» — на початку, «Після» — наприкінці проєкту або через кілька тижнів. Це формувальне спостереження, а не оцінка в журнал. Замість прізвищ пишіть ім’я без прізвища чи код.</p>
+  <label>Проєкт<select id="proj"></select></label>
+  <div class="actions"><input id="sname" placeholder="Ім’я або код учня / команди" style="max-width:320px" aria-label="Ім’я або код учня чи команди"><select id="srole" aria-label="Роль учасника" style="max-width:320px"></select><button class="main" id="add">Додати</button></div>
+  <div id="studs"></div>
+  <label>Результат із карти учня<textarea id="imp" rows="4" style="width:100%" placeholder="Вставте текст, який надіслав учень"></textarea></label><div class="actions"><button type="button" class="main" id="impb">Додати в таблицю</button></div><p class="msg" id="impm" aria-live="polite"></p>
+ </div>
+ <div class="box noprint"><h2>Таблиця оцінок</h2><div style="overflow-x:auto"><table id="journal"></table></div><div class="actions"><button class="main" id="csv">Скопіювати таблицю для Excel або Google Таблиць</button><button class="main" id="gs">Відкрити в Google Таблицях</button></div><p class="muted">Відкриється нова порожня таблиця: клацніть клітинку A1 і натисніть Ctrl+V (на Mac ⌘V).</p><p class="msg" id="msg2" aria-live="polite"></p></div>
+ <div class="box" id="sumBox"><h2>Картина класу</h2><div id="sum"></div></div>
+ <div class="box noprint"><h2>Що саме спостерігати</h2><div style="overflow-x:auto"><table id="rubric"></table></div>
+  <h3 style="margin-top:16px">Картка самооцінювання для учня</h3><div id="self"></div><div class="actions"><button id="copySelf">Скопіювати картку</button><button type="button" id="pdfSelf">Зберегти в PDF / Друк</button></div><p class="msg" id="msg3" aria-live="polite"></p></div>
+</section>
+<section data-tab="mine" hidden>
+ <div class="box"><h2>Мої проєкти</h2><div id="list"></div></div>
+ <div class="box"><h2>Резервна копія</h2><p class="muted">Проєкти та спостереження зберігаються лише в цьому браузері. Щоб не втратити їх або перенести на інший комп’ютер, скопіюйте дані й вставте в нотатки.</p>
+  <textarea id="backup" rows="4" aria-label="Дані резервної копії" placeholder="Сюди вставте раніше збережені дані"></textarea>
+  <div class="actions"><button id="exp">Скопіювати мої дані</button><button id="imp">Відновити з поля</button></div><p class="msg" id="msg4" aria-live="polite"></p></div>
+</section>
+<section data-tab="help" hidden><div class="box"><h2>Як користуватися: 5 хвилин</h2><ol>
+ <li>Введіть предмет і тему, оберіть клас, час і 1–3 навички.</li><li>Якщо бракує ідеї, попросіть ШІ: перенесіть вдалий варіант на карту й відредагуйте.</li><li>Пройдіть карту: місія → проблема → продукт → аудиторія → виклик.</li><li>Створіть картку, збережіть і роздайте учням.</li><li>На початку роботи відмітьте рівень «До», наприкінці «Після».</li><li>Дайте кожному учневі одну пораду: інструмент підкаже наступний крок.</li></ol>
+ <p><b>Про ШІ:</b> учням молодше 13 років самостійно ним не користуватися; до 18 років — за згодою батьків. Не вводьте в сервіси ШІ персональні дані. Перевіряйте чинні вимоги МОН і правила вашого закладу.</p></div></section>
+</main>
+<script>function tw(s){return String(s||'').trim().replace(/^(що\s*,?\s*якщо[\s,.…:—–-]*)+/i,'').replace(/[?\s]+$/,'')}</script>
+<script>
+const $=id=>document.getElementById(id),esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const KEY='project-map-v1';let db={projects:[]};try{const d=JSON.parse(localStorage.getItem(KEY));if(d&&d.projects)db=d}catch(e){}
+const store=()=>{try{localStorage.setItem(KEY,JSON.stringify(db))}catch(e){}};
+async function copy(t,m){try{await navigator.clipboard.writeText(t)}catch(e){const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();document.execCommand('copy');a.remove()}$(m).textContent='Скопійовано.'}
+// soft skills: назва, 3 рівні, порада, роль, критерій, самооцінка
+const SK=[
+['Критичне мислення',['Приймає першу відповідь без перевірки','Порівнює варіанти й перевіряє факти','Пояснює критерії вибору та допомагає іншим перевіряти'],['Дайте два джерела, що відрізняються, і запитайте: кому вірити й чому?','Попросіть назвати, що довелося відхилити і за яким критерієм.','Запропонуйте роль «перевіряльника» для іншої команди.'],'Перевіряльник: ставить запитання «Звідки ми це знаємо?»','Ми перевірили щонайменше два факти й назвали джерела','Я перевіряю, чи це правда'],
+['Комунікація',['Говорить уривчасто або мовчить','Зрозуміло пояснює думку й відповідає на запитання','Пристосовує пояснення до слухача й уточнює, чи його зрозуміли'],['Дайте опору: «Я пропоную…, тому що…».','Попросіть пояснити ідею людині, яка не знає теми.','Доручіть модерувати запитання після презентацій.'],'Речник: пояснює ідею та відповідає на запитання','Кожен може за хвилину пояснити, що ми зробили й навіщо','Я зрозуміло пояснюю свою думку'],
+['Креативність',['Повторює зразок','Пропонує власні ідеї та змінює зразок','Поєднує ідеї по-новому й розвиває чужі пропозиції'],['Попросіть три різні варіанти, навіть дивні.','Додайте обмеження: як зробити те саме іншим способом?','Запропонуйте поєднати ідеї двох команд.'],'Генератор ідей: пропонує щонайменше три варіанти','Наш продукт має щонайменше одне власне рішення','Я пропоную власні ідеї'],
+['Співпраця',['Працює окремо або чекає вказівок','Виконує свою роль і слухає інших','Допомагає команді домовитися й підтримує тих, кому важко'],['Дайте маленьку конкретну роль з видимим результатом.','Попросіть повторити думку товариша, перш ніж відповісти.','Запропонуйте роль фасилітатора.'],'Координатор: стежить, щоб висловився кожен','У кожного був помітний внесок','Я допомагаю команді й слухаю інших'],
+['Гнучкість',['Губиться, коли умови змінюються','Змінює план після нової умови','Бачить у зміні можливість і пропонує запасні варіанти'],['Покажіть один наступний крок і дайте трохи часу.','Запитайте: що залишаємо, а що змінюємо?','Нехай придумає план Б ще до виклику.'],'Дослідник змін: пропонує, як пристосуватися до нової умови','Ми пояснили, що змінили після нової умови','Я можу змінити план, якщо щось пішло не так'],
+['Відповідальність',['Виконує лише після нагадувань','Вчасно робить свою частину й може її пояснити','Бере відповідальність за спільний результат і визнає помилки'],['Узгодьте один маленький крок і час перевірки.','Попросіть самому оцінити, що вдалося і що доробити.','Доручіть стежити за планом команди.'],'Хранитель часу: стежить за планом і строками','Роботу здано вчасно, кожен пояснює свою частину','Я вчасно роблю свою частину']];
+const SOLO=['Я перевіряю щонайменше два факти й називаю джерела','Я можу за хвилину пояснити, що роблю й навіщо','Мій продукт має щонайменше одне власне рішення','Я отримую відгук однокласника й даю свій','Я пояснюю, що змінюю після нової умови','Я вчасно здаю роботу й пояснюю свої рішення'];
+// вузли карти
+const NODES=[
+['mission','1 · МІСІЯ',['Змінити','Зацікавити','Дослідити','Допомогти']],
+['problem','2 · ПРОБЛЕМНЕ ЗАПИТАННЯ',['Де тема «{t}» трапляється в нашому житті?','Яку проблему можна розв’язати завдяки темі «{t}»?','Чому тема «{t}» здається складною і як це змінити?','Який міф про тему «{t}» варто перевірити?','Як змінилося б наше життя без знань із теми «{t}»?','Як пояснити тему «{t}» молодшому учневі?']],
+['product','3 · ПРОДУКТ',['плакат-інфографіку','комікс','настільну гру','картки для взаємонавчання','макет або модель','міні-виставку','сценку або інтерв’ю','пам’ятку-порадник','*презентацію','*відео до 2 хвилин','*подкаст','*інтерактивний квест','*вебсторінку']],
+['aud','4 · ДЛЯ КОГО',['однокласників','молодших учнів','батьків','учителів школи','мешканців громади','учня, який пропустив тему']],
+['twist','5 · ВИКЛИК',['залишилося вдвічі менше часу','продукт має бути зрозумілим без усних пояснень','один із матеріалів недоступний','аудиторія нічого не знає про тему','продукт має зацікавити тих, хто не любить предмет','потрібно вкласти головне в 30 слів','продукт має бути доступним людині з порушенням зору чи слуху']]];
+const pick={},lock={},chosen=new Set([0,3]);
+let extra={},ideaName='',ideaQ='';
+const opts=k=>{const n=NODES.find(x=>x[0]===k)[2];const base=k==='product'?n.filter(o=>o[0]!=='*'||$('tech').value==='1').map(o=>o.replace('*','')):n;return[...new Set([...base,...(extra[k]||[])])]};
+const show=(k,v)=>v.replace('{t}',$('topic').value.trim()||'…');
+const rnd=k=>{const o=opts(k).filter(x=>x!==pick[k]);pick[k]=o[Math.floor(Math.random()*o.length)]};
+function drawMap(){$('map').innerHTML='';NODES.forEach(([k,title])=>{if(pick[k]&&!opts(k).includes(pick[k])){pick[k]='';lock[k]=false}const d=document.createElement('div');d.className='node'+(lock[k]?' locked':'');d.innerHTML=`<small>${title}</small><div class="val">${pick[k]?esc(show(k,pick[k])):'Оберіть картку'}</div><select aria-label="${title}"><option value="">— обрати —</option>${opts(k).map(o=>`<option value="${esc(o)}"${o===pick[k]?' selected':''}>${esc(show(k,o))}</option>`).join('')}</select><div class="row"><button>🎲 Інша</button><button aria-pressed="${!!lock[k]}">${lock[k]?'🔒 Закріплено':'Закріпити'}</button></div>`;const[r,l]=d.querySelectorAll('button');d.querySelector('select').onchange=e=>{pick[k]=e.target.value;drawMap()};r.onclick=()=>{lock[k]=false;rnd(k);drawMap()};l.onclick=()=>{if(pick[k]){lock[k]=!lock[k];drawMap()}};$('map').appendChild(d)})}
+SK.forEach((s,i)=>{const b=document.createElement('button');b.className='chip'+(chosen.has(i)?' on':'');b.textContent=s[0];b.setAttribute('aria-pressed',chosen.has(i));b.onclick=()=>{if(chosen.has(i))chosen.delete(i);else if(chosen.size<3)chosen.add(i);else{$('warn').textContent='Не більше трьох навичок: так їх реально спостерігати.';return}$('warn').textContent='';b.classList.toggle('on',chosen.has(i));b.setAttribute('aria-pressed',chosen.has(i))};$('skills').appendChild(b)});
+$('all').onclick=()=>{NODES.forEach(([k])=>{if(!lock[k])rnd(k)});drawMap()};
+let aiCtl=null;
+function dropIdeas(){aiCtl?.abort();extra={};ideaName=ideaQ='';$('ideas').innerHTML='';$('aiMsg').textContent='';$('paste').value='';drawMap()}
+['topic','subj'].forEach(k=>$(k).oninput=dropIdeas);['tech','age','time','team'].forEach(k=>$(k).onchange=dropIdeas);
+const STEPS={'1':['5 хв: прочитайте завдання й розподіліть ролі','10 хв: придумайте три ідеї та оберіть одну','20 хв: створіть чернетку продукту','10 хв: представте й отримайте відгук'],'2':['Урок 1: розберіться в проблемі, зберіть факти','Урок 1: придумайте ідеї, оберіть одну, зробіть ескіз','Урок 2: створіть продукт і врахуйте виклик','Урок 2: презентуйте та оцініть свою роботу'],'3':['День 1: проблема, ролі, план','Дні 2–3: пошук і перевірка інформації','День 4: створення продукту та виклик','День 5: презентація та рефлексія']};
+let cur=null;
+function make(){const subj=$('subj').value.trim(),topic=$('topic').value.trim();if(!topic){$('warn').textContent='Спершу впишіть тему.';$('topic').focus();return}NODES.forEach(([k])=>{if(!pick[k])rnd(k)});if(!chosen.size){$('warn').textContent='Оберіть хоча б одну навичку.';return}$('warn').textContent='';drawMap();
+ const sk=[...chosen].sort(),age=$('age').value,solo=$('team').value==='індивідуально';
+ let steps=STEPS[$('time').value].slice();if(solo)steps[0]=steps[0].replace(' й розподіліть ролі','').replace('ролі, ','');if(solo)steps=steps.map(s=>s.replace(/розберіться/,'розберися').replace(/прочитайте/,'прочитай').replace(/придумайте/,'придумай').replace(/оберіть/,'обери').replace(/створіть/,'створи').replace(/представте й отримайте/,'представ і отримай').replace(/зберіть/,'збери').replace(/зробіть/,'зроби').replace(/врахуйте/,'врахуй').replace(/презентуйте та оцініть свою/,'презентуй та оціни свою'));
+ const ai=$('tech').value==='0'?'Працюємо без ШІ: ідеї шукаємо самі.':age==='a'?'ШІ може показати лише вчитель на спільному екрані.':'Користуватися ШІ можна з 13 років і за згодою батьків: як помічником для ідей. Перевіряй відповіді, не вводь особистих даних і напиши, що саме взяв у ШІ.';
+ cur={id:Date.now(),subj,topic,age,sk,students:[],title:ideaName&&pick.problem===ideaQ?ideaName:`${pick.mission}: ${topic}`,q:show('problem',pick.problem),product:pick.product,aud:pick.aud,twist:pick.twist,team:$('team').value,time:$('time').selectedOptions[0].text,cls:$('age').selectedOptions[0].text,noTech:$('tech').value==='0',steps,ai,roles:solo?[]:[...new Set([...sk,0,1,2,3,4,5])].slice(0,$('team').value==='у парі'?2:5).map(i=>SK[i][3]),crit:['Продукт відповідає на проблемне запитання','Інформація з теми правильна',...sk.map(i=>solo?SOLO[i]:SK[i][4])]};
+ render();$('out').hidden=false;$('msg').textContent='';$('out').scrollIntoView({behavior:'smooth'})}
+function render(){const p=cur;$('sp').hidden=!studentPrompt(p);const li=a=>a.map(x=>`<li>${esc(x)}</li>`).join('');
+ $('task').innerHTML=`<p class="muted">${esc([p.subj,p.cls,p.time,p.team].filter(Boolean).join(' · '))}</p><h2>${esc(p.title)}</h2><p class="big">❓ ${esc(p.q)}</p><p><b>Завдання:</b> створити ${esc(p.product)} для такої аудиторії: ${esc(p.aud)}.</p>
+ <div class="two"><div><h3>Кроки</h3><ol>${li(p.steps)}</ol></div><div><h3>${p.roles.length?'Ролі':'Твоя роль'}</h3>${p.roles.length?`<ul>${li(p.roles)}</ul>`:'<p>Ти автор: плануєш, створюєш і пояснюєш свої рішення.</p>'}<h3>⚡ Виклик (відкрити посеред роботи)</h3><p>Що, якщо ${esc(tw(p.twist))}?</p></div>
+ <div><h3>Успіх, коли…</h3><ul>${li(p.crit.map(c=>'☐ '+c))}</ul></div><div><h3>ШІ в проєкті</h3><p>${esc(p.ai)}</p><h3>Рефлексія</h3><p>Що вдалося? Що було складно? Що зроблю інакше наступного разу?</p></div></div>${kit(p)}`}
+const selfLines=p=>p.sk.map(i=>`${SK[i][5]}: ☐ поки що вчуся ☐ так, умію ☐ допомагаю іншим`);
+const studentPrompt=p=>p.noTech||p.ai.startsWith('Працюємо без ШІ')?'':`Ти — помічник учнівського проєкту. Відповідай українською, просто й коротко.
+Ми учні (${p.cls}). Тема: ${p.topic}. Проблемне запитання: ${p.q}
+Нам треба створити ${p.product}. Для кого: ${p.aud}. Працюємо ${p.team}, маємо ${p.time}.
+1. Спочатку постав нам 2 запитання про те, що нам цікаво та що ми вміємо, і дочекайся відповіді.
+2. Потім запропонуй 3 різні ідеї, яким може бути наш продукт. Для кожної напиши: назву, що ми робитимемо, що знадобиться і що може бути складним.
+Не роби проєкт за нас і не пиши готовий текст. Якщо не впевнений у факті, скажи про це, щоб ми перевірили.`;
+const promptNote=p=>p.age==='a'?'Учні 5–6 класу: запит вводить учитель на спільному екрані.':'Лише з 13 років і за згодою батьків. Не вписуйте імен та інших особистих даних.';
+const promptBlock=p=>studentPrompt(p)?`<h3 style="margin-top:18px">Промт для учнів: як придумати ідею з ШІ</h3><p class="muted">${promptNote(p)}</p><div class="sprompt">${esc(studentPrompt(p))}</div><p>Ми обрали ідею: ______________<br>Ми змінили в ній: ______________, тому що ______________</p>`:'';
+function kit(p){return promptBlock(p)+(p.roles.length?`<h3 style="margin-top:18px">Картки ролей: оберіть кожен свою</h3><div class="roles">${p.roles.map(r=>{const[n,...d]=r.split(': ');return`<div><b>${esc(n)}</b><p>${esc(d.join(': '))}</p><p>Імʼя: ______________</p></div>`}).join('')}</div><h3>Наша команда</h3><table><tr><th>Учасник</th><th>Роль</th><th>Мій внесок</th></tr>${'<tr><td>&nbsp;</td><td></td><td></td></tr>'.repeat(p.team==='у парі'?2:5)}</table>`:'')+`<h3 style="margin-top:18px">Моя самооцінка</h3><ul>${selfLines(p).map(x=>`<li>${esc(x)}</li>`).join('')}<li>Я пишаюся тим, що…</li><li>Наступного разу спробую…</li></ul>`}
+const taskText=p=>[p.title,'Проблемне запитання: '+p.q,`Завдання: створити ${p.product} для такої аудиторії: ${p.aud}.`,'Клас і предмет: '+[p.cls,p.subj].filter(Boolean).join(', '),'Навички: '+p.sk.map(i=>SK[i][0]).join(', '),'Кроки:',...p.steps.map((s,i)=>`${i+1}. ${s}`),...(p.roles.length?['Ролі:',...p.roles.map(r=>'• '+r)]:[]),'Виклик: що, якщо '+tw(p.twist)+'?','Успіх, коли:',...p.crit.map(c=>'☐ '+c),'ШІ: '+p.ai,'Рефлексія: що вдалося, що було складно, що зроблю інакше?','','Моя самооцінка:',...selfLines(p),...(studentPrompt(p)?['','Промт для ШІ ('+promptNote(p)+'):',studentPrompt(p)]:[])].join('\n');
+$('build').onclick=make;
+$('sp').onclick=()=>copy(studentPrompt(cur),'msg');
+function keep(){if(!db.projects.some(p=>p.id===cur.id)){db.projects.unshift(cur);store()}drawProjects()}
+$('save').onclick=()=>{keep();$('msg').textContent='Збережено в «Мої проєкти».'};
+$('copy').onclick=()=>copy(taskText(cur),'msg');$('print').onclick=()=>window.print();
+$('ai').onclick=()=>copy(`Ти — помічник учителя. Покращ мініпроєкт для учнів (${cur.cls}${cur.subj?', предмет: '+cur.subj:''}, тема: ${cur.topic}). Перевір, чи завдання посильне за віком і часом (${cur.time}), запропонуй 3 приклади продукту та вкажи можливі труднощі. Не виконуй проєкт замість учнів.\n\n${taskText(cur)}`,'msg');
+let pid=null;const P=()=>db.projects.find(p=>p.id===pid);
+function drawProjects(){if(!P())pid=db.projects[0]?.id??null;$('proj').innerHTML=db.projects.length?db.projects.map(p=>`<option value="${p.id}"${p.id===pid?' selected':''}>${esc(p.title)} (${esc(p.cls)})</option>`).join(''):'<option>Спершу створіть і збережіть проєкт</option>';
+ $('list').innerHTML=db.projects.length?'':'<p class="muted">Поки порожньо. Створіть перший проєкт на вкладці «Створити».</p>';
+ db.projects.forEach(p=>{const d=document.createElement('div');d.className='stud';d.innerHTML=`<b>${esc(p.title)}</b><p class="muted">${esc([p.subj,p.cls,p.product].filter(Boolean).join(' · '))}</p><div class="actions"><button>Відкрити картку</button><button>Оцінювати</button><button>Видалити</button></div>`;const[o,e,x]=d.querySelectorAll('button');o.onclick=()=>{cur=p;render();$('out').hidden=false;tab('make');$('out').scrollIntoView()};e.onclick=()=>{pid=p.id;drawProjects();tab('eval')};let armed=false;x.onclick=()=>{if(!armed){armed=true;x.textContent='Точно видалити?';return}db.projects=db.projects.filter(q=>q!==p);store();drawProjects()};$('list').appendChild(d)});drawEval()}
+const LV=['Починає','Упевнено','Допомагає іншим'];
+function advice(p,s){const i=p.sk.reduce((a,b)=>((s.after[b]??s.before[b]??9)<(s.after[a]??s.before[a]??9)?b:a));const v=s.after[i]??s.before[i];return v===undefined?'':`<div class="next"><b>Наступний крок · ${SK[i][0]}:</b> ${SK[i][2][v]}</div>`}
+function drawEval(){const p=P();$('studs').innerHTML='';drawRubric();drawJournal(p);$('srole').hidden=!p?.roles.length;$('srole').innerHTML=p?roleOpts(p,$('srole').value):'';if(!p){$('sum').innerHTML='<p class="muted">Немає збереженого проєкту.</p>';return}
+ p.students.forEach(s=>{const d=document.createElement('div');d.className='stud';d.innerHTML=`<div class="actions" style="margin:0;justify-content:space-between"><b>${esc(s.name)}</b><button class="del">Прибрати</button></div>`+(p.roles.length?`<label>Роль у проєкті<select class="role">${roleOpts(p,s.role)}</select></label><p class="muted">${esc(s.role||'')}</p>`:'')+p.sk.map(i=>`<div class="skillrow"><b>${SK[i][0]}</b>${['before','after'].map(w=>`<div><span class="muted">${w==='before'?'До':'Після'}</span><div class="lv">${LV.map((l,v)=>`<button data-k="${w}|${i}|${v}" class="${s[w][i]===v?'on':''}" aria-pressed="${s[w][i]===v}" title="${esc(SK[i][1][v])}">${l}</button>`).join('')}</div></div>`).join('')}</div>`).join('')+advice(p,s);
+  d.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{const[w,i,v]=b.dataset.k.split('|');if(s[w][i]===+v)delete s[w][i];else s[w][i]=+v;store();drawEval()});
+  const rs=d.querySelector('.role');if(rs)rs.onchange=()=>{s.role=rs.value;store();drawEval()};
+  const x=d.querySelector('.del');let armed=false;x.onclick=()=>{if(!armed){armed=true;x.textContent='Точно прибрати?';return}p.students=p.students.filter(q=>q!==s);store();drawEval()};$('studs').appendChild(d)});
+ const stat=(i,w)=>{const a=p.students.map(s=>s[w][i]).filter(v=>v!==undefined);return{n:a.length,ok:a.filter(v=>v>0).length}};
+ $('sum').innerHTML=p.students.length?'<p class="muted">Частка тих, хто проявляє навичку впевнено або допомагає іншим. Сірий — «До», зелений — «Після».</p>'+p.sk.map(i=>{const b=stat(i,'before'),a=stat(i,'after'),pc=x=>x.n?Math.round(x.ok/x.n*100):0,t=x=>x.n?`${x.ok} з ${x.n}`:'—';return`<div class="bar"><b>${SK[i][0]}</b><span><div><i class="b" style="width:${pc(b)}%"></i></div><div><i style="width:${pc(a)}%"></i></div></span><span>${t(b)} → ${t(a)}</span></div>`}).join(''):'<p class="muted">Додайте учнів, щоб побачити картину.</p>'}
+function drawRubric(){const p=P(),sk=p?p.sk:[0,1,2,3,4,5];$('rubric').innerHTML='<tr><th>Навичка</th>'+LV.map(l=>`<th>${l}</th>`).join('')+'</tr>'+sk.map(i=>`<tr><th>${SK[i][0]}</th>${SK[i][1].map(x=>`<td>${x}</td>`).join('')}</tr>`).join('');
+ $('self').innerHTML='<ul>'+sk.map(i=>`<li>${SK[i][5]}: ☐ поки що вчуся ☐ так, умію ☐ допомагаю іншим</li>`).join('')+'<li>Я пишаюся тим, що…</li><li>Наступного разу спробую…</li></ul>'}
+$('proj').onchange=e=>{pid=+e.target.value;drawEval()};
+function addStud(){const p=P(),n=$('sname').value.trim();if(!p){$('msg2').textContent='Спершу створіть і збережіть проєкт.';return}if(!n)return;p.students.push({name:n,role:p.roles.length?$('srole').value:'',before:{},after:{}});$('sname').value='';store();drawEval()}
+$('add').onclick=addStud;
+$('impb').onclick=()=>{const p=P(),say=t=>$('impm').textContent=t;if(!p)return say('Спершу збережіть і виберіть проєкт.');
+let r;try{r=JSON.parse($('imp').value.match(/#УЧЕНЬ (\{.*\})/)[1])}catch(e){return say('Не знайдено результат. Вставте весь текст від учня.')}
+const n=String(r.name||'').trim().slice(0,60);if(!n)return say('Учень не вписав команду або код.');
+if(r.title&&r.title!==p.title)return say(`Це результат проєкту «${r.title}». Виберіть його у списку проєктів.`);
+let s=p.students.find(x=>x.name===n);if(!s){s={name:n,role:'',before:{},after:{}};p.students.push(s)}
+for(const k of ['before','after'])for(const i of p.sk){const v=r[k]&&r[k][i];if([0,1,2].includes(v))s[k][i]=v}
+store();drawEval();$('imp').value='';say(`Додано: ${n}. Це самооцінка учня, за потреби змініть її за своїм спостереженням.`)};
+const roleOpts=(p,sel)=>'<option value="">— роль не обрано —</option>'+p.roles.map(r=>`<option value="${esc(r)}"${r===sel?' selected':''}>${esc(r.split(':')[0])}</option>`).join('');$('sname').onkeydown=e=>{if(e.key==='Enter')addStud()};
+$('toEval').onclick=()=>{keep();pid=cur.id;drawProjects();tab('eval');scrollTo(0,0)};
+const short=r=>(r||'').split(':')[0];
+const rows=p=>[['Учень','Роль',...p.sk.flatMap(i=>[SK[i][0]+' до',SK[i][0]+' після'])],...p.students.map(s=>[s.name,short(s.role),...p.sk.flatMap(i=>[LV[s.before[i]]??'',LV[s.after[i]]??''])])];
+function drawJournal(p){$('journal').innerHTML=p&&p.students.length?rows(p).map((r,n)=>'<tr>'+r.map(c=>n?`<td>${esc(c||'—')}</td>`:`<th>${esc(c)}</th>`).join('')+'</tr>').join(''):'<tr><td>Додайте учнів, і тут зʼявиться таблиця.</td></tr>'}
+const cell=s=>String(s).replace(/[\t\r\n]+/g,' ').replace(/^[=+\-@]/,"'$&");
+$('csv').onclick=()=>{const p=P();if(!p)return;copy(rows(p).map(r=>r.map(cell).join('\t')).join('\n'),'msg2')};
+$('gs').onclick=()=>{if(!P())return;$('csv').click();window.open('https://sheets.new','_blank','noopener')};
+$('copySelf').onclick=()=>copy('Моя самооцінка\n'+$('self').innerText,'msg3');
+$('exp').onclick=()=>{const t=JSON.stringify(db);$('backup').value=t;copy(t,'msg4')};
+const valid=d=>d&&Array.isArray(d.projects)&&d.projects.every(p=>Number.isFinite(p.id)&&Array.isArray(p.sk)&&p.sk.length&&p.sk.every(i=>SK[i])&&Array.isArray(p.students)&&p.students.every(s=>s.before&&s.after)&&Array.isArray(p.steps)&&Array.isArray(p.roles)&&Array.isArray(p.crit));
+$('imp').onclick=()=>{let d;try{d=JSON.parse($('backup').value)}catch(e){}if(!valid(d)){$('msg4').textContent='Не вдалося прочитати дані. Вставте копію повністю.';return}const have=new Set(db.projects.map(p=>p.id)),add=d.projects.filter(p=>!have.has(p.id));db.projects.push(...add);store();drawProjects();$('msg4').textContent='Додано проєктів: '+add.length+'.'};
+// ідеї з ШІ
+function ideaPrompt(){const topic=$('topic').value.trim();if(!topic){$('aiMsg').textContent='Спершу впишіть тему в кроці 1.';$('topic').focus();return null}
+ const sel=id=>$(id).selectedOptions[0].text,sk=[...chosen].map(i=>SK[i][0]).join(', ')||'на твій вибір';
+ return `Ти — методист, який допомагає вчителю придумати мініпроєкт для учнів. Відповідай українською.
+Потреба вчителя: ${$('need').value.trim()||'не вказано'}. Предмет: ${$('subj').value.trim()||'не вказано'}. Тема: ${topic}. Клас: ${sel('age')}. Час: ${sel('time')}. Формат: ${sel('team')}. Техніка: ${sel('tech')}. Soft skills: ${sk}.
+Побажання вчителя: ${$('wish').value.trim()||'немає'}.
+Запропонуй 3 різні ідеї, посильні за віком і часом, які учні виконають самі. Не виконуй проєкт замість них. Не вигадуй фактів.
+Поверни лише JSON-масив із 3 обʼєктів без пояснень, з такими ключами:
+"name" — коротка назва; "mission" — одне з: Змінити, Зацікавити, Дослідити, Допомогти; "question" — проблемне запитання; "product" — що створити, у знахідному відмінку (наприклад "настільну гру"); "audience" — для кого, у родовому відмінку (наприклад "молодших учнів"); "twist" — несподівана умова, що продовжує фразу "Що, якщо…"; "why" — одне речення, як це розвиває soft skills.`}
+function showIdeas(list){const ok=(Array.isArray(list)?list:[]).filter(d=>d&&['name','question','product','audience','twist'].every(k=>typeof d[k]==='string'&&d[k].trim())).slice(0,6);
+ $('ideas').innerHTML='';if(!ok.length){$('aiMsg').textContent='Не вдалося розпізнати ідеї. Скопіюйте всю відповідь ШІ ще раз або попросіть його: «Поверни лише JSON-масив».';return}
+ $('aiMsg').textContent='Це чернетки: перевірте, чи пасують вашим учням, і за потреби змініть на карті.';
+ ok.forEach(d=>{const c=document.createElement('div');c.innerHTML=`<h3>${esc(d.name)}</h3><p><b>❓ ${esc(d.question)}</b></p><p>Створити ${esc(d.product)}. Для кого: ${esc(d.audience)}.</p><p>⚡ Що, якщо ${esc(tw(d.twist))}?</p><p class="muted">${esc(d.why||'')}</p>`;
+  const b=document.createElement('button');b.className='main';b.textContent='Перенести на карту';b.onclick=()=>{const v={mission:NODES[0][2].includes(d.mission)?d.mission:'Дослідити',problem:d.question.trim(),product:d.product.trim(),aud:d.audience.trim(),twist:d.twist.trim().replace(/\?$/,'')};for(const k in v){(extra[k]=extra[k]||[]).push(v[k]);pick[k]=v[k];lock[k]=true}ideaName=d.name.trim();ideaQ=v.problem;drawMap();$('warn').textContent='Ідею перенесено. Змініть, що хочете, і натисніть «Створити картку завдання».';$('map').scrollIntoView({behavior:'smooth'})};c.appendChild(b);$('ideas').appendChild(c)})}
+function parseIdeas(t){try{return JSON.parse(t.slice(t.indexOf('['),t.lastIndexOf(']')+1))}catch(e){return null}}
+$('copyIdea').onclick=()=>{const t=ideaPrompt();if(!t)return;copy(t,'aiMsg');$('pasteBox').open=true;$('aiMsg').textContent='Запит скопійовано. Вставте його у ваш ШІ, а відповідь поверніть у поле нижче.'};
+$('parse').onclick=()=>showIdeas(parseIdeas($('paste').value));
+(async()=>{const sample=await window.claude?.use?.('sample');if(!sample)return;const b=$('askAI');b.hidden=false;
+ b.onclick=async()=>{const t=ideaPrompt();if(!t)return;const ctl=aiCtl=new AbortController();b.disabled=true;$('ideas').innerHTML='';$('aiMsg').textContent='ШІ думає… це може тривати до хвилини.';
+  try{const r=await sample.json(t,{signal:ctl.signal,cache:false});if(!ctl.signal.aborted)showIdeas(r)}
+  catch(e){if(e.code!=='cancelled'){const gone=['not_granted','sampling_disabled','not_declared','capability_disabled','capability_removed'].includes(e.code);if(gone)b.hidden=true;$('aiMsg').textContent=(e.code==='rate_limited'?'Ліміт ШІ тимчасово вичерпано.':'Не вдалося отримати ідеї тут.')+' Скористайтеся кнопкою копіювання запиту.'}}
+  finally{b.disabled=false}}})();
+const TABS=[['make','Створити'],['eval','Оцінити'],['mine','Мої проєкти'],['help','Як користуватися']];
+function tab(t){document.querySelectorAll('[data-tab]').forEach(s=>s.hidden=s.dataset.tab!==t);[...$('nav').children].forEach(b=>b.classList.toggle('on',b.dataset.t===t))}
+TABS.forEach(([k,n])=>{const b=document.createElement('button');b.dataset.t=k;b.textContent=n;b.onclick=()=>tab(k);$('nav').appendChild(b)});
+tab('make');drawMap();drawProjects();
+</script><script>(()=>{const i=document.getElementById('need'),s=v=>{try{localStorage.setItem('project-map-need',v)}catch(e){}};try{i.value=localStorage.getItem('project-map-need')||''}catch(e){}i.oninput=()=>s(i.value);document.querySelectorAll('.needb').forEach(b=>b.onclick=()=>{i.value=b.textContent;s(i.value)})})()</script>
+<script>document.getElementById('pdfSelf').onclick=()=>{document.getElementById('pv')?.remove();const p=document.createElement('div');p.id='pv';const t=document.createElement('h2');t.textContent='Моя самооцінка';const c=document.getElementById('self').cloneNode(true);c.removeAttribute('id');p.append(t,c);document.body.append(p);document.body.classList.add('onlyself');window.print()};
+addEventListener('afterprint',()=>{document.body.classList.remove('onlyself');document.getElementById('pv')?.remove()})</script>
+</body></html>
