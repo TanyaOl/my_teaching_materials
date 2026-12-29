@@ -1,0 +1,124 @@
+<!doctype html><html lang="uk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>SCIO Březen 2025: математика</title>
+<meta name="claude:search" content="Інтерактивний тренажер SCIO з математики чеською мовою: 35 завдань із перекладом українською, перевіркою відповідей, поясненнями та дошкою для розв’язання. Режими навчання та іспиту.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=STIX+Two+Text&display=swap">
+<style>
+:root{--bg:#edf1f6;--grid:#13203a0f;--paper:#fafbfd;--ink:#13203a;--mut:#526078;--line:#c7d1df;--acc:#2150c8;--on:#fff;--soft:#dde6fa;--ok:#14724a;--okb:#dbf2e6;--bad:#a82d27;--badb:#f8e0de;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0e1524;--grid:#bed2ff0f;--paper:#151e32;--ink:#e4eaf6;--mut:#9aa6be;--line:#2b3750;--acc:#7fa6ff;--on:#0b1226;--soft:#1e2c52;--ok:#5cd6a0;--okb:#12382a;--bad:#ff9690;--badb:#3b1d1d;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#0e1524;--grid:#bed2ff0f;--paper:#151e32;--ink:#e4eaf6;--mut:#9aa6be;--line:#2b3750;--acc:#7fa6ff;--on:#0b1226;--soft:#1e2c52;--ok:#5cd6a0;--okb:#12382a;--bad:#ff9690;--badb:#3b1d1d;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}*{box-sizing:border-box}
+body{margin:0;padding:16px 14px 40px;background:var(--bg) linear-gradient(var(--grid) 1px,transparent 1px);background-size:24px 24px;color:var(--ink);font:16px/1.5 "IBM Plex Sans",system-ui,sans-serif}
+main{max-width:760px;margin:auto}h1{font-size:28px;line-height:1.15;margin:0 0 8px}
+button{font:inherit;color:inherit;cursor:pointer;background:var(--paper);border:1.5px solid var(--line);border-radius:6px;padding:8px 14px;min-height:42px}
+button:focus-visible,summary:focus-visible{outline:3px solid var(--acc)}button[aria-pressed=true]{border-color:var(--acc);background:var(--soft)}
+.pri{background:var(--acc);border-color:var(--acc);color:var(--on)}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0;align-items:center}
+.card{background:var(--paper);border:1.5px solid var(--line);border-radius:8px;padding:16px;margin:12px 0}
+.q{font:19px/1.55 "STIX Two Text",serif;overflow-x:auto}
+.opt{display:block;width:100%;text-align:left;margin:8px 0;font-family:"STIX Two Text",serif;font-size:18px}
+.opt.ok{border-color:var(--ok);background:var(--okb)}.opt.bad{border-color:var(--bad);background:var(--badb)}
+.f{display:inline-block;vertical-align:middle;text-align:center;margin:0 3px;font-size:.9em;line-height:1.25}.f>span{display:block;padding:0 4px}.f>span+span{border-top:1.5px solid}
+summary{cursor:pointer;color:var(--acc);font-weight:500;padding:8px 0}
+.map button{min-width:42px;padding:6px}.map .ok{background:var(--okb)}.map .bad{background:var(--badb)}.map .done{background:var(--soft)}.map .cur{border:3px solid var(--acc)}
+canvas{width:100%;height:380px;display:block;touch-action:none;border:1.5px dashed var(--line);border-radius:6px;background:var(--paper) linear-gradient(90deg,var(--grid) 1px,transparent 1px),linear-gradient(var(--grid) 1px,transparent 1px);background-size:20px 20px;cursor:crosshair}
+table{border-collapse:collapse;margin:8px 0}td,th{border:1px solid var(--line);padding:3px 12px;text-align:center}
+.rt{border-top:1.5px solid;padding:0 2px;display:inline-block}.bn{font-size:2.2em;font-weight:300;vertical-align:middle}.nb>span+span{border:0}.fm{font-size:17px}.fm h3{font:600 15px "IBM Plex Sans",sans-serif;color:var(--acc);margin:18px 0 4px}.fm p{margin:8px 0}.fm table{font-size:15px}sup,sub{line-height:0}
+</style></head><body><main id="app"></main>
+<script>
+const SUP='⁰¹²³⁴⁵⁶⁷⁸⁹⁻⁺ⁿᵐ',NOR='0123456789−+nm';
+function fr(s){s=s.replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹⁻⁺ⁿᵐ]+/g,m=>'<sup>'+[...m].map(c=>NOR[SUP.indexOf(c)]).join('')+'</sup>').replace(/aᵇ/g,'a<sup>b</sup>').replace(/bᵃ/g,'b<sup>a</sup>').replace(/aₙ/g,'a<sub>n</sub>').replace(/a₁/g,'a<sub>1</sub>');
+let o;do{o=s;s=s.replace(/\{([^|{}]+)\|([^{}]+)\}/g,'<span class="f"><span>$1</span><span>$2</span></span>').replace(/√\[([^\[\]]+)\]/g,'√<span class="rt">$1</span>')}while(s!==o);return s}
+const C=(a,b)=>`<span class="bn">(</span><span class="f nb"><span>${a}</span><span>${b}</span></span><span class="bn">)</span>`;
+const F=`<h3>Rozdíl množin · різниця множин</h3><p>A \\ B або A − B</p>
+<h3>Kvadratická rovnice · квадратне рівняння</h3><p>ax² + bx + c = 0, a ≠ 0</p><p>x<sub>1,2</sub> = {−b ± √[b² − 4ac]|2a}</p><p>x<sub>1</sub> + x<sub>2</sub> = −{b|a} ; x<sub>1</sub>·x<sub>2</sub> = {c|a}</p>
+<h3>Goniometrické funkce · тригонометричні функції</h3><p>sin²x + cos²x = 1</p><p>tg x · cotg x = 1, x ≠ k·{π|2}</p><p>sin 2x = 2 sin x · cos x</p><p>cos 2x = cos²x − sin²x</p><p>sin({π|2} − x) = cos x ; cos({π|2} − x) = sin x</p><p>tg({π|2} − x) = cotg x = {cos x|sin x}, x ≠ kπ</p><p>cotg({π|2} − x) = tg x = {sin x|cos x}, x ≠ (2k + 1){π|2}</p><p>sin(x ± y) = sin x · cos y ± cos x · sin y</p><p>cos(x ± y) = cos x · cos y ∓ sin x · sin y</p><p>∣sin {x|2}∣ = √[{1 − cos x|2}] ; ∣cos {x|2}∣ = √[{1 + cos x|2}]</p>
+<table><tr><th>x<td>0<td>{π|6}<td>{π|4}<td>{π|3}<td>{π|2}<tr><th>sin x<td>0<td>{1|2}<td>{√[2]|2}<td>{√[3]|2}<td>1<tr><th>cos x<td>1<td>{√[3]|2}<td>{√[2]|2}<td>{1|2}<td>0</table>
+<h3>Trigonometrie · теореми синусів і косинусів</h3><p>{a|b} = {sin α|sin β} ; {b|c} = {sin β|sin γ} ; {c|a} = {sin γ|sin α}</p><p>a² = b² + c² − 2bc · cos α</p><p>b² = a² + c² − 2ac · cos β</p><p>c² = a² + b² − 2ab · cos γ</p>
+<h3>Logaritmus · логарифми</h3><p>log<sub>z</sub>(x·y) = log<sub>z</sub>x + log<sub>z</sub>y</p><p>log<sub>z</sub>{x|y} = log<sub>z</sub>x − log<sub>z</sub>y</p><p>log<sub>z</sub>x<sup>k</sup> = k · log<sub>z</sub>x</p><p>log<sub>z</sub>x = y ⇔ x = z<sup>y</sup></p>
+<h3>Aritmetická posloupnost · арифметична прогресія</h3><p>a<sub>n</sub> = a<sub>1</sub> + (n − 1)·d ; s<sub>n</sub> = {n|2}(a<sub>1</sub> + a<sub>n</sub>)</p>
+<h3>Geometrická posloupnost a řada · геометрична прогресія та ряд</h3><p>a<sub>n</sub> = a<sub>1</sub>·q<sup>n−1</sup> ; s<sub>n</sub> = a<sub>1</sub>·{q<sup>n</sup> − 1|q − 1}, q ≠ 1</p><p>s = a<sub>1</sub>·{1|1 − q}, ∣q∣ &lt; 1</p>
+<h3>Rozklad na součin · розклад на множники</h3><p>a<sup>n</sup> − b<sup>n</sup> = (a − b)(a<sup>n−1</sup> + a<sup>n−2</sup>b + a<sup>n−3</sup>b² + … + ab<sup>n−2</sup> + b<sup>n−1</sup>)</p>
+<h3>Kombinatorika · комбінаторика</h3><p>P(n) = n! ; V(k,n) = {n!|(n − k)!}</p><p>C(k,n) = ${C('n','k')} = {n!|k!·(n − k)!}</p><p>${C('n','k')} = ${C('n','n−k')} ; ${C('n','k')} + ${C('n','k+1')} = ${C('n+1','k+1')}</p><p>P′(n<sub>1</sub>, n<sub>2</sub>, …, n<sub>k</sub>) = {(n<sub>1</sub> + n<sub>2</sub> + … + n<sub>k</sub>)!|n<sub>1</sub>!·n<sub>2</sub>!·…·n<sub>k</sub>!}</p><p>V′(k,n) = n<sup>k</sup> ; C′(k,n) = ${C('n+k−1','k')} = ${C('n+k−1','n−1')}</p>
+<h3>Binomická věta · біном Ньютона</h3><p>(a + b)<sup>n</sup> = a<sup>n</sup> + ${C('n','1')}a<sup>n−1</sup>b + ${C('n','2')}a<sup>n−2</sup>b² + … + ${C('n','n−1')}ab<sup>n−1</sup> + b<sup>n</sup></p>
+<h3>Analytická geometrie · аналітична геометрія</h3><p>Вектор u = (u<sub>1</sub>; u<sub>2</sub>): ∣u∣ = √[u<sub>1</sub>² + u<sub>2</sub>²]</p><p>Кут між прямими a<sub>1</sub>x + b<sub>1</sub>y + c<sub>1</sub> = 0 і a<sub>2</sub>x + b<sub>2</sub>y + c<sub>2</sub> = 0:<br>cos α = {∣a<sub>1</sub>a<sub>2</sub> + b<sub>1</sub>b<sub>2</sub>∣|√[a<sub>1</sub>² + b<sub>1</sub>²] · √[a<sub>2</sub>² + b<sub>2</sub>²]}</p><p>Відстань від M[m<sub>1</sub>; m<sub>2</sub>] до прямої ax + by + c = 0:<br>∣Mp∣ = {∣am<sub>1</sub> + bm<sub>2</sub> + c∣|√[a² + b²]}</p><p>Коло: (x − m)² + (y − n)² = r²</p><p>Еліпс: {(x − m)²|a²} + {(y − n)²|b²} = 1, e² = a² − b²</p><p>Гіпербола: {(x − m)²|a²} − {(y − n)²|b²} = 1<br>−{(x − m)²|a²} + {(y − n)²|b²} = 1, e² = a² + b²</p><p>Парабола: (y − n)² = ±2p(x − m), F[m ± {p|2}; n]<br>(x − m)² = ±2p(y − n), F[m; n ± {p|2}]</p>
+<h3>Objemy a povrchy těles · об’єми та площі поверхонь</h3><table><tr><th>Тіло<th>Objem (об’єм)<th>Povrch (поверхня)<tr><th>Kvádr<td>a·b·c<td>2(ab + ac + bc)<tr><th>Válec<td>πr²v<td>2πr(r + v)<tr><th>Jehlan<td>{1|3}S·v<td>S + Q<tr><th>Kužel<td>{1|3}πr²v<td>πr(r + s)<tr><th>Koule<td>{4|3}πr³<td>4πr²</table>`;
+const Q=[
+["Operace a # b je definována vztahem a # b = (2 − b − a) : (a − b + 1). Čemu je rovna hodnota výrazu 5 # 3?","Операцію a # b задано формулою. Чому дорівнює 5 # 3?",["hodnotě výrazu 7 # 1","hodnotě výrazu 3 # 5","hodnotě výrazu 8 # 4","hodnotě výrazu −(2 # 5)"],2,"5 # 3 = {−6|3} = −2; 8 # 4 = {−10|5} = −2. hodnota výrazu = значення виразу."],
+["Když libovolné číslo x vynásobím třemi a provedu tajnou operaci, dostanu stejný výsledek, jako když s x provedu tutéž operaci, přičtu osm a vynásobím třemi. Která operace to může být?","Якщо x помножити на 3 і виконати таємну операцію, вийде те саме, що виконати її з x, додати 8 і помножити на 3. Що це за операція?",["přičtení osmi","přičtení dvanácti","odečtení dvanácti","násobení třemi"],2,"Для f(x) = x − 12: f(3x) = 3x − 12 і 3(x − 12 + 8) = 3x − 12. odečtení = віднімання."],
+["Bílý blok obsahuje B listů, modrý M listů. Platí 15B = 2M + {M|2}. Které tvrzení vyplývá?","У білому блокноті B аркушів, у синьому M. Що випливає з рівності?",["Bílý blok má pětkrát více listů než modrý.","Dva bílé bloky mají stejně listů jako patnáct modrých.","Šest bílých bloků má stejně listů jako jeden modrý.","Patnáct bílých bloků má stejně listů jako dva modré."],2,"15B = {5M|2}, тому 30B = 5M і 6B = M."],
+["V rovině leží 4 různé přímky. Na kolik nejméně a nejvýše částí mohou rovinu rozdělit?","Чотири різні прямі на площині. На яку найменшу та найбільшу кількість частин вони ділять площину?",["5 a 7","6 a 9","6 a 10","5 a 11"],3,"Паралельні прямі дають 5 частин. У загальному положенні: 1 + 4 + 6 = 11."],
+["Turista ušel za tři dny 90 km. Druhý den o 25 % méně než první, třetí den o 10 km více než druhý. Kolik km ušel v jednotlivých dnech?","Турист за три дні пройшов 90 км. Другого дня на 25 % менше, ніж першого, третього на 10 км більше, ніж другого. Скільки щодня?",["40, 30, 40","35, 25, 35","36, 32, 42","32, 24, 34"],3,"x + 0,75x + 0,75x + 10 = 90, x = 32."],
+["Barbora skládá krychličky s hranou 2 cm. Půdorys útvaru (číslo udává počet krychliček na sobě):<table><tr><td>1<td>2<td><tr><td>2<td>3<td>2<tr><td><td>3<td>1</table>Jaký objem mají krychličky, které musí nejméně doplnit, aby vznikla krychle?","Вид зверху на фігуру з кубиків з ребром 2 см (число вказує висоту стовпчика). Який об’єм кубиків треба щонайменше додати, щоб вийшов куб?",["104 cm³","142 cm³","200 cm³","Žádná z ostatních odpovědí není správná."],0,"Куб 3×3×3 має 27 кубиків, є 14, бракує 13. 13·8 = 104 cm³."],
+["Milada potřebuje eura. Kartou ji každé euro stojí 24,50 Kč a za platbu platí poplatek 30 Kč. V bance stojí euro 25 Kč. Při jaké výši nákupu vyjdou obě možnosti stejně?","Карткою євро коштує 24,50 крони плюс 30 крон за платіж, у банку 25 крон. За якої суми покупки витрати однакові?",["120 eur","60 eur","6 eur","Žádná z ostatních odpovědí není správná."],1,"24,5x + 30 = 25x, x = 60."],
+["Jakub dostává za jedničku 300 Kč, za dvojku 100 Kč, za trojku nic, za čtyřku nebo pětku platí 200 Kč. Má 10 předmětů. V pololetí samé dvojky, na konci roku 2 jedničky, 3 trojky, 1 čtyřku, zbytek dvojky. O kolik se liší výdělek?","За 1 Якуб отримує 300 крон, за 2 — 100, за 3 — нічого, за 4 чи 5 платить 200 (у Чехії 1 — найкраща оцінка). Як змінився заробіток за рік порівняно з півріччям?",["o 400 Kč více","vydělá stejně","o 200 Kč méně","o 400 Kč méně"],2,"Півріччя: 1000. Рік: 2·300 + 4·100 − 200 = 800."],
+["Alex cvičí dřepy. V pondělí 10, každý další den dvakrát více. Sázka skončila v den, kdy udělal celkem dvoustý dřep. Který den?","У понеділок 10 присідань, щодня вдвічі більше. Якого дня було зроблено двохсоте присідання (рахуючи від початку)?",["ve čtvrtek","v pátek","v sobotu","v neděli"],1,"Суми наростаючим підсумком: 10, 30, 70, 150, 310. П’ятий день — п’ятниця."],
+["Hrají se 2 kostkami. Filip si vybral součet 11, Tomáš 7, Hanka 9. Kdo má největší šanci?","Кидають два кубики. Філіп обрав суму 11, Томаш 7, Ганка 9. У кого найбільший шанс?",["Nikdo, všichni stejnou.","Filip","Tomáš","Hanka"],2,"Сприятливих пар: для 11 — 2, для 7 — 6, для 9 — 4."],
+["Pro všechna x &gt; 0 platí: {x⁸|<sup>9</sup>√[x⁶]} · {x<sup>−{1|2}</sup>|(x³)³} · √[x<sup>{1|3}</sup>] = x<sup>t</sup>. Které tvrzení o t platí?","Яке твердження про число t правильне?",["t je kladné celé číslo","t je záporné celé číslo","t je kladné racionální, ne celé","t je záporné racionální, ne celé"],1,"t = 8 − {2|3} − {1|2} − 9 + {1|6} = −2. celé číslo = ціле число."],
+["Součet přirozených čísel x a y je z, kladný rozdíl jejich druhých mocnin je 4z, x &gt; y. Jaký je aritmetický průměr x a y?","Сума натуральних чисел x і y дорівнює z, різниця їх квадратів 4z, x &gt; y. Знайдіть середнє арифметичне.",["x − 2","x − 1","x + 1","x + 2"],0,"(x − y)·z = 4z, тому y = x − 4. {x + y|2} = x − 2."],
+["Hynek první rok opravil 11 aut, každý další rok třikrát více. O kolik více by musel pátý rok opravit, aby jich bylo 900?","Першого року 11 авто, щороку втричі більше. Скільки бракує п’ятого року до 900?",["3","6","9","12"],2,"a₅ = 11·3⁴ = 891; 900 − 891 = 9."],
+["Kterému výrazu se pro všechna x &gt; 0 rovná log<sub>2</sub>x − log<sub>4</sub>x?","Якому виразу дорівнює різниця логарифмів?",["2 log<sub>2</sub>x","log<sub>2</sub>(x² + x)","log<sub>4</sub>x","log<sub>4</sub>(x² − x)"],2,"log<sub>2</sub>x = 2 log<sub>4</sub>x, тому різниця дорівнює log<sub>4</sub>x."],
+["f(x) = ∣2x − 1∣ − 2x, g(x) = x² + 4x + 3. Pro kterou funkci platí, že je na celém intervalu (−1; 1) rostoucí, nebo klesající?","Яка з функцій на всьому проміжку (−1; 1) зростає або спадає?",["jen pro f","jen pro g","pro obě f a g","ani pro f, ani pro g"],1,"g зростає, бо вершина x = −2. f спадає лише до x = {1|2}, далі стала. Комісія Scio зарахувала два варіанти: B і C.",2],
+["Pětimístné číslo bez nuly s různými číslicemi začíná lichou. Sudé nesousedí se sudými ani liché s lichými. Kolik jich je?","П’ятицифрове число без нуля з різними цифрами починається непарною. Парні й непарні чергуються. Скільки таких чисел?",["360","600","720","1200"],2,"5·4·4·3·3 = 720. lichá = непарна, sudá = парна."],
+[`Součin čísel A = ${C('15','14')} a B = {14·14!|15!} je roven:`,"Чому дорівнює добуток A·B?",[C('15','13'),"14","2","0,5"],1,"A = 15, B = {14|15}, A·B = 14."],
+["Body A[6; 4], B[0; 2,5], C[3; 7] tvoří trojúhelník. Přímka, na které leží výška na nejdelší stranu, má rovnici:","Знайдіть рівняння прямої, що містить висоту до найдовшої сторони.",["4x + y − 28 = 0","y = {1|4}x + {5|2}","x = 6, y = 4 − 2t","x = 3 − t, y = 7 + 4t"],3,"Найдовша AB, напрям (4; 1). Висота йде з C у напрямі (−1; 4). výška = висота."],
+["Pro reálné číslo a platí ∣a∣ = −a. Číslem a může být:","Яким може бути a?",["jakékoliv reálné číslo","jakékoliv kladné číslo","jakékoliv nekladné číslo","žádné reálné číslo"],2,"Модуль дорівнює −a, коли a ≤ 0. nekladné = недодатне."],
+["Kladné celé číslo k je dělitelné třemi a k + 1 je dělitelem 96. Pak číslo {k|6} je:","k ділиться на 3, а k + 1 є дільником 96. Яким є число k/6?",["celé číslo","racionální číslo, které není celé","nelze určit","takové k neexistuje"],1,"k = 3 або 15, тоді {k|6} = 0,5 або 2,5."],
+["Zjednodušte pro a ≠ ±b: {2a³ − 2b³|(a − b)·(b + a)²} − 2","Спростіть вираз.",["{a + b|a − b}","a − b − 2","2a² − 2","−{2ab|(b + a)²}"],3,"Після скорочення: {2(a² + ab + b²) − 2(a + b)²|(a + b)²} = −{2ab|(a + b)²}."],
+["V sadu je 26 stromů, každý urodí 10 kg jablek. {2|5} se prodají, 30 % se zakompotuje, ze zbytku je mošt. Vyrobí 20 lahví. Kolik kg jablek je na jednu lahev?","26 дерев по 10 кг. 2/5 продають, 30 % консервують, з решти роблять 20 пляшок соку. Скільки кг на пляшку?",["3,5 kg","3,9 kg","4,2 kg","6,3 kg"],1,"Лишається 260 − 104 − 78 = 78 кг; 78 : 20 = 3,9."],
+["Nerovnici {2x + 3|x − 2} ≤ 1 vyhovují všechna x z intervalu:","Нерівність виконується для всіх x з проміжку:",["(2; ∞)","⟨−5; 2)","(−∞; −5⟩","(−∞; 5)"],1,"{x + 5|x − 2} ≤ 0, тому x ∈ ⟨−5; 2)."],
+["V aritmetické posloupnosti je součet 4. a 6. členu 18, diference −2. Desátý člen je:","a₄ + a₆ = 18, різниця −2. Знайдіть десятий член.",["−7","−1","1","7"],1,"a₅ = 9, a₁₀ = 9 + 5·(−2) = −1."],
+["První člen geometrické posloupnosti je −9, kvocient 8. Kolik členů je třeba sečíst, aby součet byl −5265?","Перший член −9, знаменник 8. Скільки членів дають суму −5265?",["3","4","5","7"],1,"−9·{8ⁿ − 1|7} = −5265, 8ⁿ = 4096, n = 4."],
+["Soustava: 2y − 5z = 8, 9y − 19z = 29, x + 3y − 6z = 10. Jeden z kořenů má hodnotu:","Один із коренів системи дорівнює:",["1","2","3","4"],0,"y = −1, z = −2, x = 1."],
+["Interval ⟨−3; 1⟩ je množinou všech řešení nerovnice x² + 2x + c ≤ 0, jestliže c je:","За якого c розв’язком є проміжок ⟨−3; 1⟩?",["1","0","−1","−3"],3,"Корені −3 і 1, їх добуток c = −3."],
+["O funkci y = ∣x² − 1∣ + 1 platí:","Яке твердження про функцію правильне?",["nejnižší hodnoty nabývá ve dvou bodech","je lichá","je prostá","její obor hodnot je ℝ"],0,"Мінімум 1 досягається при x = ±1. prostá = взаємно однозначна, lichá = непарна."],
+["Kvadratická funkce je pěkná, má-li jeden kladný a jeden záporný kořen a f(0) &gt; 0. Příkladem je:","«Гарна» квадратична функція має додатний і від’ємний корені та f(0) &gt; 0. Яка з них гарна?",["2x² + 5x + 3","−2x² − 5x + 3","−2x² + 5x − 3","2x² + 5x − 3"],1,"Потрібно a &lt; 0 і c &gt; 0."],
+["Pro x ∈ (0; {π|2}) platí {4 sin x|5 − 4 cos²x} = 1. Pak x je:","Знайдіть x.",["{π|8}","{π|6}","{π|4}","{π|3}"],1,"4 sin x = 1 + 4 sin²x, (2 sin x − 1)² = 0, sin x = {1|2}."],
+["Které nejmenší přirozené číslo je větší než log<sub>3</sub>27 − {log<sub>3</sub>1|3}?","Яке найменше натуральне число більше за значення виразу?",["3","4","5","9"],1,"log<sub>3</sub>27 = 3, log<sub>3</sub>1 = 0. Більше за 3 — це 4."],
+["Kuba a Petr hodili kostkou. Jaká je pravděpodobnost, že Kubovi padlo větší číslo?","Яка ймовірність, що в Куби випало більше, ніж у Петра?",["{1|3}","{3|12}","{5|12}","{4|9}"],2,"{15|36} = {5|12}."],
+["Jehlan, kvádr a válec mají obsahy podstav v poměru 2 : 3 : 1. Výšky jehlanu a válce jsou stejné, výška kvádru je o {1|3} větší. Poměr objemů je:","Площі основ піраміди, паралелепіпеда й циліндра 2 : 3 : 1. Висота паралелепіпеда на третину більша. Відношення об’ємів?",["2 : 4 : 1","2 : 12 : 3","4 : 5 : 6","10 : 9 : 3"],1,"{2|3}h : 4h : h = 2 : 12 : 3."],
+["Dvě zatáčky jsou omezeny polokružnicemi se společným středem: první má poloměry 30 m a 40 m, druhá 40 m a 50 m. Poměr jejich povrchů je:","Два повороти — півкільця з радіусами 30 і 40 м та 40 і 50 м. Відношення площ?",["4 : 5","7 : 9","9 : 16","16 : 25"],1,"(1600 − 900) : (2500 − 1600) = 7 : 9."],
+["Přímka procházející bodem M[−4; 3], jejíž vzdálenost od počátku je 5, má rovnici:","Пряма через M(−4; 3) на відстані 5 від початку координат:",["x − 2y + 10 = 0","3x + 2y + 6 = 0","3x − 4y + 24 = 0","4x − 3y + 25 = 0"],3,"Точка M лежить на відстані 5, тож пряма перпендикулярна до OM."]
+];
+const N=Q.length,MIN=90,K='scio-math-brezen',$=id=>document.getElementById(id);
+let S=null,timer,tool='pen',draw={},open=false;
+try{S=JSON.parse(localStorage.getItem(K))}catch(e){}
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}};
+function start(exam){S={exam,i:0,a:{},end:exam?Date.now()+MIN*6e4:0,done:false};draw={};save();render()}
+const ok=(j,k)=>k===Q[j][3]||k===Q[j][5];
+const shown=i=>S.done||(!S.exam&&S.a[i]!=null);
+function home(){clearInterval(timer);$('app').innerHTML=`<h1>SCIO Březen 2025: математика</h1><p>${N} завдань із тесту NSZ (Březen I 2025). Кожне можна перекласти, розв’язати на дошці й перевірити.</p>
+<div class="card"><b>Як на справжньому іспиті</b><p>Одна правильна відповідь. За правильну +1 бал, за неправильну −⅓, без відповіді 0. На 35 завдань дається 90 хвилин.</p></div>
+<div class="row"><button class="pri" id="l">Навчання: відповідь одразу</button><button id="e">Іспит: ${MIN} хвилин</button>${S?'<button id="r">Продовжити</button>':''}</div><details class="card"><summary>Формули зі збірника (Přehled vzorců)</summary><div class="q fm">${fr(F)}</div></details>`;
+$('l').onclick=()=>start(false);$('e').onclick=()=>start(true);if(S)$('r').onclick=render}
+function render(){clearInterval(timer);const i=S.i,q=Q[i],a=S.a[i],v=shown(i);
+let res='';if(S.done){let r=0,w=0;Q.forEach((x,j)=>{if(S.a[j]!=null)ok(j,S.a[j])?r++:w++});const p=r-w/3;res=`<div class="card"><h1>${p.toFixed(2)} з ${N} балів</h1><p>Правильно ${r}, неправильно ${w}, без відповіді ${N-r-w}. Перегляньте завдання за номерами.</p></div>`}
+$('app').innerHTML=`<div class="row"><button id="h">На початок</button><b id="t"></b></div>${res}
+<div class="row map">${Q.map((x,j)=>`<button data-j="${j}" class="${j===i?'cur ':''}${shown(j)?(ok(j,S.a[j])?'ok':S.a[j]!=null?'bad':''):S.a[j]!=null?'done':''}">${j+1}</button>`).join('')}</div>
+<div class="card"><b>Úloha ${i+1}</b><div class="q" lang="cs">${fr(q[0])}</div>
+<details ${open?'open':''} id="tr"><summary>Переклад українською</summary><p class="q">${fr(q[1])}</p></details>
+${q[2].map((o,k)=>`<button class="opt ${v&&ok(i,k)?'ok':v&&k===a?'bad':''}" data-k="${k}" aria-pressed="${a===k}">(${'ABCD'[k]}) ${fr(o)}${v&&ok(i,k)?' ✓':v&&k===a?' ✗':''}</button>`).join('')}
+${v?`<p><b>Правильна відповідь: ${'ABCD'[q[3]]}.</b> ${fr(q[4])}</p>`:''}</div>
+<div class="card"><b>Дошка для розв’язання</b><div class="row"><button data-t="pen">Олівець</button><button data-t="er">Гумка</button><button id="u">Крок назад</button><button id="c">Очистити</button></div><canvas id="cv" aria-label="Дошка для письма"></canvas></div>
+<div class="row"><button id="p" ${i?'':'disabled'}>Назад</button><button id="n" class="pri" ${i<N-1?'':'disabled'}>Далі</button>${S.done?'':'<button id="end">Завершити тест</button>'}</div>
+<details class="card"><summary>Словничок</summary><p>úloha – завдання, vztah – співвідношення, obsah – площа, obvod – периметр, součet – сума, součin – добуток, podíl – частка, rozdíl – різниця, nerovnice – нерівність, řešení – розв’язок, právě jeden – рівно один, aspoň – принаймні.</p></details><details class="card"><summary>Формули зі збірника (Přehled vzorců)</summary><div class="q fm">${fr(F)}</div></details>`;
+const all=s=>document.querySelectorAll(s);
+$('h').onclick=home;$('tr').ontoggle=e=>open=e.target.open;
+all('[data-j]').forEach(b=>b.onclick=()=>go(+b.dataset.j));
+all('[data-k]').forEach(b=>b.onclick=()=>{if(v)return;S.a[i]=+b.dataset.k;save();render()});
+$('p').onclick=()=>go(i-1);$('n').onclick=()=>go(i+1);
+if($('end'))$('end').onclick=e=>{if(e.target.dataset.sure){finish()}else{e.target.dataset.sure=1;e.target.textContent='Точно завершити?'}};
+board(i);
+if(S.exam&&!S.done){const tick=()=>{const s=Math.round((S.end-Date.now())/1000);if(s<=0)return finish();$('t').textContent=`Залишилось ${s/60|0}:${String(s%60).padStart(2,'0')}`};timer=setInterval(tick,1000);tick()}}
+function go(j){S.i=j;open=false;save();render()}
+function finish(){S.done=true;save();render()}
+function board(i){const c=$('cv'),x=c.getContext('2d'),d=devicePixelRatio||1,L=draw[i]=draw[i]||[];
+c.width=c.clientWidth*d;c.height=c.clientHeight*d;x.scale(d,d);x.lineCap=x.lineJoin='round';
+const paint=()=>{x.clearRect(0,0,c.width,c.height);for(const s of L){x.globalCompositeOperation=s.er?'destination-out':'source-over';x.lineWidth=s.er?24:2.2;x.strokeStyle=getComputedStyle(document.body).color;x.beginPath();s.p.forEach((p,k)=>k?x.lineTo(...p):x.moveTo(...p));x.lineTo(s.p.at(-1)[0]+.1,s.p.at(-1)[1]);x.stroke()}};
+let cur=null;const pt=e=>{const r=c.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]};
+c.onpointerdown=e=>{c.setPointerCapture(e.pointerId);cur={er:tool==='er',p:[pt(e)]};L.push(cur);paint()};
+c.onpointermove=e=>{if(cur){cur.p.push(pt(e));paint()}};c.onpointerup=c.onpointercancel=()=>cur=null;
+const mark=()=>document.querySelectorAll('[data-t]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===tool));
+document.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{tool=b.dataset.t;mark()});mark();
+$('u').onclick=()=>{L.pop();paint()};$('c').onclick=()=>{L.length=0;paint()};paint()}
+home();
+</script></body></html>
