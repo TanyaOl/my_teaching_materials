@@ -1,0 +1,848 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Тригонометричні вирази</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&family=IBM+Plex+Sans:wght@400;500;600&family=STIX+Two+Text:ital,wght@0,400;0,600;1,400&display=swap">
+<style>
+/* Layout: одна колонка зі шкалою-колом прогресу вгорі; на широкому екрані картка завдання зліва, карта завдань справа.
+   Папір у клітинку, кобальтові лінії, математика набрана шрифтом STIX. */
+:root {
+  --bg: #EDF1F6;
+  --grid: rgba(19, 32, 58, 0.06);
+  --paper: #FAFBFD;
+  --ink: #13203A;
+  --muted: #526078;
+  --line: #C7D1DF;
+  --accent: #2150C8;
+  --on-accent: #FFFFFF;
+  --accent-soft: #DDE6FA;
+  --ok: #14724A;
+  --ok-bg: #DBF2E6;
+  --bad: #A82D27;
+  --bad-bg: #F8E0DE;
+  --font-body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-math: "STIX Two Text", "Cambria Math", "Times New Roman", serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0E1524; --grid: rgba(190, 210, 255, 0.06); --paper: #151E32; --ink: #E4EAF6; --muted: #9AA6BE;
+    --line: #2B3750; --accent: #7FA6FF; --on-accent: #0B1226; --accent-soft: #1E2C52;
+    --ok: #5CD6A0; --ok-bg: #12382A; --bad: #FF9690; --bad-bg: #3B1D1D; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0E1524; --grid: rgba(190, 210, 255, 0.06); --paper: #151E32; --ink: #E4EAF6; --muted: #9AA6BE;
+  --line: #2B3750; --accent: #7FA6FF; --on-accent: #0B1226; --accent-soft: #1E2C52;
+  --ok: #5CD6A0; --ok-bg: #12382A; --bad: #FF9690; --bad-bg: #3B1D1D; color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+body {
+  background-color: var(--bg);
+  background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 24px 24px;
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.5;
+  padding-block: 20px 48px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.wrap { max-width: 940px; margin: 0 auto; }
+h1, h2, h3, p { margin: 0; }
+h1, h2 { text-wrap: balance; }
+button { font: inherit; color: inherit; cursor: pointer; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.mono { font-family: var(--font-mono); }
+.eyebrow { font-family: var(--font-mono); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.math { font-family: var(--font-math); }
+
+/* дроби */
+.fr { display: inline-flex; flex-direction: column; vertical-align: middle; text-align: center; margin: 0 .18em; line-height: 1.2; font-size: .92em; }
+.fr .n { border-bottom: 1.5px solid currentColor; padding: 0 .28em .06em; }
+.fr .d { padding: .06em .28em 0; }
+
+.btn { border: 1.5px solid var(--ink); background: transparent; border-radius: 6px; padding: 10px 18px; font-weight: 500; min-height: 44px; }
+.btn:hover { background: var(--accent-soft); }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.btn.primary:hover { filter: brightness(1.08); background: var(--accent); }
+.btn[disabled] { opacity: .45; cursor: not-allowed; }
+.btn.quiet { border-color: var(--line); color: var(--muted); }
+
+.panel { background: var(--paper); border: 1.5px solid var(--line); border-radius: 8px; padding: 20px; min-width: 0; }
+
+/* ---------- старт ---------- */
+.hero { display: flex; flex-direction: column; gap: 14px; padding-block: 12px 24px; }
+.hero h1 { font-size: clamp(32px, 6vw, 52px); line-height: 1.05; font-weight: 600; letter-spacing: -.01em; }
+.hero p.lead { max-width: 58ch; color: var(--muted); font-size: 17px; }
+.start-grid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 20px; align-items: start; }
+.modes { display: grid; gap: 10px; margin: 14px 0 18px; }
+.mode { display: grid; grid-template-columns: auto 1fr; gap: 4px 12px; text-align: left; padding: 14px 16px; border: 1.5px solid var(--line); border-radius: 8px; background: var(--paper); width: 100%; }
+.mode .dot { grid-row: span 2; width: 18px; height: 18px; border-radius: 50%; border: 2px solid var(--muted); margin-top: 3px; }
+.mode b { font-weight: 600; }
+.mode span.t { color: var(--muted); font-size: 14px; }
+.mode[aria-checked="true"] { border-color: var(--accent); background: var(--accent-soft); }
+.mode[aria-checked="true"] .dot { border-color: var(--accent); background: radial-gradient(var(--accent) 0 45%, transparent 50%); }
+.secs { list-style: none; margin: 14px 0 0; padding: 0; display: grid; gap: 0; }
+.secs li { display: flex; justify-content: space-between; gap: 12px; padding: 9px 0; border-top: 1px dashed var(--line); font-size: 15px; }
+.secs li:first-child { border-top: 0; }
+.secs .cnt { font-family: var(--font-mono); color: var(--muted); }
+details.ref { margin-top: 18px; border-top: 1px solid var(--line); padding-top: 12px; }
+details.ref summary { cursor: pointer; font-weight: 500; }
+.ref ul { list-style: none; padding: 0; margin: 10px 0 0; display: grid; gap: 6px; font-family: var(--font-math); font-size: 17px; }
+.resume { margin-top: 12px; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+
+/* ---------- тест ---------- */
+.topbar { display: flex; align-items: center; gap: 16px; padding-block: 4px 16px; }
+.ring { flex: none; width: 72px; height: 72px; }
+.ring .axis { stroke: var(--line); stroke-width: 1; fill: none; }
+.ring .track { stroke: var(--line); stroke-width: 1.5; fill: none; }
+.ring .arc { stroke: var(--accent); stroke-width: 3; fill: none; stroke-linecap: round; }
+.ring .rad { stroke: var(--ink); stroke-width: 1.5; fill: none; }
+.ring .sinl { stroke: var(--accent); stroke-width: 1.5; stroke-dasharray: 3 3; fill: none; }
+.ring .pt { fill: var(--accent); stroke: var(--paper); stroke-width: 2; }
+.topbar .t1 { font-weight: 600; font-size: 20px; line-height: 1.2; }
+.topbar .t2 { color: var(--muted); font-size: 14px; }
+.topbar .spacer { flex: 1; }
+.layout { display: grid; grid-template-columns: minmax(0, 1fr) 272px; gap: 20px; align-items: start; }
+.qhead { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 16px; margin-bottom: 18px; }
+.stem { font-family: var(--font-math); font-size: clamp(22px, 3.6vw, 28px); line-height: 1.5; margin-bottom: 22px; overflow-wrap: anywhere; }
+.opts { display: grid; gap: 10px; }
+.opt { display: grid; grid-template-columns: 36px 1fr auto; align-items: center; gap: 12px; text-align: left; width: 100%; min-height: 54px; padding: 8px 14px 8px 8px; border: 1.5px solid var(--line); background: var(--paper); border-radius: 8px; }
+.opt:hover:not([disabled]) { border-color: var(--accent); }
+.opt .lt { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 6px; background: var(--accent-soft); font-family: var(--font-mono); font-size: 15px; }
+.opt .tx { font-family: var(--font-math); font-size: 21px; min-width: 0; overflow-wrap: anywhere; }
+.opt .mk { font-family: var(--font-mono); font-size: 13px; }
+.opt.sel { border-color: var(--accent); background: var(--accent-soft); }
+.opt.ok { border-color: var(--ok); background: var(--ok-bg); }
+.opt.ok .mk { color: var(--ok); }
+.opt.bad { border-color: var(--bad); background: var(--bad-bg); }
+.opt.bad .mk { color: var(--bad); }
+.opt[disabled] { cursor: default; }
+.fb { margin-top: 18px; padding: 14px 16px; border-radius: 8px; border: 1.5px solid var(--line); background: var(--bg); }
+.fb.ok { border-color: var(--ok); }
+.fb.bad { border-color: var(--bad); }
+.fb .verdict { font-weight: 600; margin-bottom: 4px; }
+.fb.ok .verdict { color: var(--ok); }
+.fb.bad .verdict { color: var(--bad); }
+.fb .why { font-family: var(--font-math); font-size: 19px; line-height: 1.6; }
+.nav { display: flex; justify-content: space-between; gap: 10px; margin-top: 22px; flex-wrap: wrap; }
+.hint { margin-top: 14px; font-size: 13px; color: var(--muted); }
+
+.map { position: sticky; top: 12px; }
+.map h2 { font-size: 15px; font-weight: 600; margin-bottom: 12px; }
+.map .grp { margin-bottom: 12px; }
+.map .gl { font-size: 12px; color: var(--muted); margin-bottom: 6px; }
+.chips { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; }
+.chip { height: 36px; border: 1.5px solid var(--line); background: transparent; border-radius: 6px; font-family: var(--font-mono); font-size: 13px; padding: 0; }
+.chip.done { background: var(--accent-soft); border-color: var(--accent); }
+.chip.ok { background: var(--ok-bg); border-color: var(--ok); color: var(--ok); }
+.chip.bad { background: var(--bad-bg); border-color: var(--bad); color: var(--bad); }
+.chip.cur { outline: 2px solid var(--ink); outline-offset: 1px; }
+.confirm { margin-top: 12px; padding: 12px; border: 1.5px solid var(--accent); border-radius: 8px; background: var(--accent-soft); font-size: 14px; }
+.confirm .row { display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
+.confirm .btn { padding: 8px 12px; min-height: 40px; }
+.map .finish { width: 100%; margin-top: 4px; }
+
+/* ---------- результат ---------- */
+.score { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 20px; margin: 10px 0 6px; }
+.score .big { font-family: var(--font-math); font-size: clamp(56px, 12vw, 96px); line-height: 1; font-weight: 600; }
+.score .of { font-family: var(--font-mono); color: var(--muted); font-size: 20px; }
+.score .pc { font-size: 22px; font-weight: 600; }
+.bars { display: grid; gap: 14px; margin-top: 18px; }
+.bar .lab { display: flex; justify-content: space-between; gap: 12px; font-size: 14px; margin-bottom: 5px; }
+.bar .lab .c { font-family: var(--font-mono); color: var(--muted); }
+.bar .tr { height: 12px; background: var(--bg); border: 1.5px solid var(--line); border-radius: 6px; overflow: hidden; }
+.bar .fl { height: 100%; background: var(--accent); }
+.res-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+.review { margin-top: 20px; display: grid; gap: 10px; }
+.review details { border: 1.5px solid var(--line); border-radius: 8px; background: var(--paper); padding: 0 16px; }
+.review summary { cursor: pointer; padding: 12px 0; display: flex; gap: 12px; align-items: baseline; }
+.review summary .num { font-family: var(--font-mono); font-size: 13px; color: var(--bad); flex: none; }
+.review summary .math { font-size: 18px; min-width: 0; overflow-wrap: anywhere; }
+.review .body { padding: 2px 0 16px; display: grid; gap: 8px; font-size: 15px; }
+.review .body .math { font-size: 19px; }
+.review .body .k { color: var(--muted); font-size: 13px; }
+.empty { padding: 16px; border: 1.5px dashed var(--line); border-radius: 8px; color: var(--muted); }
+
+/* ---------- дошка ---------- */
+.main { display: grid; gap: 16px; min-width: 0; }
+.board { background: #1F4034; border: 8px solid #8A6440; border-radius: 10px; color: #F2F5F0; display: flex; flex-direction: column; min-width: 0; }
+.board.full { position: fixed; inset: 0; z-index: 20; border-radius: 0; border-width: 6px; padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); }
+.btask { display: none; padding: 12px 16px 4px; font-family: var(--font-math); }
+.board.full .btask { display: block; }
+.btask .q { font-size: clamp(22px, 3vw, 36px); line-height: 1.5; }
+.btask .opts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+.btask .opt { width: auto; display: flex; min-height: 44px; color: var(--ink); }
+.btask .nv { display: flex; align-items: center; gap: 10px; font-family: var(--font-mono); font-size: 13px; margin-bottom: 4px; }
+.tools { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding: 8px; border-bottom: 1px solid rgba(255,255,255,.18); }
+.tb { min-width: 44px; min-height: 44px; padding: 0 12px; border: 1.5px solid rgba(255,255,255,.3); border-radius: 6px; background: transparent; color: #F2F5F0; font-size: 14px; }
+.tb[aria-pressed="true"] { background: rgba(255,255,255,.22); border-color: #fff; }
+.tb[disabled] { opacity: .4; cursor: default; }
+.tb i { display: block; margin: 0 auto; border-radius: 50%; }
+.tools .gap { width: 10px; }
+.cwrap { position: relative; height: clamp(320px, 55vh, 520px); }
+.board.full .cwrap { flex: 1; height: auto; min-height: 160px; }
+.cards { position: absolute; left: 0; top: 0; transform-origin: 0 0; z-index: 0; }
+.cwrap.move .cards { z-index: 2; }
+.card { position: absolute; width: max-content; max-width: 480px; padding: 4px 10px; font-family: var(--font-math); font-size: 17px; line-height: 1.4; white-space: pre-wrap; overflow-wrap: anywhere; user-select: none; -webkit-user-select: none; }
+.card .vars { display: flex; flex-wrap: wrap; gap: 2px 14px; margin-top: 4px; font-size: 15px; }
+.card .del { display: none; position: absolute; top: -16px; right: -16px; width: 36px; height: 36px; border-radius: 50%; border: 1.5px solid #fff; background: #8E2F2A; color: #fff; font-size: 20px; line-height: 1; }
+.cwrap.move .card { border: 1.5px dashed rgba(255,255,255,.6); border-radius: 6px; cursor: move; touch-action: none; }
+.cwrap.move .del { display: block; }
+.addbox { padding: 10px; display: grid; gap: 10px; border-bottom: 1px solid rgba(255,255,255,.18); font-size: 14px; }
+.addbox .row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.addbox input[type=number], .cwrap canvas { z-index: 1;  position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; cursor: crosshair; user-select: none; -webkit-user-select: none; }
+
+details.ref.fhelp { margin-top: 0; }
+.fhelp { background: var(--paper); color: var(--ink); border: 1.5px solid var(--line); border-radius: 8px; padding: 0 16px; }
+.fhelp summary { cursor: pointer; font-weight: 500; padding: 12px 0; }
+.fhelp ul { display: block; columns: 2 260px; margin: 0 0 14px; }
+.fhelp li { break-inside: avoid; margin-bottom: 6px; }
+.btask { max-height: 55vh; overflow-y: auto; }
+.btask .fhelp { margin-top: 8px; font-family: var(--font-body); }
+
+.topbar { flex-wrap: wrap; }
+#screen { position: fixed; left: 0; top: 0; width: 100%; height: 100%; z-index: 30; touch-action: none; cursor: crosshair; }
+#screen.pass { pointer-events: none; }
+.sbar { position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(10px + env(safe-area-inset-bottom, 0px)); z-index: 31; display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; width: max-content; max-width: calc(100% - 16px); padding: 8px; background: var(--paper); border: 1.5px solid var(--ink); border-radius: 10px; }
+.sbar .btn { min-width: 44px; padding: 6px 12px; }
+.sbar .btn[aria-pressed="true"] { background: var(--accent-soft); border-color: var(--accent); border-width: 3px; }
+.sbar i { display: block; width: 20px; height: 20px; border-radius: 50%; margin: 0 auto; }
+
+@media (max-width: 820px) {
+  .start-grid, .layout { grid-template-columns: minmax(0, 1fr); }
+  .map { position: static; }
+  .chips { grid-template-columns: repeat(8, 1fr); }
+}
+@media (max-width: 460px) {
+  .panel { padding: 16px; }
+  .chips { grid-template-columns: repeat(6, 1fr); }
+  .opt { grid-template-columns: 34px 1fr; }
+  .opt .mk { grid-column: 2; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .opt, .chip, .btn, .bar .fl { transition: background-color .15s, border-color .15s, width .5s; }
+}
+</style>
+
+<div class="wrap">
+
+  <!-- старт -->
+  <section id="v-start" hidden>
+    <div class="hero">
+      <span class="eyebrow">Тест · 48 завдань · 4 розділи</span>
+      <h1>Тригонометричні вирази</h1>
+      <p class="lead">Основні тотожності, формули зведення, подвійний кут, сума й різниця тригонометричних функцій. У кожному завданні п'ять варіантів відповіді й одна правильна, як на НМТ.</p>
+    </div>
+    <div class="start-grid">
+      <div class="panel">
+        <h2 style="font-size:18px">Як проходити тест</h2>
+        <div class="modes" role="radiogroup" aria-label="Режим тесту">
+          <button class="mode" role="radio" id="mode-practice" data-mode="practice" aria-checked="true">
+            <span class="dot"></span><b>Тренування</b>
+            <span class="t">Відповідь перевіряється одразу, під нею з'являється пояснення. Змінити відповідь не можна.</span>
+          </button>
+          <button class="mode" role="radio" id="mode-exam" data-mode="exam" aria-checked="false">
+            <span class="dot"></span><b>Контрольна</b>
+            <span class="t">Результат і розбір помилок після завершення. До того відповідь можна змінювати.</span>
+          </button>
+        </div>
+        <div class="resume" id="start-actions">
+          <button class="btn primary" id="btn-begin">Почати тест</button>
+        </div>
+      </div>
+      <div class="panel">
+        <h2 style="font-size:18px">Розділи</h2>
+        <ul class="secs" id="sec-list"></ul>
+        <details class="ref">
+          <summary>Формули для повторення</summary>
+          <ul>
+            <li>sin²α + cos²α = 1</li>
+            <li>tg α · ctg α = 1; 1 + tg²α = {1|cos²α}</li>
+            <li>sin 2α = 2 sin α cos α</li>
+            <li>cos 2α = cos²α − sin²α = 1 − 2 sin²α</li>
+            <li>sin(α ± β) = sin α cos β ± cos α sin β</li>
+            <li>cos(α ± β) = cos α cos β ∓ sin α sin β</li>
+            <li>sin α + sin β = 2 sin{α + β|2} cos{α − β|2}</li>
+            <li>cos α − cos β = −2 sin{α + β|2} sin{α − β|2}</li>
+          </ul>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- тест -->
+  <section id="v-quiz" hidden>
+    <div class="topbar">
+      <svg class="ring" id="ring" viewBox="0 0 72 72" role="img" aria-label="Прогрес"></svg>
+      <div>
+        <div class="t1" id="tb-main"></div>
+        <div class="t2" id="tb-sub"></div>
+      </div>
+      <span class="spacer"></span>
+      <button class="btn" id="btn-screen" aria-pressed="false">Писати на екрані</button>
+      <button class="btn" id="btn-board" aria-expanded="false">Дошка</button>
+    </div>
+    <div class="layout">
+      <div class="main">
+        <details class="ref fhelp" id="fhelp" hidden><summary>Формули для повторення</summary><ul></ul></details>
+        <div class="panel" id="qcard"></div>
+        <div class="board" id="board" hidden>
+          <div class="btask" id="btask"></div>
+          <div class="tools" id="tools" role="toolbar" aria-label="Інструменти дошки"></div>
+          <div class="addbox" id="addbox" hidden>
+            <div class="row">
+              <label for="add-n">Завдання з тесту, №</label><input type="number" id="add-n" min="1">
+              <label><input type="checkbox" id="add-vars" checked> з варіантами</label>
+              <button class="tb" data-act="add-test">Додати</button>
+            </div>
+          </div>
+          <div class="cwrap" id="cwrap"><div class="cards" id="cards"></div><canvas id="cv" aria-label="Дошка для розв'язання"></canvas></div>
+        </div>
+      </div>
+      <aside class="panel map" id="qmap"></aside>
+    </div>
+  </section>
+
+  <!-- результат -->
+  <section id="v-res" hidden>
+    <div class="panel">
+      <span class="eyebrow" id="res-eyebrow"></span>
+      <div class="score"><span class="big" id="res-big"></span><span class="of" id="res-of"></span><span class="pc" id="res-pc"></span></div>
+      <p id="res-verdict" style="color:var(--muted)"></p>
+      <div class="bars" id="res-bars"></div>
+      <div class="res-actions" id="res-actions"></div>
+    </div>
+    <h2 style="font-size:20px; margin: 28px 0 0" id="rev-title"></h2>
+    <div class="review" id="review"></div>
+  </section>
+
+</div>
+
+<canvas id="screen" hidden aria-label="Записи поверх екрана"></canvas>
+<div class="sbar" id="sbar" role="toolbar" aria-label="Письмо на екрані" hidden></div>
+
+<script>
+const Q = [{"id": 0, "sec": 0, "text": "Обчисліть: sin 30° + cos 60°", "opts": ["√3", "{1|2}", "0", "{√3|2}", "1"], "correct": 4, "expl": "sin 30° = {1|2} і cos 60° = {1|2}, тому сума дорівнює 1."}, {"id": 1, "sec": 0, "text": "Обчисліть: sin²15° + cos²15°", "opts": ["1", "{√2|2}", "{1|2}", "2", "0"], "correct": 0, "expl": "Основна тригонометрична тотожність sin²α + cos²α = 1 правильна для будь-якого кута."}, {"id": 2, "sec": 0, "text": "Обчисліть: tg 30° · tg 60°", "opts": ["√3", "{√3|3}", "3", "1", "{1|3}"], "correct": 3, "expl": "tg 30° = {√3|3}, tg 60° = √3, тож добуток дорівнює 1. Це наслідок того, що tg(90° − α) = ctg α."}, {"id": 3, "sec": 0, "text": "Обчисліть: sin²30° + cos²45° + tg²45°", "opts": ["{5|2}", "2", "{9|4}", "{7|4}", "{3|2}"], "correct": 3, "expl": "{1|4} + {1|2} + 1 = {7|4}."}, {"id": 4, "sec": 0, "text": "Відомо, що sin α = {3|5} і 90° &lt; α &lt; 180°. Знайдіть cos α.", "opts": ["−{4|5}", "−{3|5}", "{4|5}", "−{3|4}", "{3|4}"], "correct": 0, "expl": "cos²α = 1 − {9|25} = {16|25}, отже cos α = ±{4|5}. У другій чверті косинус від'ємний, тому cos α = −{4|5}."}, {"id": 5, "sec": 0, "text": "Відомо, що cos α = −{5|13} і 180° &lt; α &lt; 270°. Знайдіть sin α.", "opts": ["{12|13}", "−{8|13}", "−{12|13}", "{5|12}", "−{5|12}"], "correct": 2, "expl": "sin²α = 1 − {25|169} = {144|169}. У третій чверті синус від'ємний, тому sin α = −{12|13}."}, {"id": 6, "sec": 0, "text": "Знайдіть sin α · cos α, якщо tg α = 2.", "opts": ["{1|2}", "{2|3}", "{2|5}", "{1|5}", "{4|5}"], "correct": 2, "expl": "Поділимо чисельник і знаменник на cos²α: sin α cos α = {sin α cos α|sin²α + cos²α} = {tg α|tg²α + 1} = {2|5}."}, {"id": 7, "sec": 0, "text": "Спростіть: (1 − sin²α) · tg²α", "opts": ["sin²α", "sin α", "cos²α", "tg²α", "1"], "correct": 0, "expl": "1 − sin²α = cos²α, а cos²α · {sin²α|cos²α} = sin²α."}, {"id": 8, "sec": 0, "text": "Спростіть: {sin α|1 + cos α} + {1 + cos α|sin α}", "opts": ["2 sin α", "{2|cos α}", "{1|sin α}", "{2|sin α}", "2 tg α"], "correct": 3, "expl": "Зведемо до спільного знаменника: {sin²α + (1 + cos α)²|sin α (1 + cos α)} = {2 + 2 cos α|sin α (1 + cos α)} = {2|sin α}."}, {"id": 9, "sec": 0, "text": "Спростіть: tg α + ctg α", "opts": ["sin α cos α", "2", "{1|sin α}", "{1|sin α cos α}", "{1|cos α}"], "correct": 3, "expl": "{sin α|cos α} + {cos α|sin α} = {sin²α + cos²α|sin α cos α} = {1|sin α cos α}."}, {"id": 10, "sec": 0, "text": "Відомо, що sin α + cos α = {1|2}. Знайдіть sin α · cos α.", "opts": ["−{1|8}", "−{3|8}", "−{3|4}", "{3|4}", "{3|8}"], "correct": 1, "expl": "Піднесемо рівність до квадрата: 1 + 2 sin α cos α = {1|4}, звідки sin α cos α = −{3|8}."}, {"id": 11, "sec": 0, "text": "Відомо, що sin α · cos α = {1|4}. Знайдіть (sin α − cos α)².", "opts": ["{1|4}", "{1|2}", "0", "1", "{3|4}"], "correct": 1, "expl": "(sin α − cos α)² = sin²α + cos²α − 2 sin α cos α = 1 − {1|2} = {1|2}."}, {"id": 12, "sec": 1, "text": "Обчисліть: sin 150°", "opts": ["{√3|2}", "−{√3|2}", "−{1|2}", "{1|2}", "{√2|2}"], "correct": 3, "expl": "sin(180° − 30°) = sin 30° = {1|2}."}, {"id": 13, "sec": 1, "text": "Обчисліть: cos 120°", "opts": ["−{√3|2}", "−{1|2}", "0", "{√3|2}", "{1|2}"], "correct": 1, "expl": "cos(180° − 60°) = −cos 60° = −{1|2}."}, {"id": 14, "sec": 1, "text": "Обчисліть: tg 135°", "opts": ["√3", "−√3", "−1", "{√3|3}", "1"], "correct": 2, "expl": "tg(180° − 45°) = −tg 45° = −1."}, {"id": 15, "sec": 1, "text": "Обчисліть: sin 210°", "opts": ["−{√2|2}", "−{1|2}", "{1|2}", "−{√3|2}", "{√3|2}"], "correct": 1, "expl": "sin(180° + 30°) = −sin 30° = −{1|2}."}, {"id": 16, "sec": 1, "text": "Обчисліть: cos 315°", "opts": ["{1|2}", "−{1|2}", "{√3|2}", "{√2|2}", "−{√2|2}"], "correct": 3, "expl": "cos(360° − 45°) = cos 45° = {√2|2}."}, {"id": 17, "sec": 1, "text": "Обчисліть: ctg 240°", "opts": ["−√3", "√3", "−{√3|3}", "1", "{√3|3}"], "correct": 4, "expl": "Період котангенса дорівнює 180°, тому ctg 240° = ctg(180° + 60°) = ctg 60° = {√3|3}."}, {"id": 18, "sec": 1, "text": "Спростіть: sin(π − α) + cos({π|2} − α)", "opts": ["2 cos α", "0", "2 sin α", "1", "sin α + cos α"], "correct": 2, "expl": "sin(π − α) = sin α і cos({π|2} − α) = sin α, тому сума дорівнює 2 sin α."}, {"id": 19, "sec": 1, "text": "Спростіть: sin({π|2} + α) + cos(π − α)", "opts": ["1", "0", "2 sin α", "−2 cos α", "2 cos α"], "correct": 1, "expl": "sin({π|2} + α) = cos α, а cos(π − α) = −cos α. Доданки скорочуються, і сума дорівнює 0."}, {"id": 20, "sec": 1, "text": "Спростіть: tg(π − α) · ctg({π|2} − α)", "opts": ["−1", "1", "−ctg²α", "tg²α", "−tg²α"], "correct": 4, "expl": "tg(π − α) = −tg α, ctg({π|2} − α) = tg α. Добуток дорівнює −tg²α."}, {"id": 21, "sec": 1, "text": "Спростіть: sin({3π|2} − α)", "opts": ["−cos α", "sin α", "cos α", "−sin α", "1"], "correct": 0, "expl": "Для кута {3π|2} − α функція змінюється на кофункцію (синус на косинус). Кут лежить у третій чверті, де синус від'ємний, тому sin({3π|2} − α) = −cos α."}, {"id": 22, "sec": 1, "text": "Обчисліть: sin 780°", "opts": ["−{1|2}", "{√3|2}", "{√3|3}", "{1|2}", "−{√3|2}"], "correct": 1, "expl": "780° = 2 · 360° + 60°, тому sin 780° = sin 60° = {√3|2}."}, {"id": 23, "sec": 1, "text": "Обчисліть: ctg(−330°)", "opts": ["√3", "−√3", "{√3|3}", "1", "−{√3|3}"], "correct": 0, "expl": "ctg(−330°) = −ctg 330° = −ctg(360° − 30°) = ctg 30° = √3."}, {"id": 24, "sec": 2, "text": "Обчисліть: sin 20° cos 25° + cos 20° sin 25°", "opts": ["{1|2}", "1", "{√3|2}", "{√2|4}", "{√2|2}"], "correct": 4, "expl": "За формулою sin(α + β) = sin α cos β + cos α sin β маємо sin 45° = {√2|2}."}, {"id": 25, "sec": 2, "text": "Обчисліть: cos 50° cos 20° + sin 50° sin 20°", "opts": ["1", "{√3|3}", "{1|2}", "{√2|2}", "{√3|2}"], "correct": 4, "expl": "cos(α − β) = cos α cos β + sin α sin β, тому вираз дорівнює cos 30° = {√3|2}."}, {"id": 26, "sec": 2, "text": "Обчисліть: {tg 50° − tg 5°|1 + tg 50° · tg 5°}", "opts": ["{√3|3}", "−1", "√3", "1", "0"], "correct": 3, "expl": "Це формула tg(α − β), тому вираз дорівнює tg 45° = 1."}, {"id": 27, "sec": 2, "text": "Обчисліть: 2 sin 15° cos 15°", "opts": ["{√3|4}", "{√3|2}", "{1|2}", "{1|4}", "1"], "correct": 2, "expl": "2 sin α cos α = sin 2α, тож вираз дорівнює sin 30° = {1|2}."}, {"id": 28, "sec": 2, "text": "Обчисліть: cos²15° − sin²15°", "opts": ["{√3|2}", "{1|4}", "{√3|4}", "{1|2}", "1"], "correct": 0, "expl": "cos²α − sin²α = cos 2α, тому вираз дорівнює cos 30° = {√3|2}."}, {"id": 29, "sec": 2, "text": "Обчисліть: 1 − 2 sin²22,5°", "opts": ["0", "{√2|2}", "{1|2}", "{√3|2}", "{√2|4}"], "correct": 1, "expl": "1 − 2 sin²α = cos 2α, тому вираз дорівнює cos 45° = {√2|2}."}, {"id": 30, "sec": 2, "text": "Відомо, що sin α = {1|3}. Знайдіть cos 2α.", "opts": ["{7|9}", "{2|3}", "{1|9}", "{8|9}", "−{7|9}"], "correct": 0, "expl": "cos 2α = 1 − 2 sin²α = 1 − {2|9} = {7|9}."}, {"id": 31, "sec": 2, "text": "Відомо, що tg α = 3. Знайдіть cos 2α.", "opts": ["−{3|5}", "−{1|5}", "−{4|5}", "{4|5}", "{3|5}"], "correct": 2, "expl": "cos 2α = {1 − tg²α|1 + tg²α} = {1 − 9|1 + 9} = −{4|5}."}, {"id": 32, "sec": 2, "text": "Спростіть: {sin 2α|1 + cos 2α}", "opts": ["sin α", "tg α", "ctg α", "{tg α|2}", "2 tg α"], "correct": 1, "expl": "sin 2α = 2 sin α cos α, а 1 + cos 2α = 2 cos²α. Отже, дріб дорівнює {2 sin α cos α|2 cos²α} = tg α."}, {"id": 33, "sec": 2, "text": "Спростіть: {1 − cos 2α|1 + cos 2α}", "opts": ["sin²α", "1", "ctg²α", "tg²α", "tg α"], "correct": 3, "expl": "1 − cos 2α = 2 sin²α, а 1 + cos 2α = 2 cos²α. Дріб дорівнює {sin²α|cos²α} = tg²α."}, {"id": 34, "sec": 2, "text": "Обчисліть: sin 15°", "opts": ["{√3|4}", "{√6 + √2|4}", "{√3 − 1|2}", "{1|4}", "{√6 − √2|4}"], "correct": 4, "expl": "sin 15° = sin(45° − 30°) = {√2|2} · {√3|2} − {√2|2} · {1|2} = {√6 − √2|4}."}, {"id": 35, "sec": 2, "text": "Кути α і β лежать у першій чверті, sin α = {3|5}, cos β = {12|13}. Знайдіть sin(α + β).", "opts": ["{36|65}", "{56|65}", "{16|65}", "{63|65}", "{33|65}"], "correct": 1, "expl": "Спочатку cos α = {4|5} і sin β = {5|13}. Тоді sin(α + β) = {3|5} · {12|13} + {4|5} · {5|13} = {36 + 20|65} = {56|65}."}, {"id": 36, "sec": 3, "text": "Обчисліть: sin 75° + sin 15°", "opts": ["{√2|2}", "{√6|2}", "1", "{√3|2}", "{√6|4}"], "correct": 1, "expl": "Сума синусів: 2 sin 45° cos 30° = 2 · {√2|2} · {√3|2} = {√6|2}."}, {"id": 37, "sec": 3, "text": "Обчисліть: cos 75° − cos 15°", "opts": ["−{√3|2}", "−{1|2}", "{1|2}", "{√2|2}", "−{√2|2}"], "correct": 4, "expl": "Різниця косинусів: cos 75° − cos 15° = −2 sin 45° sin 30° = −2 · {√2|2} · {1|2} = −{√2|2}."}, {"id": 38, "sec": 3, "text": "Спростіть: {sin 3α + sin α|cos 3α + cos α}", "opts": ["tg 2α", "2 tg α", "tg α", "ctg 2α", "tg 3α"], "correct": 0, "expl": "sin 3α + sin α = 2 sin 2α cos α, cos 3α + cos α = 2 cos 2α cos α. Після скорочення на 2 cos α отримуємо tg 2α."}, {"id": 39, "sec": 3, "text": "Спростіть: {sin 2α|sin α} − cos α", "opts": ["1", "sin α", "cos α", "cos 2α", "2 cos α"], "correct": 2, "expl": "{sin 2α|sin α} = {2 sin α cos α|sin α} = 2 cos α, тому вираз дорівнює 2 cos α − cos α = cos α."}, {"id": 40, "sec": 3, "text": "Спростіть: {sin 4α|cos 2α}", "opts": ["cos 2α", "4 sin α", "2 sin 2α", "2 cos 2α", "sin 2α"], "correct": 2, "expl": "sin 4α = 2 sin 2α cos 2α. Після скорочення на cos 2α залишається 2 sin 2α."}, {"id": 41, "sec": 3, "text": "Спростіть: cos⁴α − sin⁴α", "opts": ["1", "sin 2α", "cos 2α", "−cos 2α", "cos²α"], "correct": 2, "expl": "Розкладемо за різницею квадратів: (cos²α − sin²α)(cos²α + sin²α) = cos 2α · 1 = cos 2α."}, {"id": 42, "sec": 3, "text": "Обчисліть: cos 36° − cos 72°", "opts": ["1", "{√5|4}", "{1|4}", "{√3|2}", "{1|2}"], "correct": 4, "expl": "Відомо, що cos 36° = {1 + √5|4}, а cos 72° = {√5 − 1|4}. Різниця дорівнює {2|4} = {1|2}."}, {"id": 43, "sec": 3, "text": "Обчисліть: tg 15°", "opts": ["√3 − 1", "{1|2}", "{√3|3}", "2 + √3", "2 − √3"], "correct": 4, "expl": "tg(45° − 30°) = {3 − √3|3 + √3} = {12 − 6√3|6} = 2 − √3."}, {"id": 44, "sec": 3, "text": "Обчисліть: {sin 80° − sin 20°|cos 50°}", "opts": ["0", "{1|2}", "1", "2", "{√3|2}"], "correct": 2, "expl": "sin 80° − sin 20° = 2 cos 50° sin 30° = cos 50°, тому дріб дорівнює 1."}, {"id": 45, "sec": 3, "text": "Спростіть: (sin α + cos α)² − 1", "opts": ["2 cos α", "2 sin α", "0", "sin 2α", "cos 2α"], "correct": 3, "expl": "(sin α + cos α)² = 1 + 2 sin α cos α = 1 + sin 2α. Після віднімання 1 залишається sin 2α."}, {"id": 46, "sec": 3, "text": "Відомо, що tg α = {1|2} і tg β = {1|3}. Знайдіть tg(α + β).", "opts": ["1", "{1|6}", "5", "{5|6}", "{6|5}"], "correct": 0, "expl": "tg(α + β) = {tg α + tg β|1 − tg α · tg β}. Чисельник: {1|2} + {1|3} = {5|6}. Знаменник: 1 − {1|6} = {5|6}. Отже, tg(α + β) = 1."}, {"id": 47, "sec": 3, "text": "Знайдіть найбільше значення виразу 3 sin x + 4 cos x.", "opts": ["5", "4", "√7", "7", "3"], "correct": 0, "expl": "Вираз a sin x + b cos x набуває найбільшого значення √(a² + b²). Тут √(9 + 16) = 5."}];
+const SEC = ["Основні тотожності", "Формули зведення", "Додавання та кратні кути", "Перетворення виразів"];
+const LET = ["А", "Б", "В", "Г", "Д"];
+const KEY = "trig48-test-v1";
+const $ = (s) => document.querySelector(s);
+
+function fr(s) {
+  return String(s).replace(/\{([^{}|]+)\|([^{}]+)\}/g, '<span class="fr"><span class="n">$1</span><span class="d">$2</span></span>');
+}
+function fresh(mode, order) {
+  return { phase: "start", mode: mode || "practice", order: order || Q.map((_, i) => i), pos: 0, ans: {} };
+}
+
+let st = fresh();
+let saved = null;
+let confirming = false;
+
+function save() {
+  try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {}
+}
+function load() {
+  try {
+    const s = JSON.parse(localStorage.getItem(KEY));
+    if (s && Array.isArray(s.order) && s.order.every((i) => Q[i]) && (s.phase === "quiz" || s.phase === "res")) return s;
+  } catch (e) {}
+  return null;
+}
+
+function show(phase) {
+  $("#v-start").hidden = phase !== "start";
+  $("#v-quiz").hidden = phase !== "quiz";
+  $("#v-res").hidden = phase !== "res";
+  window.scrollTo(0, 0);
+}
+
+/* ---------- старт ---------- */
+function renderStart() {
+  $("#sec-list").innerHTML = SEC.map((n, i) => {
+    const k = Q.filter((q) => q.sec === i).length;
+    return `<li><span>${n}</span><span class="cnt">${k}</span></li>`;
+  }).join("");
+  document.querySelectorAll(".mode").forEach((b) => b.setAttribute("aria-checked", String(b.dataset.mode === st.mode)));
+  document.querySelectorAll(".ref li").forEach((li) => { li.innerHTML = fr(li.innerHTML); });
+  const act = $("#start-actions");
+  let html = '<button class="btn primary" id="btn-begin">Почати тест</button>';
+  if (saved) {
+    const n = Object.keys(saved.ans).length;
+    html += saved.phase === "quiz"
+      ? `<button class="btn" id="btn-resume">Продовжити (${n} з ${saved.order.length})</button>`
+      : '<button class="btn" id="btn-resume">Останній результат</button>';
+  }
+  act.innerHTML = html;
+  show("start");
+}
+
+/* ---------- кільце прогресу ---------- */
+function ring(p) {
+  const c = 36, R = 28, t = p * 2 * Math.PI;
+  const x = c + R * Math.cos(t), y = c - R * Math.sin(t);
+  let arc = "";
+  if (p >= 1) arc = `<circle class="arc" cx="${c}" cy="${c}" r="${R}"/>`;
+  else if (p > 0) arc = `<path class="arc" d="M ${c + R} ${c} A ${R} ${R} 0 ${t > Math.PI ? 1 : 0} 0 ${x.toFixed(2)} ${y.toFixed(2)}"/>`;
+  $("#ring").innerHTML =
+    `<line class="axis" x1="2" y1="${c}" x2="70" y2="${c}"/><line class="axis" x1="${c}" y1="2" x2="${c}" y2="70"/>` +
+    `<circle class="track" cx="${c}" cy="${c}" r="${R}"/>${arc}` +
+    `<line class="sinl" x1="${x.toFixed(2)}" y1="${y.toFixed(2)}" x2="${x.toFixed(2)}" y2="${c}"/>` +
+    `<line class="rad" x1="${c}" y1="${c}" x2="${x.toFixed(2)}" y2="${y.toFixed(2)}"/>` +
+    `<circle class="pt" cx="${x.toFixed(2)}" cy="${y.toFixed(2)}" r="4.5"/>`;
+}
+
+/* ---------- тест ---------- */
+function stats() {
+  let answered = 0, right = 0;
+  st.order.forEach((id) => {
+    if (st.ans[id] !== undefined) { answered++; if (st.ans[id] === Q[id].correct) right++; }
+  });
+  return { answered, right, total: st.order.length };
+}
+function locked(id) { return st.mode === "practice" && st.ans[id] !== undefined; }
+
+function renderQuiz() {
+  const id = st.order[st.pos], q = Q[id], chosen = st.ans[id], lock = locked(id);
+  const s = stats();
+  ring(s.total ? s.answered / s.total : 0);
+  $("#tb-main").textContent = `${s.answered} з ${s.total} відповідей`;
+  $("#tb-sub").textContent = st.mode === "practice" ? `Тренування · правильно ${s.right}` : "Контрольна · результат після завершення";
+
+  const opts = q.opts.map((o, i) => {
+    let cls = "opt", mk = "";
+    if (lock) {
+      if (i === q.correct) { cls += " ok"; mk = "вірно"; }
+      else if (i === chosen) { cls += " bad"; mk = "ваша"; }
+    } else if (i === chosen) { cls += " sel"; mk = "обрано"; }
+    return `<button class="${cls}" data-i="${i}" ${lock ? "disabled" : ""} aria-pressed="${i === chosen}"><span class="lt">${LET[i]}</span><span class="tx">${fr(o)}</span><span class="mk">${mk}</span></button>`;
+  }).join("");
+
+  let fb = "";
+  if (lock) {
+    const good = chosen === q.correct;
+    fb = `<div class="fb ${good ? "ok" : "bad"}" aria-live="polite"><div class="verdict">${good ? "Правильно." : `Неправильно. Правильна відповідь: ${LET[q.correct]}.`}</div><div class="why">${fr(q.expl)}</div></div>`;
+  }
+  const last = st.pos === st.order.length - 1;
+  $("#qcard").innerHTML =
+    `<div class="qhead"><span class="eyebrow">${SEC[q.sec]}</span><span class="eyebrow">Завдання ${st.pos + 1} з ${st.order.length}</span></div>` +
+    `<p class="stem">${fr(q.text)}</p><div class="opts">${opts}</div>${fb}` +
+    `<div class="nav"><button class="btn" id="btn-prev" ${st.pos === 0 ? "disabled" : ""}>Назад</button>` +
+    (last ? `<button class="btn primary" id="btn-finish-inline">Завершити тест</button>` : `<button class="btn primary" id="btn-next">Далі</button>`) +
+    `</div><p class="hint">Клавіші: 1–5 — вибір відповіді, ← → — перехід між завданнями.</p>`;
+  renderMap();
+  $("#fhelp").hidden = st.mode !== "practice";
+  $("#fhelp ul").innerHTML = $("#v-start .ref ul").innerHTML;
+  syncBoard();
+  sSync();
+}
+
+function renderMap() {
+  const cur = st.pos;
+  let html = "<h2>Карта завдань</h2>", lastSec = -1, open = false;
+  st.order.forEach((id, p) => {
+    const q = Q[id];
+    if (q.sec !== lastSec) {
+      if (open) html += "</div></div>";
+      html += `<div class="grp"><div class="gl">${SEC[q.sec]}</div><div class="chips">`;
+      open = true; lastSec = q.sec;
+    }
+    let cls = "chip";
+    const a = st.ans[id];
+    if (a !== undefined) {
+      if (st.mode === "practice") cls += a === q.correct ? " ok" : " bad";
+      else cls += " done";
+    }
+    if (p === cur) cls += " cur";
+    html += `<button class="${cls}" data-p="${p}" aria-label="Завдання ${p + 1}"${p === cur ? ' aria-current="true"' : ""}>${p + 1}</button>`;
+  });
+  if (open) html += "</div></div>";
+  const s = stats(), left = s.total - s.answered;
+  if (confirming) {
+    html += `<div class="confirm">Без відповіді залишилось завдань: ${left}. Завершити тест?<div class="row"><button class="btn primary" id="btn-confirm-yes">Так, завершити</button><button class="btn" id="btn-confirm-no">Повернутися</button></div></div>`;
+  } else {
+    html += '<button class="btn finish" id="btn-finish">Завершити тест</button>';
+  }
+  $("#qmap").innerHTML = html;
+}
+
+function go(p) {
+  if (p < 0 || p >= st.order.length) return;
+  st.pos = p; confirming = false; save(); renderQuiz();
+}
+function choose(i) {
+  const id = st.order[st.pos];
+  if (locked(id)) return;
+  st.ans[id] = i; save(); renderQuiz();
+}
+function tryFinish() {
+  const s = stats();
+  if (s.answered < s.total && !confirming) { confirming = true; renderMap(); return; }
+  finish();
+}
+function finish() {
+  confirming = false; full = false; pen.on = false; sSync(); document.body.style.overflow = ""; st.phase = "res"; save(); renderRes();
+}
+
+/* ---------- результат ---------- */
+function renderRes() {
+  const s = stats();
+  const pc = s.total ? Math.round((s.right / s.total) * 100) : 0;
+  $("#res-eyebrow").textContent = st.order.length === Q.length ? "Результат тесту" : "Результат повторення помилок";
+  $("#res-big").textContent = s.right;
+  $("#res-of").textContent = `з ${s.total}`;
+  $("#res-pc").textContent = `${pc}%`;
+  $("#res-verdict").textContent =
+    pc >= 85 ? "Тема засвоєна добре. Помилки, якщо вони є, перегляньте нижче."
+    : pc >= 60 ? "Основа є, але є прогалини. Перегляньте розбір помилок і формули з початкового екрана."
+    : "Варто повторити формули та пройти тест ще раз, почавши з розбору помилок.";
+  $("#res-bars").innerHTML = SEC.map((n, i) => {
+    const ids = st.order.filter((id) => Q[id].sec === i);
+    if (!ids.length) return "";
+    const ok = ids.filter((id) => st.ans[id] === Q[id].correct).length;
+    return `<div class="bar"><div class="lab"><span>${n}</span><span class="c">${ok} з ${ids.length}</span></div><div class="tr"><div class="fl" style="width:${(ok / ids.length) * 100}%"></div></div></div>`;
+  }).join("");
+  const wrong = st.order.filter((id) => st.ans[id] !== Q[id].correct);
+  $("#res-actions").innerHTML =
+    (wrong.length ? `<button class="btn primary" id="btn-retry-wrong">Повторити помилки (${wrong.length})</button>` : "") +
+    `<button class="btn" id="btn-again">Пройти тест заново</button>`;
+  $("#rev-title").textContent = wrong.length ? `Розбір помилок (${wrong.length})` : "";
+  $("#review").innerHTML = wrong.length ? wrong.map((id) => {
+    const q = Q[id], a = st.ans[id];
+    return `<details><summary><span class="num">№${id + 1}</span><span class="math">${fr(q.text)}</span></summary><div class="body">` +
+      `<div><span class="k">Ваша відповідь: </span><span class="math">${a === undefined ? "без відповіді" : LET[a] + ") " + fr(q.opts[a])}</span></div>` +
+      `<div><span class="k">Правильна відповідь: </span><span class="math">${LET[q.correct]}) ${fr(q.opts[q.correct])}</span></div>` +
+      `<div class="math">${fr(q.expl)}</div></div></details>`;
+  }).join("") : '<div class="empty">Помилок немає. Усі відповіді правильні.</div>';
+  show("res");
+}
+
+/* ---------- дошка ---------- */
+const BKEY = "trig48-board-v1";
+const CHALK = [["Біла", "#F4F6F1"], ["Жовта", "#FFE066"], ["Блакитна", "#8FD3FF"], ["Рожева", "#FF9EB5"]];
+const WIDTHS = [["Тонка", 2.5], ["Середня", 5], ["Товста", 9]];
+let boards = {};
+try { boards = JSON.parse(localStorage.getItem(BKEY)) || {}; } catch (e) {}
+const tool = { color: CHALK[0][1], w: 2.5, erase: false };
+let moving = false, adding = false, drag = null;
+let boardOpen = false, full = false, scale = 1, stroke = null, pointer = null, penSeen = false;
+const cv = $("#cv"), ctx = cv.getContext("2d");
+
+function qid() { return st.order[st.pos]; }
+function ops() { return boards[qid()] || (boards[qid()] = []); }
+function saveBoards() { try { localStorage.setItem(BKEY, JSON.stringify(boards)); } catch (e) {} }
+function resetBoards() { boards = {}; saveBoards(); }
+
+function visibleOps() {
+  const a = ops();
+  let from = 0;
+  a.forEach((o, i) => { if (o.clear) from = i + 1; });
+  return a.slice(from);
+}
+const esc = (t) => t.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+function cardHtml(c) {
+  if (c.n === undefined) return fr(esc(c.text));
+  const q = Q[c.n];
+  return `<b>№${c.num}.</b> ${fr(q.text)}` +
+    (c.vars ? `<div class="vars">${q.opts.map((o, i) => `<span>${LET[i]}) ${fr(o)}</span>`).join("")}</div>` : "");
+}
+function renderCards() {
+  $("#cards").innerHTML = visibleOps().map((o, i) => o.card
+    ? `<div class="card" data-k="${i}" style="left:${o.card.x}px;top:${o.card.y}px">${cardHtml(o.card)}<button class="del" aria-label="Прибрати завдання з дошки">×</button></div>`
+    : "").join("");
+}
+function addCard(card) {
+  const els = [...$("#cards").children];
+  card.x = 16;
+  card.y = els.reduce((m, el) => Math.max(m, el.offsetTop + el.offsetHeight + 12), 12);
+  ops().push({ card });
+  saveBoards();
+  adding = false;
+  syncBoard();
+}
+function paint(o, start) {
+  const p = o.p;
+  ctx.globalCompositeOperation = o.e ? "destination-out" : "source-over";
+  ctx.strokeStyle = ctx.fillStyle = o.c;
+  ctx.lineWidth = o.w; ctx.lineCap = ctx.lineJoin = "round";
+  ctx.beginPath();
+  if (p.length === 2) { ctx.arc(p[0], p[1], o.w / 2, 0, 2 * Math.PI); ctx.fill(); return; }
+  const i0 = start || 0;
+  ctx.moveTo(p[i0], p[i0 + 1]);
+  for (let i = i0 + 2; i < p.length; i += 2) ctx.lineTo(p[i], p[i + 1]);
+  ctx.stroke();
+}
+/* записи зменшуються, лише якщо не вміщаються в поточний розмір дошки */
+function redraw() {
+  const W = cv.clientWidth, H = cv.clientHeight;
+  if (!W || !H) return;
+  const d = window.devicePixelRatio || 1;
+  cv.width = Math.round(W * d); cv.height = Math.round(H * d);
+  let mx = 0, my = 0;
+  renderCards();
+  visibleOps().forEach((o, i) => {
+    if (o.card) {
+      const el = $(`#cards [data-k="${i}"]`);
+      mx = Math.max(mx, o.card.x + el.offsetWidth); my = Math.max(my, o.card.y + el.offsetHeight);
+      return;
+    }
+    if (o.e) return;
+    for (let i = 0; i < o.p.length; i += 2) { mx = Math.max(mx, o.p[i] + o.w); my = Math.max(my, o.p[i + 1] + o.w); }
+  });
+  scale = Math.min(1, mx ? W / mx : 1, my ? H / my : 1);
+  ctx.setTransform(d * scale, 0, 0, d * scale, 0, 0);
+  $("#cards").style.transform = `scale(${scale})`;
+  visibleOps().forEach((o) => { if (!o.card) paint(o); });
+}
+function renderTools() {
+  const b = (attr, label, on, inner) => `<button class="tb" ${attr} aria-label="${label}" title="${label}" ${on === null ? "" : `aria-pressed="${on}"`}>${inner}</button>`;
+  $("#tools").innerHTML =
+    b('data-act="add"', "Додати завдання на дошку", adding, "+ Завдання") +
+    b('data-act="move"', "Перемістити або прибрати завдання", moving, "Перемістити") +
+    '<span class="gap"></span>' +
+    CHALK.map(([n, c]) => b(`data-color="${c}"`, `${n} крейда`, !tool.erase && tool.color === c, `<i style="width:20px;height:20px;background:${c}"></i>`)).join("") +
+    '<span class="gap"></span>' +
+    WIDTHS.map(([n, w]) => b(`data-w="${w}"`, `${n} лінія`, tool.w === w, `<i style="width:${w + 3}px;height:${w + 3}px;background:currentColor"></i>`)).join("") +
+    '<span class="gap"></span>' +
+    b('data-act="erase"', "Губка", tool.erase, "Губка") +
+    b('data-act="undo"', "Скасувати останню дію", null, "Скасувати") +
+    b('data-act="clear"', "Очистити дошку", null, "Очистити") +
+    b('data-act="full"', full ? "Згорнути дошку" : "На весь екран", null, full ? "Згорнути" : "На весь екран");
+}
+function syncBoard() {
+  $("#board").hidden = !boardOpen;
+  $("#btn-board").textContent = boardOpen ? "Сховати дошку" : "Дошка";
+  $("#btn-board").setAttribute("aria-expanded", String(boardOpen));
+  $("#board").classList.toggle("full", boardOpen && full);
+  document.body.style.overflow = boardOpen && full ? "hidden" : "";
+  if (!boardOpen) return;
+  stroke = null; pointer = null;
+  if (full) {
+    const q = Q[qid()];
+    $("#btask").innerHTML =
+      `<div class="nv"><button class="tb" data-act="prev" ${st.pos === 0 ? "disabled" : ""}>Назад</button><span>Завдання ${st.pos + 1} з ${st.order.length}</span><button class="tb" data-act="next" ${st.pos === st.order.length - 1 ? "disabled" : ""}>Далі</button></div>` +
+      `<div class="q">${fr(q.text)}</div><div class="opts">${$("#qcard .opts").innerHTML}</div>` +
+      (st.mode === "practice" ? `<details class="ref fhelp" ${$("#fhelp").open ? "open" : ""}><summary>Формули для повторення</summary><ul>${$("#fhelp ul").innerHTML}</ul></details>` : "");
+    const f = $("#btask .fhelp");
+    if (f) f.addEventListener("toggle", () => { $("#fhelp").open = f.open; });
+  }
+  renderTools();
+  $("#addbox").hidden = !adding;
+  $("#cwrap").classList.toggle("move", moving);
+  $("#add-n").max = st.order.length;
+  redraw();
+}
+function undo() { ops().pop(); saveBoards(); redraw(); }
+
+$("#board").addEventListener("click", (e) => {
+  const t = e.target.closest(".tb");
+  if (!t) return;
+  const d = t.dataset;
+  if (d.color) { tool.color = d.color; tool.erase = false; }
+  else if (d.w) tool.w = +d.w;
+  else if (d.act === "erase") tool.erase = !tool.erase;
+  else if (d.act === "undo") return undo();
+  else if (d.act === "clear") { if (visibleOps().length) { ops().push({ clear: true }); saveBoards(); redraw(); } return; }
+  else if (d.act === "full") { full = !full; return syncBoard(); }
+  else if (d.act === "prev") return go(st.pos - 1);
+  else if (d.act === "next") return go(st.pos + 1);
+  else if (d.act === "add") {
+    adding = !adding;
+    if (adding) { moving = false; $("#add-n").value = st.pos + 1; }
+    return syncBoard();
+  }
+  else if (d.act === "move") { moving = !moving; adding = false; return syncBoard(); }
+  else if (d.act === "add-test") {
+    const n = +$("#add-n").value;
+    if (Number.isInteger(n) && n >= 1 && n <= st.order.length) addCard({ n: st.order[n - 1], num: n, vars: $("#add-vars").checked });
+    else $("#add-n").focus();
+    return;
+  }
+  renderTools();
+});
+
+/* переміщення та видалення карток */
+const cards = $("#cards");
+cards.addEventListener("click", (e) => {
+  const del = e.target.closest(".del");
+  if (!del) return;
+  const op = visibleOps()[+del.parentElement.dataset.k];
+  ops().splice(ops().indexOf(op), 1);
+  saveBoards(); redraw();
+});
+cards.addEventListener("pointerdown", (e) => {
+  const el = e.target.closest(".card");
+  if (!moving || !el || e.target.closest(".del")) return;
+  e.preventDefault();
+  const c = visibleOps()[+el.dataset.k].card;
+  drag = { el, c, id: e.pointerId, dx: e.clientX / scale - c.x, dy: e.clientY / scale - c.y };
+  el.setPointerCapture(e.pointerId);
+});
+cards.addEventListener("pointermove", (e) => {
+  if (!drag || e.pointerId !== drag.id) return;
+  const maxX = cv.clientWidth / scale - drag.el.offsetWidth, maxY = cv.clientHeight / scale - drag.el.offsetHeight;
+  drag.c.x = Math.round(Math.max(0, Math.min(maxX, e.clientX / scale - drag.dx)));
+  drag.c.y = Math.round(Math.max(0, Math.min(maxY, e.clientY / scale - drag.dy)));
+  drag.el.style.left = drag.c.x + "px"; drag.el.style.top = drag.c.y + "px";
+});
+function endDrag(e) { if (drag && e.pointerId === drag.id) { drag = null; saveBoards(); } }
+cards.addEventListener("pointerup", endDrag);
+cards.addEventListener("pointercancel", endDrag);
+
+function point(e) {
+  const r = cv.getBoundingClientRect();
+  return [Math.round((e.clientX - r.left) / scale * 10) / 10, Math.round((e.clientY - r.top) / scale * 10) / 10];
+}
+cv.addEventListener("pointerdown", (e) => {
+  if (e.pointerType === "pen") penSeen = true;
+  if (moving || pointer !== null || e.button > 0 || (penSeen && e.pointerType === "touch")) return;
+  e.preventDefault();
+  pointer = e.pointerId;
+  try { cv.setPointerCapture(pointer); } catch (err) {}
+  stroke = { c: tool.color, w: tool.erase ? tool.w * 8 : tool.w, p: point(e) };
+  if (tool.erase) stroke.e = 1;
+  ops().push(stroke);
+  paint(stroke);
+});
+cv.addEventListener("pointermove", (e) => {
+  if (e.pointerId !== pointer || !stroke) return;
+  const list = e.getCoalescedEvents ? e.getCoalescedEvents() : [];
+  const from = stroke.p.length - 2;
+  (list.length ? list : [e]).forEach((ev) => stroke.p.push(...point(ev)));
+  paint(stroke, from);
+});
+function endStroke(e) {
+  if (e.pointerId !== pointer) return;
+  pointer = null; stroke = null; saveBoards();
+}
+cv.addEventListener("pointerup", endStroke);
+cv.addEventListener("pointercancel", endStroke);
+new ResizeObserver(() => { if (boardOpen) redraw(); }).observe(cv);
+document.addEventListener("keydown", (e) => {
+  if ($("#v-quiz").hidden || !boardOpen || pen.on || e.target.matches("input, textarea")) return;
+  if ((e.ctrlKey || e.metaKey) && e.code === "KeyZ") { e.preventDefault(); undo(); }
+  else if (e.key === "Escape" && full) { full = false; syncBoard(); }
+});
+
+/* ---------- письмо прямо на екрані ---------- */
+const PENS = [["Синій", "#2F6BFF"], ["Червоний", "#E0362C"], ["Зелений", "#159957"], ["Помаранчевий", "#E8820C"]];
+const pen = { on: false, pass: false, erase: false, color: PENS[0][1], line: null, id: null };
+const sc = $("#screen"), sx = sc.getContext("2d");
+
+/* записи прив'язані до сторінки, тому гортаються разом із завданням */
+function sOps() { const k = "s" + qid(); return boards[k] || (boards[k] = []); }
+function origin() { const r = $(".wrap").getBoundingClientRect(); return [r.left, r.top]; }
+function sDraw() {
+  if (!pen.on) return;
+  const d = window.devicePixelRatio || 1, W = sc.clientWidth, H = sc.clientHeight, [ox, oy] = origin();
+  sc.width = Math.round(W * d); sc.height = Math.round(H * d);
+  sx.setTransform(d, 0, 0, d, ox * d, oy * d);
+  sx.lineCap = sx.lineJoin = "round";
+  let from = 0;
+  const a = sOps();
+  a.forEach((o, i) => { if (o.clear) from = i + 1; });
+  a.slice(from).forEach((o) => {
+    sx.globalCompositeOperation = o.e ? "destination-out" : "source-over";
+    sx.strokeStyle = o.c; sx.lineWidth = o.w;
+    sx.beginPath(); sx.moveTo(o.p[0], o.p[1]);
+    for (let i = 0; i < o.p.length; i += 2) sx.lineTo(o.p[i], o.p[i + 1]);
+    sx.stroke();
+  });
+}
+function sSync() {
+  sc.hidden = $("#sbar").hidden = !pen.on;
+  sc.classList.toggle("pass", pen.pass);
+  $("#btn-screen").setAttribute("aria-pressed", String(pen.on));
+  document.body.style.paddingBottom = pen.on ? "150px" : "";
+  pen.line = null; pen.id = null;
+  if (!pen.on) return;
+  const b = (attr, label, on, inner) => `<button class="btn" ${attr} aria-label="${label}" title="${label}" ${on === null ? "" : `aria-pressed="${on}"`}>${inner}</button>`;
+  $("#sbar").innerHTML =
+    PENS.map(([n, c]) => b(`data-color="${c}"`, `${n} маркер`, !pen.pass && !pen.erase && pen.color === c, `<i style="background:${c}"></i>`)).join("") +
+    b('data-act="erase"', "Гумка", !pen.pass && pen.erase, "Гумка") +
+    b('data-act="pass"', "Курсор: вибирати відповіді та гортати", pen.pass, "Курсор") +
+    b('data-act="undo"', "Скасувати останню дію", null, "Скасувати") +
+    b('data-act="clear"', "Очистити записи", null, "Очистити") +
+    b('data-act="close"', "Закрити письмо на екрані", null, "Готово");
+  sDraw();
+}
+$("#sbar").addEventListener("click", (e) => {
+  const t = e.target.closest("button");
+  if (!t) return;
+  e.stopPropagation();
+  const d = t.dataset;
+  if (d.color) { pen.color = d.color; pen.erase = false; pen.pass = false; }
+  else if (d.act === "erase") { pen.erase = true; pen.pass = false; }
+  else if (d.act === "pass") pen.pass = !pen.pass;
+  else if (d.act === "undo") { sOps().pop(); saveBoards(); }
+  else if (d.act === "clear") { const a = sOps(); if (a.length && !a[a.length - 1].clear) { a.push({ clear: true }); saveBoards(); } }
+  else if (d.act === "close") { pen.on = false; pen.pass = false; }
+  sSync();
+});
+function sPoint(e) { const [ox, oy] = origin(); return [Math.round(e.clientX - ox), Math.round(e.clientY - oy)]; }
+sc.addEventListener("pointerdown", (e) => {
+  if (pen.id !== null || e.button > 0) return;
+  e.preventDefault();
+  pen.id = e.pointerId;
+  try { sc.setPointerCapture(pen.id); } catch (err) {}
+  pen.line = { c: pen.color, w: pen.erase ? 26 : 3, p: sPoint(e) };
+  if (pen.erase) pen.line.e = 1;
+  sOps().push(pen.line);
+  sDraw();
+});
+sc.addEventListener("pointermove", (e) => {
+  if (e.pointerId !== pen.id || !pen.line) return;
+  pen.line.p.push(...sPoint(e));
+  sDraw();
+});
+function sEnd(e) { if (e.pointerId === pen.id) { pen.id = null; pen.line = null; saveBoards(); } }
+sc.addEventListener("pointerup", sEnd);
+sc.addEventListener("pointercancel", sEnd);
+window.addEventListener("scroll", sDraw, { passive: true });
+window.addEventListener("resize", sDraw);
+document.addEventListener("toggle", sDraw, true);
+document.addEventListener("keydown", (e) => {
+  if (pen.on && (e.ctrlKey || e.metaKey) && e.code === "KeyZ") { e.preventDefault(); sOps().pop(); saveBoards(); sDraw(); }
+});
+
+/* ---------- події ---------- */
+document.addEventListener("click", (e) => {
+  const t = e.target.closest("button");
+  if (!t) return;
+  if (t.classList.contains("mode")) { st.mode = t.dataset.mode; renderStart(); return; }
+  if (t.classList.contains("opt")) return choose(+t.dataset.i);
+  if (t.classList.contains("chip")) return go(+t.dataset.p);
+  switch (t.id) {
+    case "btn-screen": pen.on = !pen.on; pen.pass = false; sSync(); break;
+    case "btn-board": boardOpen = !boardOpen; full = false; syncBoard(); if (boardOpen) $("#board").scrollIntoView({ block: "nearest" }); break;
+    case "btn-begin": resetBoards(); st = fresh(st.mode); st.phase = "quiz"; confirming = false; save(); show("quiz"); renderQuiz(); break;
+    case "btn-resume": st = saved; saved = null; confirming = false; if (st.phase === "res") renderRes(); else { show("quiz"); renderQuiz(); } break;
+    case "btn-prev": go(st.pos - 1); break;
+    case "btn-next": go(st.pos + 1); break;
+    case "btn-finish": case "btn-finish-inline": tryFinish(); break;
+    case "btn-confirm-yes": finish(); break;
+    case "btn-confirm-no": confirming = false; renderMap(); break;
+    case "btn-again": saved = null; st = fresh(st.mode); renderStart(); break;
+    case "btn-retry-wrong": {
+      const wrong = st.order.filter((id) => st.ans[id] !== Q[id].correct);
+      resetBoards(); st = fresh(st.mode, wrong); st.phase = "quiz"; confirming = false; save(); show("quiz"); renderQuiz(); break;
+    }
+  }
+});
+document.addEventListener("keydown", (e) => {
+  if ($("#v-quiz").hidden || e.ctrlKey || e.metaKey || e.altKey || e.target.matches("input, textarea")) return;
+  if (e.key >= "1" && e.key <= "5") choose(+e.key - 1);
+  else if (e.key === "ArrowRight") go(st.pos + 1);
+  else if (e.key === "ArrowLeft") go(st.pos - 1);
+});
+
+saved = load();
+renderStart();
+</script>
+
+</body></html>
